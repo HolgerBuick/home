@@ -139,11 +139,11 @@ const apps = [
     desc: "27 durchsichtige kleine Würfel sind durcheinandergeraten. Tausche und drehe sie, bis das Bild im Inneren wieder stimmt, vom Molekül bis zum Korallenriff.",
     facts: ["Drehen, Schieben und Spreizen mit den Fingern", "Geführte Einführung beim ersten Start", "Rückgängig, Tipps und mehrere Stufen"],
     shots: ["Durchsichtiger Würfel mit Molekülen", "Menü über einem Würfel mit Korallen"] },
-  { id: "insel", name: "Die Insel", repo: "MPgame", group: "spielen", kind: "Gemeinsames Inselleben · 2 bis 8 Personen", colors: ["#d8edc4", "#17301a", "#2c6e3f", "#ffffff"], noPage: true,
+  { id: "insel", name: "Die Insel", repo: "MPgame", group: "spielen", kind: "Gemeinsames Inselleben · 2 bis 8 Personen", colors: ["#d8edc4", "#17301a", "#2c6e3f", "#ffffff"], url: "https://tsoo.de/",
     hook: "Sammeln, anbauen, bauen. Zusammen.",
     desc: "Eine gemütliche Welt für kleine private Gruppen: Bäume fällen, Felder bestellen, Tiere halten, kochen, bauen und zu weiteren Inseln fliegen.",
     facts: ["Eigene Welt mit Beitrittscode", "Ziele, Abzeichen, Markt und Inselkarte", "Deutsch oder Englisch"],
-    hint: "Die Insel braucht einen eigenen Spielserver und hat deshalb keinen Link zum direkten Spielen. Die Anleitung steht im Code.",
+    hint: "Zum Mitspielen legst du dir beim ersten Besuch ein Konto an.",
     shots: ["Figur auf der Wiese mit Baumenü", "Karte mit drei Inseln", "Wiese mit Bäumen und Steinen"] },
   { id: "harfimon", name: "Harfimon", repo: "Pokemonlabyrint", group: "lernen", kind: "Arabisches Alphabet · ab etwa 5 Jahren", colors: ["#bfe6f7", "#14304a", "#2e2a72", "#ffffff"],
     hook: "Buchstaben finden heißt Freunde finden.",
@@ -190,7 +190,7 @@ $("#shelf").innerHTML = apps.map((a) => `<li><a href="#${a.id}"><img src="${icon
 $("#apps").innerHTML = apps.map((a) => {
   const [bg, fg, accent, on] = a.colors;
   const code = `https://github.com/HolgerBuick/${a.repo}`;
-  const live = `https://holgerbuick.github.io/${a.path || a.repo + "/"}`;
+  const live = a.url || `https://holgerbuick.github.io/${a.path || a.repo + "/"}`;
   return `<article class="app" id="${a.id}" data-group="${a.group}" style="--bg:${bg};--fg:${fg};--accent:${accent};--on-accent:${on}">
     <div class="text">
       <div class="title"><img src="${iconOf(a)}" alt="" width="64" height="64"><div><p class="kind">${a.kind}</p><h2>${a.name}</h2></div></div>
@@ -198,7 +198,7 @@ $("#apps").innerHTML = apps.map((a) => {
       <p class="desc">${a.desc}</p>
       <ul>${a.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
       <div class="actions">
-        ${a.noPage ? `<a class="btn main" href="${code}">Zum Code und zur Anleitung</a>` : `<a class="btn main" href="${live}">App öffnen</a><a class="btn" href="${code}">Code ansehen</a>`}
+        <a class="btn main" href="${live}">App öffnen</a><a class="btn" href="${code}">Code ansehen</a>
       </div>
       ${a.hint ? `<p class="hint">${a.hint}</p>` : ""}
     </div>
