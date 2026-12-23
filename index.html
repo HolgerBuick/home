@@ -1,532 +1,240 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#10120f">
-    <meta name="description" content="A collection of games, learning tools, and experiments by Holger Buick.">
-    <title>Holger Buick — Projects</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        --bg: #10120f;
-        --surface: #181b17;
-        --surface-raised: #1e221d;
-        --text: #f0f1e9;
-        --muted: #a1a99e;
-        --line: #30362e;
-        --accent: #c6f36a;
-        --accent-ink: #1a2510;
-        --radius: 18px;
-      }
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1e7">
+<meta name="description" content="Spiele, Lern-Apps und Werkzeuge von Holger Buick. Alle laufen im Browser und aufs Handy.">
+<title>Holger Buick · Meine Apps</title>
+<style>
+@font-face { font-family: Bricolage; src: url(fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+:root { --paper: #f6f1e7; --ink: #1d1a16; --soft: #625b51; --line: #ddd4c3; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #e4572e; outline-offset: 3px; }
+h1, h2, h3, .display { font-family: Bricolage, system-ui, sans-serif; line-height: 1.02; letter-spacing: -.025em; }
+.wrap { width: min(1140px, 100% - 36px); margin-inline: auto; }
 
-      * { box-sizing: border-box; }
+header { padding: 64px 0 36px; }
+.who { margin: 0 0 14px; font-weight: 650; color: var(--soft); }
+h1 { margin: 0; max-width: 16ch; font-size: clamp(46px, 9vw, 104px); font-weight: 750; }
+.lead { max-width: 56ch; margin: 22px 0 0; font-size: clamp(17px, 2.2vw, 20px); color: var(--soft); }
+.shelf { display: flex; flex-wrap: wrap; gap: 14px; margin: 38px 0 0; padding: 0; list-style: none; }
+.shelf a { display: block; width: 68px; text-decoration: none; text-align: center; font-size: 11px; line-height: 1.25; color: var(--soft); }
+.shelf img { width: 68px; height: 68px; border-radius: 17px; display: block; margin-bottom: 7px; box-shadow: 0 6px 16px rgb(40 30 10 / 18%); transition: transform .18s; }
+.shelf a:hover img { transform: translateY(-5px) rotate(-3deg); }
 
-      body {
-        margin: 0;
-        background:
-          radial-gradient(ellipse at 82% 0%, rgb(198 243 106 / 8%), transparent 34rem),
-          var(--bg);
-        color: var(--text);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        line-height: 1.5;
-      }
+nav { position: sticky; top: 0; z-index: 5; background: rgb(246 241 231 / 94%); border-block: 1px solid var(--line); backdrop-filter: blur(10px); }
+nav .wrap { display: flex; gap: 8px; padding: 10px 0; overflow-x: auto; }
+nav button { flex: none; min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+nav button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
-      a { color: inherit; }
+main { padding: 34px 0 40px; }
+.app { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: center; margin-bottom: 26px; padding: 44px; border-radius: 34px; background: var(--bg); color: var(--fg); overflow: hidden; }
+.app[hidden] { display: none; }
+.app:nth-of-type(even) .text { order: 2; }
+.title { display: flex; align-items: center; gap: 16px; }
+.title img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+.app h2 { margin: 0; font-size: clamp(32px, 4.2vw, 48px); font-weight: 720; }
+.kind { margin: 0 0 4px; font-size: 14px; opacity: .8; }
+.hook { margin: 24px 0 10px; font-size: 23px; font-weight: 600; line-height: 1.25; }
+.app p.desc { margin: 0; opacity: .88; }
+.app ul { margin: 18px 0 0; padding: 0 0 0 1.1em; font-size: 15px; }
+.app li { margin-bottom: 5px; }
+.app li::marker { color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 99px; border: 1.5px solid currentColor; font-weight: 650; font-size: 15px; text-decoration: none; }
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn:hover { filter: brightness(1.12); text-decoration: underline; }
+.hint { margin: 14px 0 0; font-size: 13px; opacity: .75; }
 
-      .shell {
-        width: min(1120px, calc(100% - 40px));
-        margin-inline: auto;
-      }
+.screens { display: flex; justify-content: center; align-items: center; min-width: 0; padding: 14px 0; }
+.phone { flex: 0 1 230px; min-width: 0; padding: 7px; border: 0; border-radius: 32px; background: #0c0c0e; box-shadow: 0 22px 44px rgb(0 0 0 / 30%); cursor: zoom-in; transition: transform .2s; }
+.phone img { display: block; width: 100%; height: auto; aspect-ratio: 1/2; border-radius: 26px; }
+.phone:nth-child(1) { z-index: 2; }
+.phone:nth-child(2) { order: -1; margin-right: -34px; transform: rotate(-6deg) scale(.9); }
+.phone:nth-child(3) { margin-left: -34px; transform: rotate(6deg) scale(.9); }
+.screens.two .phone:nth-child(2) { margin: 0 0 0 -18px; order: 0; transform: rotate(5deg) scale(.92); }
+.phone:hover, .phone:focus-visible { z-index: 3; transform: rotate(0) scale(1.02); }
 
-      header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 76px;
-        border-bottom: 1px solid var(--line);
-      }
+dialog { padding: 0; border: 0; background: none; max-width: 100vw; max-height: 100dvh; }
+dialog::backdrop { background: rgb(10 8 6 / 88%); }
+dialog img { display: block; max-width: min(520px, 94vw); max-height: 82dvh; width: auto; height: auto; border-radius: 22px; }
+.viewer { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.viewer button { min-width: 56px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 99px; background: #fff; color: #111; font: inherit; cursor: pointer; }
 
-      .wordmark {
-        display: inline-flex;
-        gap: 10px;
-        align-items: center;
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: .02em;
-        text-decoration: none;
-      }
+footer { padding: 34px 0 48px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+footer p { max-width: 75ch; margin: 0 0 8px; }
 
-      .mark {
-        display: grid;
-        width: 30px;
-        height: 30px;
-        place-items: center;
-        border-radius: 9px;
-        background: var(--accent);
-        color: var(--accent-ink);
-        font-size: 17px;
-      }
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 28px 22px; border-radius: 26px; }
+  .app:nth-of-type(even) .text { order: 0; }
+}
+@media (max-width: 520px) {
+  header { padding-top: 40px; }
+  .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; justify-items: center; }
+  .shelf li { min-width: 0; }
+  .shelf a { width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+  .shelf img { margin-inline: auto; max-width: 100%; height: auto; aspect-ratio: 1; }
+  .phone { flex-basis: 56%; }
+  .phone:nth-child(2) { margin-right: -28%; }
+  .phone:nth-child(3) { margin-left: -28%; }
+  .screens.two .phone { flex-basis: 52%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="who">Holger Buick</p>
+  <h1>Apps zum Spielen, Lernen und Staunen.</h1>
+  <p class="lead">Alle hier sind zusammen mit Claude Code entstanden. Die meisten öffnest du direkt im Browser und legst sie wie eine App auf den Startbildschirm deines Handys.</p>
+  <ul class="shelf" id="shelf"></ul>
+</header>
 
-      .github-link {
-        color: var(--muted);
-        font-size: 13px;
-        text-decoration: none;
-      }
+<nav aria-label="Nach Thema filtern">
+  <div class="wrap">
+    <button type="button" data-filter="all" aria-pressed="true">Alle</button>
+    <button type="button" data-filter="spielen" aria-pressed="false">Spielen</button>
+    <button type="button" data-filter="lernen" aria-pressed="false">Lernen</button>
+    <button type="button" data-filter="nuetzlich" aria-pressed="false">Entdecken &amp; Nützliches</button>
+  </div>
+</nav>
 
-      .github-link:hover, .github-link:focus-visible { color: var(--accent); }
+<main class="wrap" id="apps"></main>
+<noscript><p class="wrap">Für die App-Liste wird JavaScript benötigt. Alle Projekte findest du auch auf <a href="https://github.com/HolgerBuick">GitHub</a>.</p></noscript>
 
-      main { padding: 78px 0 96px; }
+<footer class="wrap">
+  <p>Die Bildschirmfotos stammen aus den Apps selbst, aufgenommen im Handyformat.</p>
+  <p><a href="https://github.com/HolgerBuick">Alle Projekte auf GitHub</a></p>
+</footer>
 
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        margin: 0 0 18px;
-        color: var(--accent);
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-      }
+<dialog id="viewer" aria-label="Bildschirmfoto">
+  <img id="big" alt="">
+  <div class="viewer">
+    <button type="button" id="prev" aria-label="Vorheriges Bild">←</button>
+    <button type="button" id="close">Schließen</button>
+    <button type="button" id="next" aria-label="Nächstes Bild">→</button>
+  </div>
+</dialog>
 
-      .eyebrow::before {
-        width: 22px;
-        height: 1px;
-        background: currentColor;
-        content: "";
-      }
+<script>
+// Neue App: einen Eintrag ergänzen, Bilder nach img/shots/<id>-1.webp … und img/icons/<id>.webp legen.
+// colors: Hintergrund, Schrift, Akzent, Schrift auf dem Akzent
+const apps = [
+  { id: "lichtbruch", name: "Lichtbruch", repo: "3d-game", group: "spielen", kind: "3D-Rätsel mit Action", colors: ["#10282c", "#f4efe2", "#ffbe4d", "#22180a"],
+    hook: "Dreh die Spiegel und lenk das Licht.",
+    desc: "Du läufst durch dunkle Räume, drehst Spiegel und bringst Kristalle zum Leuchten. Dieselben Strahlen verbrennen den Schwarm, der dich jagt.",
+    facts: ["24 Level in vier Welten, jede mit einem Boss", "Endlosmodus und jeden Tag ein neuer Tagesraum", "Auch zu zweit an einem Gerät"],
+    shots: ["Ein Lichtstrahl trifft auf einen Spiegel", "Titelbild von Lichtbruch", "Die Figur im Lichtraum"] },
+  { id: "dopamin", name: "Dopamin", repo: "dopamin", group: "spielen", kind: "Schnelles Arcade-Spiel", colors: ["#1a0b2e", "#f6ecff", "#ff4d8d", "#22000f"],
+    hook: "Ein Finger, pures Adrenalin.",
+    desc: "Du steuerst einen leuchtenden Kern, sammelst Funken und weichst allem Roten aus. Knappe Manöver füllen die Leiste, bis der Overdrive zündet.",
+    facts: ["Bosse, Kräfte zum Wählen und Upgrades", "Reise mit Etappen und Sternen", "Tägliche Missionen und Belohnungen"],
+    shots: ["Eine laufende Runde mit Funken und Gegnern", "Startbildschirm von Dopamin", "Die Reisekarte mit Etappen"] },
+  { id: "cube", name: "Cube Swap", repo: "3dgame", group: "spielen", kind: "3D-Puzzle · Oberfläche auf Englisch", colors: ["#0e1630", "#e9edff", "#7ea2ff", "#06102b"],
+    hook: "Ein Würfel, in den man hineinsehen kann.",
+    desc: "27 durchsichtige kleine Würfel sind durcheinandergeraten. Tausche und drehe sie, bis das Bild im Inneren wieder stimmt, vom Molekül bis zum Korallenriff.",
+    facts: ["Drehen, Schieben und Spreizen mit den Fingern", "Geführte Einführung beim ersten Start", "Rückgängig, Tipps und mehrere Stufen"],
+    shots: ["Durchsichtiger Würfel mit Molekülen", "Menü über einem Würfel mit Korallen"] },
+  { id: "insel", name: "Die Insel", repo: "MPgame", group: "spielen", kind: "Gemeinsames Inselleben · 2 bis 8 Personen", colors: ["#d8edc4", "#17301a", "#2c6e3f", "#ffffff"], noPage: true,
+    hook: "Sammeln, anbauen, bauen. Zusammen.",
+    desc: "Eine gemütliche Welt für kleine private Gruppen: Bäume fällen, Felder bestellen, Tiere halten, kochen, bauen und zu weiteren Inseln fliegen.",
+    facts: ["Eigene Welt mit Beitrittscode", "Ziele, Abzeichen, Markt und Inselkarte", "Deutsch oder Englisch"],
+    hint: "Die Insel braucht einen eigenen Spielserver und hat deshalb keinen Link zum direkten Spielen. Die Anleitung steht im Code.",
+    shots: ["Figur auf der Wiese mit Baumenü", "Karte mit drei Inseln", "Wiese mit Bäumen und Steinen"] },
+  { id: "harfimon", name: "Harfimon", repo: "Pokemonlabyrint", group: "lernen", kind: "Arabisches Alphabet · ab etwa 5 Jahren", colors: ["#bfe6f7", "#14304a", "#2e2a72", "#ffffff"],
+    hook: "Buchstaben finden heißt Freunde finden.",
+    desc: "Auf sieben Inseln leben 28 freundliche Fantasiewesen, eines zu jedem Buchstaben. Mit kleinen Hör- und Suchspielen werden sie zu Freunden.",
+    facts: ["Figur durch eine 3D-Welt führen", "Hören, erkennen und Buchstaben nachfahren", "Nach dem ersten Start auch ohne Internet"],
+    shots: ["Die Blumenwiese mit den ersten Buchstaben", "Auswahl der eigenen Figur", "Titelbild der Buchstaben-Inseln"] },
+  { id: "dino", name: "Dino-Entdecker", repo: "Dino", group: "lernen", kind: "Wissens-App für Kinder", colors: ["#f5d98e", "#22391f", "#1f5130", "#ffffff"],
+    hook: "200 Millionen Jahre zurück.",
+    desc: "Dinosaurier im Lexikon kennenlernen, im Quiz raten, Sticker sammeln und Memory spielen. Texte lassen sich vorlesen. Eine zweite Welt gehört den Pokémon.",
+    facts: ["Große Knöpfe und Vorlesefunktion", "Sticker-Album mit 31 Plätzen", "Bilder aus Wikipedia und Wikimedia Commons"],
+    shots: ["Startseite mit Lexikon, Quiz, Album und Memory", "Das Sticker-Album"] },
+  { id: "koran", name: "Koran", repo: "koran-app", group: "lernen", kind: "Lesen, Hören, Lernen", colors: ["#0f4a3c", "#f4efdf", "#e3c478", "#1d1603"],
+    hook: "Lesen, hören und auswendig lernen.",
+    desc: "Alle 114 Suren mit arabischem Text, deutscher Übersetzung und Umschrift, dazu Rezitation Vers für Vers und ein Plan für das eigene Tempo.",
+    facts: ["Über 30 Rezitatoren, Wiederholen von Abschnitten", "Hifz-Trainer, Karteikarten und Quiz", "Text offline, Audio zum Speichern"],
+    shots: ["Sure Al-Fatiha mit Übersetzung", "Startseite mit Leseplan", "Die Lernmöglichkeiten"] },
+  { id: "anatomie", name: "Anatomie lernen", repo: "colab-knowledge-graph", path: "colab-knowledge-graph/learning-app/", group: "lernen", kind: "Anatomie und Physiologie · auf Englisch", colors: ["#e3e8fb", "#161f45", "#3f55d6", "#ffffff"],
+    hook: "Den Körper als Zusammenhang verstehen.",
+    desc: "Eine Lern-App mit Gliederung, Karteikarten, Quiz und Fallbeispielen. Dazu gehört ein Wissensgraph, dessen Aussagen mit Quellen belegt sind.",
+    facts: ["12 Datensätze mit über 4.000 Strukturen", "Wiederholen nach Plan", "Nach dem Laden ohne Internet nutzbar"],
+    shots: ["Gliederung des Herz-Kreislauf-Systems", "Eine Karteikarte zum Herzen", "Die Tagesübersicht"] },
+  { id: "radio", name: "Radio-Zeitmaschine", repo: "radiotimemachine", group: "nuetzlich", kind: "Tondokumente von 1900 bis 1990", colors: ["#3a2415", "#f7e9d2", "#f0a93c", "#271700"],
+    hook: "Dreh am Jahr und hör hin.",
+    desc: "Jede Epoche bekommt ihr eigenes Gerät, vom Grammophon über das Kathedralradio bis zum Kofferradio. Du hörst Reden, Nachrichten und Musik aus dem gewählten Jahr.",
+    facts: ["Historische Momente direkt anspringen", "Suche und Fahrt durch die Zeit", "Weltempfänger mit Live-Sendern von heute"],
+    shots: ["Kofferradio aus dem Jahr 1969", "Kathedralradio aus dem Jahr 1933", "Grammophon aus dem Jahr 1908"] },
+  { id: "foto3d", name: "Foto zu 3D", repo: "3d", group: "nuetzlich", kind: "Werkzeug für das Handy", colors: ["#1b2a63", "#eef1ff", "#8fb0ff", "#0a1440"],
+    hook: "Aus Fotos wird ein drehbares Modell.",
+    desc: "Nimm einen Gegenstand von allen Seiten auf, und die App baut daraus ein 3D-Modell. Gerechnet wird auf dem Handy, deine Fotos werden nicht hochgeladen.",
+    facts: ["Frei aufnehmen oder auf einem Teller drehen", "Als Video teilen oder als 3D-Datei speichern", "Ein Beispiel zum Ausprobieren ist dabei"],
+    shots: ["Fertiges 3D-Modell einer Tasse", "Die Tasse von oben gedreht", "Startseite zum Aufnehmen"] },
+  { id: "selbsttest", name: "Autismus-Selbsteinschätzung", repo: "Autist", group: "nuetzlich", kind: "Ruhiger Fragebogen · keine Diagnose", colors: ["#dcebe9", "#17302f", "#2f6f73", "#ffffff"], icon: "svg",
+    hook: "Eine Frage pro Bildschirm, ohne Druck.",
+    desc: "30 Aussagen helfen, die eigenen Merkmale besser einzuordnen. Die Seite ist zur Orientierung gedacht, nicht wissenschaftlich geprüft und ersetzt keine Fachperson.",
+    facts: ["Etwa 5 bis 8 Minuten, jederzeit pausierbar", "Antworten bleiben auf dem eigenen Gerät", "Große Schrift und dunkle Ansicht wählbar"],
+    shots: ["Eine einzelne Frage mit vier Antworten", "Begrüßung mit Erklärung", "Beispielergebnis mit Einordnung"] }
+];
 
-      h1 {
-        max-width: 760px;
-        margin: 0;
-        font-size: clamp(42px, 7vw, 76px);
-        font-weight: 650;
-        letter-spacing: -.065em;
-        line-height: .99;
-      }
+const $ = (s) => document.querySelector(s);
+const iconOf = (a) => `img/icons/${a.id}.${a.icon || "webp"}`;
 
-      h1 span { color: var(--accent); }
+$("#shelf").innerHTML = apps.map((a) => `<li><a href="#${a.id}"><img src="${iconOf(a)}" alt="" width="68" height="68">${a.name.replace("Autismus-Selbsteinschätzung", "Selbsttest")}</a></li>`).join("");
 
-      .intro {
-        max-width: 610px;
-        margin: 23px 0 0;
-        color: var(--muted);
-        font-size: clamp(16px, 2vw, 18px);
-      }
-
-      .toolbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin: 64px 0 18px;
-      }
-
-      .toolbar h2 {
-        margin: 0;
-        font-size: 17px;
-        font-weight: 600;
-        letter-spacing: -.02em;
-      }
-
-      .controls { display: flex; gap: 10px; }
-
-      .visually-hidden {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        clip-path: inset(50%);
-      }
-
-      input, select {
-        min-height: 42px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: var(--surface);
-        color: var(--text);
-        font: inherit;
-        font-size: 13px;
-      }
-
-      input {
-        width: min(230px, 42vw);
-        padding: 0 13px;
-      }
-
-      select { padding: 0 30px 0 12px; }
-      input::placeholder { color: #788075; }
-      input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-      .project-count {
-        min-height: 22px;
-        margin: 0 0 20px;
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .card {
-        min-width: 0;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background: var(--surface);
-        transition: border-color .2s ease, transform .2s ease, background .2s ease;
-      }
-
-      .card:hover {
-        transform: translateY(-3px);
-        border-color: #566147;
-        background: var(--surface-raised);
-      }
-
-      .cover {
-        position: relative;
-        display: block;
-        overflow: hidden;
-        aspect-ratio: 1.82;
-        background:
-          radial-gradient(circle at 75% 30%, rgb(198 243 106 / 20%), transparent 35%),
-          linear-gradient(135deg, #292e25, #161914);
-      }
-
-      .cover img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform .35s ease;
-      }
-
-      .card:hover .cover img { transform: scale(1.035); }
-
-      .cover-label {
-        position: absolute;
-        right: 12px;
-        bottom: 12px;
-        padding: 5px 9px;
-        border: 1px solid rgb(255 255 255 / 13%);
-        border-radius: 999px;
-        background: rgb(16 18 15 / 82%);
-        color: #e6eadf;
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: .08em;
-        text-transform: uppercase;
-        backdrop-filter: blur(8px);
-      }
-
-      .card-body { padding: 17px 17px 15px; }
-
-      .card-heading {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .card h3 {
-        overflow: hidden;
-        margin: 0;
-        font-size: 17px;
-        font-weight: 620;
-        letter-spacing: -.035em;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .category {
-        flex: 0 0 auto;
-        color: var(--accent);
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: .08em;
-        text-transform: uppercase;
-      }
-
-      .card p {
-        min-height: 63px;
-        margin: 9px 0 18px;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.6;
-      }
-
-      .card-links {
-        display: flex;
-        align-items: center;
-        gap: 17px;
-        padding-top: 12px;
-        border-top: 1px solid var(--line);
-        font-size: 12px;
-        font-weight: 600;
-      }
-
-      .card-links a {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        text-decoration: none;
-      }
-
-      .card-links a:first-child { color: var(--accent); }
-      .card-links a:last-child { color: var(--muted); }
-      .card-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
-      .arrow { font-size: 15px; line-height: 1; }
-
-      .empty-state {
-        display: none;
-        padding: 48px 20px;
-        border: 1px dashed var(--line);
-        border-radius: var(--radius);
-        color: var(--muted);
-        text-align: center;
-      }
-
-      footer {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 22px 0 28px;
-        border-top: 1px solid var(--line);
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      footer a { color: var(--text); text-decoration: none; }
-      footer a:hover { color: var(--accent); }
-
-      @media (max-width: 850px) {
-        .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      }
-
-      @media (max-width: 580px) {
-        .shell { width: min(100% - 28px, 440px); }
-        header { min-height: 65px; }
-        main { padding: 58px 0 72px; }
-        .toolbar { align-items: flex-start; flex-direction: column; margin-top: 48px; }
-        .controls { width: 100%; }
-        input { flex: 1; width: auto; }
-        .grid { grid-template-columns: 1fr; gap: 13px; }
-        .card p { min-height: 0; }
-        footer { flex-direction: column; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="shell">
-      <header>
-        <a class="wordmark" href="#" aria-label="Holger Buick projects home">
-          <span class="mark" aria-hidden="true">h</span>
-          <span>Holger Buick</span>
-        </a>
-        <a class="github-link" href="https://github.com/HolgerBuick" target="_blank" rel="noopener noreferrer">
-          GitHub profile <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </header>
-
-      <main>
-        <p class="eyebrow">Independent projects</p>
-        <h1>Small ideas.<br><span>Real things.</span></h1>
-        <p class="intro">A growing collection of games, learning tools, and experiments. Pick something that catches your eye and have a look around.</p>
-
-        <section aria-labelledby="projects-title">
-          <div class="toolbar">
-            <h2 id="projects-title">Selected projects</h2>
-            <div class="controls">
-              <label class="visually-hidden" for="search">Search projects</label>
-              <input id="search" type="search" placeholder="Find a project…" autocomplete="off">
-              <label class="visually-hidden" for="category">Filter by category</label>
-              <select id="category">
-                  <option value="all">All projects</option>
-                  <option value="games">Games</option>
-                  <option value="learning">Learning</option>
-                  <option value="tools">Tools &amp; experiments</option>
-                </select>
-              </label>
-            </div>
-          </div>
-          <p class="project-count" id="project-count" aria-live="polite"></p>
-          <div class="grid" id="projects"></div>
-          <p class="empty-state" id="empty-state">No projects match that search. Try another name or category.</p>
-        </section>
-      </main>
-
-      <footer>
-        <span>Made with curiosity, one project at a time.</span>
-        <a href="https://github.com/HolgerBuick" target="_blank" rel="noopener noreferrer">More on GitHub ↗</a>
-      </footer>
+$("#apps").innerHTML = apps.map((a) => {
+  const [bg, fg, accent, on] = a.colors;
+  const code = `https://github.com/HolgerBuick/${a.repo}`;
+  const live = `https://holgerbuick.github.io/${a.path || a.repo + "/"}`;
+  return `<article class="app" id="${a.id}" data-group="${a.group}" style="--bg:${bg};--fg:${fg};--accent:${accent};--on-accent:${on}">
+    <div class="text">
+      <div class="title"><img src="${iconOf(a)}" alt="" width="64" height="64"><div><p class="kind">${a.kind}</p><h2>${a.name}</h2></div></div>
+      <p class="hook display">${a.hook}</p>
+      <p class="desc">${a.desc}</p>
+      <ul>${a.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
+      <div class="actions">
+        ${a.noPage ? `<a class="btn main" href="${code}">Zum Code und zur Anleitung</a>` : `<a class="btn main" href="${live}">App öffnen</a><a class="btn" href="${code}">Code ansehen</a>`}
+      </div>
+      ${a.hint ? `<p class="hint">${a.hint}</p>` : ""}
     </div>
+    <div class="screens${a.shots.length === 2 ? " two" : ""}">
+      ${a.shots.map((alt, i) => `<button type="button" class="phone" aria-label="${alt} vergrößern"><img src="img/shots/${a.id}-${i + 1}.webp" alt="${alt}" width="520" height="1040" loading="lazy" decoding="async"></button>`).join("")}
+    </div>
+  </article>`;
+}).join("");
 
-    <script>
-      const projects = [
-        {
-          name: "Foto zu 3D",
-          repo: "3d",
-          category: "tools",
-          label: "3D & AI",
-          description: "Turn photos of an object into a rotatable 3D model, processed right on your phone.",
-          image: "https://opengraph.githubassets.com/ca25679875897c1b9a38a02094139e3e23ac70c5c277c0404622e1c35e9d8f50/HolgerBuick/3d",
-          page: "https://holgerbuick.github.io/3d/"
-        },
-        {
-          name: "Lichtbruch",
-          repo: "3d-game",
-          category: "games",
-          label: "Action puzzle",
-          description: "A mobile-friendly 3D action puzzle: bend light through crystals and outsmart the creatures chasing you.",
-          image: "https://opengraph.githubassets.com/dd72b103e0863a709f0466f06b7df4c1bc89182d3acf990664365fbdb39e708f/HolgerBuick/3d-game",
-          page: "https://holgerbuick.github.io/3d-game/"
-        },
-        {
-          name: "Learning & Knowledge Graph",
-          repo: "colab-knowledge-graph",
-          category: "learning",
-          label: "Learning",
-          description: "An offline-friendly anatomy and physiology learning app, alongside a source-backed knowledge graph.",
-          image: "https://opengraph.githubassets.com/682a48fa1a104c2243cb9599f982439d3acfe8472ac1dd676c3eb7f142b61d6b/HolgerBuick/colab-knowledge-graph",
-          page: "https://holgerbuick.github.io/colab-knowledge-graph/"
-        },
-        {
-          name: "Radio Zeitmaschine",
-          repo: "radiotimemachine",
-          category: "tools",
-          label: "Time travel",
-          description: "Tune into radio recordings from 1900–1990 with an era-inspired interface and a browsable audio archive.",
-          image: "https://opengraph.githubassets.com/e3235fbd758199cf1a5c66fecf955e074ee129373b4b58a7f1a8b4fd527c9d0f/HolgerBuick/radiotimemachine",
-          page: "https://holgerbuick.github.io/radiotimemachine/"
-        },
-        {
-          name: "Dopamin",
-          repo: "dopamin",
-          category: "games",
-          label: "Arcade",
-          description: "A fast, one-thumb action game for browser and phone. Collect sparks, dodge danger, and hit overdrive.",
-          image: "https://opengraph.githubassets.com/9eb0c2491a85fafdac0a36eb4df40a10fa9c7d70835a5d5564af16d2c9cf7619/HolgerBuick/dopamin",
-          page: "https://holgerbuick.github.io/dopamin/"
-        },
-        {
-          name: "Dino-Entdecker",
-          repo: "Dino",
-          category: "learning",
-          label: "Kids & learning",
-          description: "A discovery app for kids, with dinosaur and Pokémon worlds to explore on phone or tablet.",
-          image: "https://opengraph.githubassets.com/f8274fc2d06bef2e50c98fac1d77735e5dc01dea45ad0d294e51082a7417bc60/HolgerBuick/Dino",
-          page: "https://holgerbuick.github.io/Dino/"
-        },
-        {
-          name: "Cube Swap",
-          repo: "3dgame",
-          category: "games",
-          label: "3D puzzle",
-          description: "A playful 3×3×3 cube puzzle with touch gestures, made for phones, tablets, and desktop.",
-          image: "https://opengraph.githubassets.com/3e93e93f71e250b6575d1fdb1ca330fb8f6bd34bfbff24c67e97da414c599407/HolgerBuick/3dgame",
-          page: "https://holgerbuick.github.io/3dgame/"
-        },
-        {
-          name: "Qur'an — Read, Listen, Learn",
-          repo: "koran-app",
-          category: "learning",
-          label: "Reading & learning",
-          description: "Read, listen to, and memorize the Qur'an with study plans and an offline-capable app experience.",
-          image: "https://opengraph.githubassets.com/54f3e9af9b55bb7a0e718ef52cdeefb6e4fd5641eaebc33012b9c0942d8c2995/HolgerBuick/koran-app",
-          page: "https://holgerbuick.github.io/koran-app/"
-        },
-        {
-          name: "Harfimon",
-          repo: "Pokemonlabyrint",
-          category: "learning",
-          label: "Kids & learning",
-          description: "A colorful 3D adventure that helps young children explore the Arabic alphabet across seven islands.",
-          image: "https://opengraph.githubassets.com/0582adb82071cea1ef717d58bc6857e0a624e733199725fbe6e268fe2a38cd59/HolgerBuick/Pokemonlabyrint",
-          page: "https://holgerbuick.github.io/Pokemonlabyrint/"
-        },
-        {
-          name: "Die Insel",
-          repo: "MPgame",
-          category: "games",
-          label: "Multiplayer",
-          description: "A cozy multiplayer island game for small groups: farm, cook, build, and explore together.",
-          image: "https://opengraph.githubassets.com/9401f2935368ca5ac54b93aa8f08b3d6a2f66e58c010306c2783fd2ccef1aa08/HolgerBuick/MPgame"
-        },
-        {
-          name: "Autist",
-          repo: "Autist",
-          category: "tools",
-          label: "Web app",
-          description: "An autism assessment web app project.",
-          image: "https://opengraph.githubassets.com/8575f5d470659a65b697203b279cbb413ed44171a42f57fa2d70c35c99321cae/HolgerBuick/Autist",
-          page: "https://holgerbuick.github.io/Autist/"
-        },
-        {
-          name: "Proben",
-          repo: "Proben",
-          category: "tools",
-          label: "Experiments",
-          description: "A collection of experiments and prototypes.",
-          image: "https://opengraph.githubassets.com/fceeb2622df2b60ea1794b5afc563ddfd6902d30765dda48b641a0b4bf3bdf45/HolgerBuick/Proben"
-        }
-      ];
+const filterTo = (value) => {
+  document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === value));
+  document.querySelectorAll(".app").forEach((el) => { el.hidden = value !== "all" && el.dataset.group !== value; });
+};
+document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => {
+  filterTo(b.dataset.filter);
+  if ($("nav").getBoundingClientRect().top <= 0) $("#apps").scrollIntoView();
+}));
+$("#shelf").addEventListener("click", () => filterTo("all"));
 
-      const grid = document.querySelector("#projects");
-      const search = document.querySelector("#search");
-      const category = document.querySelector("#category");
-      const count = document.querySelector("#project-count");
-      const emptyState = document.querySelector("#empty-state");
+let set = [], at = 0;
+const show = (i) => { at = (i + set.length) % set.length; $("#big").src = set[at].src; $("#big").alt = set[at].alt; };
+$("#apps").addEventListener("click", (e) => {
+  const phone = e.target.closest(".phone");
+  if (!phone) return;
+  set = [...phone.parentElement.querySelectorAll("img")];
+  show(set.indexOf(phone.querySelector("img")));
+  $("#viewer").showModal();
+});
+$("#prev").onclick = () => show(at - 1);
+$("#next").onclick = () => show(at + 1);
+$("#close").onclick = () => $("#viewer").close();
+$("#viewer").addEventListener("click", (e) => { if (e.target === $("#viewer")) $("#viewer").close(); });
+$("#viewer").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
 
-      function renderProjects() {
-        const query = search.value.trim().toLocaleLowerCase();
-        const selectedCategory = category.value;
-        const visibleProjects = projects.filter((project) => {
-          const matchesQuery = `${project.name} ${project.repo} ${project.description}`.toLocaleLowerCase().includes(query);
-          return matchesQuery && (selectedCategory === "all" || project.category === selectedCategory);
-        });
-
-        grid.innerHTML = visibleProjects.map((project) => {
-          const repositoryUrl = `https://github.com/HolgerBuick/${encodeURIComponent(project.repo)}`;
-          const projectUrl = project.page || repositoryUrl;
-          const projectLinkLabel = project.page ? "Open project" : "Explore repo";
-          return `
-            <article class="card">
-              <a class="cover" href="${projectUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${project.name}">
-                <img src="${project.image}" alt="${project.name} project preview" loading="lazy" decoding="async">
-                <span class="cover-label">${project.label}</span>
-              </a>
-              <div class="card-body">
-                <div class="card-heading">
-                  <h3>${project.name}</h3>
-                  <span class="category">${project.category === "tools" ? "Tools" : project.category}</span>
-                </div>
-                <p>${project.description}</p>
-                <div class="card-links">
-                  <a href="${projectUrl}" target="_blank" rel="noopener noreferrer">${projectLinkLabel} <span class="arrow" aria-hidden="true">↗</span></a>
-                  <a href="${repositoryUrl}" target="_blank" rel="noopener noreferrer">Source <span class="arrow" aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join("");
-
-        count.textContent = `${visibleProjects.length} ${visibleProjects.length === 1 ? "project" : "projects"}`;
-        emptyState.style.display = visibleProjects.length ? "none" : "block";
-      }
-
-      search.addEventListener("input", renderProjects);
-      category.addEventListener("change", renderProjects);
-      renderProjects();
-    </script>
-  </body>
+// Direktlinks wie …/#radio erst nach dem Aufbau anspringen
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
 </html>
