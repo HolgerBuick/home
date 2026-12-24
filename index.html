@@ -51,20 +51,23 @@ nav .wrap { display: flex; gap: 8px; padding: 10px 0; overflow-x: auto; }
 nav button { flex: none; min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
 nav button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
-main { padding: 34px 0 40px; }
-.app { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: center; margin-bottom: 26px; padding: 44px; border-radius: 34px; background: var(--bg); color: var(--fg); overflow: hidden; }
+main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 34px 0 40px; }
+.app { min-width: 0; display: flex; flex-direction: column; padding: 26px; border-radius: 28px; background: var(--bg); color: var(--fg); overflow: hidden; }
 .app[hidden] { display: none; }
-.app:nth-of-type(even) .text { order: 2; }
+.app.open { grid-column: 1 / -1; }
+.more { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 30px; align-items: center; margin-top: 26px; }
+.more[hidden] { display: none; }
 .title { display: flex; align-items: center; gap: 16px; }
 .title img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
-.app h2 { margin: 0; font-size: clamp(32px, 4.2vw, 48px); font-weight: 720; }
+.app h2 { margin: 0; font-size: clamp(27px, 3vw, 36px); font-weight: 720; overflow-wrap: anywhere; }
 .kind { margin: 0 0 4px; font-size: 14px; opacity: .8; }
-.hook { margin: 24px 0 10px; font-size: 23px; font-weight: 600; line-height: 1.25; }
+.hook { margin: 16px 0 0; font-size: 20px; font-weight: 600; line-height: 1.25; }
 .app p.desc { margin: 0; opacity: .88; }
 .app ul { margin: 18px 0 0; padding: 0 0 0 1.1em; font-size: 15px; }
 .app li { margin-bottom: 5px; }
+.more .actions { margin-top: 0; }
 .app li::marker { color: var(--accent); }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 20px; }
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 99px; border: 1.5px solid currentColor; font-weight: 650; font-size: 15px; text-decoration: none; }
 .btn.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 button.btn { background: none; color: inherit; font-family: inherit; cursor: pointer; }
@@ -97,15 +100,14 @@ footer { padding: 34px 0 48px; border-top: 1px solid var(--line); color: var(--s
 footer p { max-width: 75ch; margin: 0 0 8px; }
 
 @media (max-width: 900px) {
-  .app { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 28px 22px; border-radius: 26px; }
-  .app:nth-of-type(even) .text { order: 0; }
+  .more { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); gap: 14px; } .app { padding: 22px; border-radius: 24px; } }
 @media (max-width: 520px) {
-  header { padding-top: 40px; }
-  .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; justify-items: center; }
-  .shelf li { min-width: 0; }
-  .shelf a { width: 100%; overflow-wrap: anywhere; hyphens: auto; }
-  .shelf img { margin-inline: auto; max-width: 100%; height: auto; aspect-ratio: 1; }
+  header { padding: 24px 0; }
+  .logo { width: min(260px, 70vw); margin-inline: auto; }
+  .brand { width: 100%; }
+  .shelf { display: none; }
   .phone { flex-basis: 56%; }
   .phone:nth-child(2) { margin-right: -28%; }
   .phone:nth-child(3) { margin-left: -28%; }
@@ -185,7 +187,7 @@ const apps = [
   { id: "dopamin", name: "Dopamin", repo: "dopamin", group: "spielen", kind: "Schnelles Arcade-Spiel", colors: ["#1a0b2e", "#f6ecff", "#ff4d8d", "#22000f"],
     hook: "Ein Finger, pures Adrenalin.",
     desc: "Du steuerst einen leuchtenden Kern, sammelst Funken und weichst allem Roten aus. Knappe Manöver füllen die Leiste, bis der Overdrive zündet.",
-    facts: ["Bosse, Kräfte zum Wählen und Upgrades", "Reise mit Etappen und Sternen", "Tägliche Missionen und Belohnungen"],
+    facts: ["Bosse, Kräfte zum Wählen und Upgrades", "Reise mit Etappen und Sternen", "Tageslauf, Wochen-Aufgabe und Trophäen"],
     shots: ["Eine laufende Runde mit Funken und Gegnern", "Startbildschirm von Dopamin", "Die Reisekarte mit Etappen"] },
   { id: "cube", name: "Cube Swap", repo: "3dgame", group: "spielen", kind: "3D-Puzzle · Oberfläche auf Englisch", colors: ["#0e1630", "#e9edff", "#7ea2ff", "#06102b"],
     hook: "Ein Würfel, in den man hineinsehen kann.",
@@ -195,29 +197,29 @@ const apps = [
   { id: "insel", name: "Die Insel", repo: "MPgame", group: "spielen", kind: "Gemeinsames Inselleben · 2 bis 8 Personen", colors: ["#d8edc4", "#17301a", "#2c6e3f", "#ffffff"], url: "https://insel.tsoo.de/",
     hook: "Sammeln, anbauen, bauen. Zusammen.",
     desc: "Eine gemütliche Welt für kleine private Gruppen: Bäume fällen, Felder bestellen, Tiere halten, kochen, bauen und zu weiteren Inseln fliegen.",
-    facts: ["Eigene Welt mit Beitrittscode", "Ziele, Abzeichen, Markt und Inselkarte", "Deutsch oder Englisch"],
+    facts: ["Eigene Welt mit Beitrittscode", "Angeln, Schatzkarten, Markt und Ziele", "Deutsch oder Englisch"],
     hint: "Zum Mitspielen legst du dir beim ersten Besuch ein Konto an.",
     shots: ["Figur auf der Wiese mit Baumenü", "Karte mit drei Inseln", "Wiese mit Bäumen und Steinen"] },
   { id: "harfimon", name: "Harfimon", repo: "Pokemonlabyrint", group: "lernen", kind: "Arabisches Alphabet · ab etwa 5 Jahren", colors: ["#bfe6f7", "#14304a", "#2e2a72", "#ffffff"],
     hook: "Buchstaben finden heißt Freunde finden.",
     desc: "Auf sieben Inseln leben 28 freundliche Fantasiewesen, eines zu jedem Buchstaben. Mit kleinen Hör- und Suchspielen werden sie zu Freunden.",
-    facts: ["Figur durch eine 3D-Welt führen", "Hören, erkennen und Buchstaben nachfahren", "Nach dem ersten Start auch ohne Internet"],
+    facts: ["Figur durch eine 3D-Welt führen", "Über 160 Wörter entdecken und aus Buchstaben bauen", "Gesprochen wird Arabisch, nach dem ersten Start auch ohne Internet"],
     shots: ["Die Blumenwiese mit den ersten Buchstaben", "Auswahl der eigenen Figur", "Titelbild der Buchstaben-Inseln"] },
   { id: "dino", name: "Dino-Entdecker", repo: "Dino", group: "lernen", kind: "Wissens-App für Kinder", colors: ["#f5d98e", "#22391f", "#1f5130", "#ffffff"],
     hook: "200 Millionen Jahre zurück.",
     desc: "Dinosaurier im Lexikon kennenlernen, im Quiz raten, Sticker sammeln und Memory spielen. Texte lassen sich vorlesen. Eine zweite Welt gehört den Pokémon.",
-    facts: ["Große Knöpfe und Vorlesefunktion", "Sticker-Album mit 31 Plätzen", "Bilder aus Wikipedia und Wikimedia Commons"],
+    facts: ["Große Knöpfe und Vorlesefunktion", "Sticker-Album mit 42 Urzeit-Tieren", "Bilder aus Wikipedia und Wikimedia Commons"],
     shots: ["Startseite mit einem Tyrannosaurus-Skelett", "Das Dino-Lexikon mit Fotos", "Eine Quizfrage zum Protoceratops"] },
   { id: "koran", name: "Koran", repo: "koran-app", group: "lernen", kind: "Lesen, Hören, Lernen", colors: ["#0f4a3c", "#f4efdf", "#e3c478", "#1d1603"],
     hook: "Lesen, hören und auswendig lernen.",
     desc: "Alle 114 Suren mit arabischem Text, deutscher Übersetzung und Umschrift, dazu Rezitation Vers für Vers und ein Plan für das eigene Tempo.",
-    facts: ["Über 30 Rezitatoren, Wiederholen von Abschnitten", "Hifz-Trainer, Karteikarten und Quiz", "Text offline, Audio zum Speichern"],
-    shots: ["Sure Al-Fatiha mit Übersetzung", "Startseite mit Leseplan", "Die Lernmöglichkeiten"] },
-  { id: "anatomie", name: "Anatomie lernen", repo: "colab-knowledge-graph", path: "colab-knowledge-graph/learning-app/", group: "lernen", kind: "Anatomie und Physiologie · auf Englisch", colors: ["#e3e8fb", "#161f45", "#3f55d6", "#ffffff"],
+    facts: ["Über 30 Rezitatoren, das gesprochene Wort ist markiert", "Arabisch verstehen: Suren Wort für Wort", "Hifz-Trainer, Karteikarten und Quiz", "Lernstand auf mehreren Geräten, Text offline"],
+    shots: ["Sure Al-Fatiha mit Übersetzung", "Startseite mit Leseplan", "Arabisch verstehen: die Lektionen"] },
+  { id: "anatomie", name: "Anatomie lernen", repo: "colab-knowledge-graph", path: "colab-knowledge-graph/learning-app/", group: "lernen", kind: "Anatomie und Physiologie · Deutsch und Englisch", colors: ["#e3e8fb", "#161f45", "#3f55d6", "#ffffff"],
     hook: "Den Körper als Zusammenhang verstehen.",
-    desc: "Eine Lern-App mit Gliederung, Karteikarten, Quiz und Fallbeispielen. Dazu gehört ein Wissensgraph, dessen Aussagen mit Quellen belegt sind.",
-    facts: ["12 Datensätze mit über 4.000 Strukturen", "Wiederholen nach Plan", "Nach dem Laden ohne Internet nutzbar"],
-    shots: ["Gliederung des Herz-Kreislauf-Systems", "Eine Karteikarte zum Herzen", "Die Tagesübersicht"] },
+    desc: "Eine Lern-App mit Gliederung, Karteikarten, Quiz und kniffligen Fällen zum Lösen, auch nach Gehör mit echten Herz- und Lungengeräuschen.",
+    facts: ["13 Datensätze mit über 4.600 Einträgen", "Über 70 Fälle, dazu eine Bibliothek häufiger Krankheiten", "Lernstand auf mehreren Geräten, Lernen in der Gruppe"],
+    shots: ["Gliederung des Herz-Kreislauf-Systems", "Eine Karteikarte zum rechten Vorhof", "Die Tagesübersicht mit einem Fall"] },
   { id: "radio", name: "Radio-Zeitmaschine", repo: "radiotimemachine", group: "nuetzlich", kind: "Tondokumente von 1900 bis 1990", colors: ["#3a2415", "#f7e9d2", "#f0a93c", "#271700"],
     hook: "Dreh am Jahr und hör hin.",
     desc: "Jede Epoche bekommt ihr eigenes Gerät, vom Grammophon über das Kathedralradio bis zum Kofferradio. Du hörst Reden, Nachrichten und Musik aus dem gewählten Jahr.",
@@ -239,21 +241,39 @@ $("#apps").innerHTML = apps.map((a) => {
   const [bg, fg, accent, on] = a.colors;
   const live = a.url || `https://holgerbuick.github.io/${a.path || a.repo + "/"}`;
   return `<article class="app" id="${a.id}" data-group="${a.group}" style="--bg:${bg};--fg:${fg};--accent:${accent};--on-accent:${on}">
-    <div class="text">
-      <div class="title"><img src="${iconOf(a)}" alt="" width="64" height="64"><div><p class="kind">${a.kind}</p><h2>${a.name}</h2></div></div>
-      <p class="hook display">${a.hook}</p>
-      <p class="desc">${a.desc}</p>
-      <ul>${a.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
-      <div class="actions">
-        <a class="btn main" data-live href="${live}">App öffnen</a><button type="button" class="btn" data-share="${a.id}">Teilen</button>
-      </div>
-      ${a.hint ? `<p class="hint">${a.hint}</p>` : ""}
+    <div class="title"><img src="${iconOf(a)}" alt="" width="64" height="64"><div><p class="kind">${a.kind}</p><h2>${a.name}</h2></div></div>
+    <p class="hook display">${a.hook}</p>
+    <div class="actions">
+      <a class="btn main" data-live href="${live}">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-${a.id}">Mehr ansehen</button>
     </div>
-    <div class="screens${a.shots.length === 2 ? " two" : ""}">
-      ${a.shots.map((alt, i) => `<button type="button" class="phone" aria-label="${alt} vergrößern"><img src="img/shots/${a.id}-${i + 1}.webp" alt="${alt}" width="520" height="1040" loading="lazy" decoding="async"></button>`).join("")}
+    <div class="more" id="more-${a.id}" hidden>
+      <div>
+        <p class="desc">${a.desc}</p>
+        <ul>${a.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
+        ${a.hint ? `<p class="hint">${a.hint}</p>` : ""}
+        <div class="actions"><button type="button" class="btn" data-share="${a.id}">Teilen</button></div>
+      </div>
+      <div class="screens${a.shots.length === 2 ? " two" : ""}">
+        ${a.shots.map((alt, i) => `<button type="button" class="phone" aria-label="${alt} vergrößern"><img src="img/shots/${a.id}-${i + 1}.webp" alt="${alt}" width="520" height="1040" loading="lazy" decoding="async"></button>`).join("")}
+      </div>
     </div>
   </article>`;
 }).join("");
+
+const openCard = (card, open = true) => {
+  card.classList.toggle("open", open);
+  card.querySelector(".more").hidden = !open;
+  const button = card.querySelector("[data-more]");
+  button.setAttribute("aria-expanded", open);
+  button.textContent = open ? "Weniger" : "Mehr ansehen";
+};
+$("#apps").addEventListener("click", (e) => {
+  const button = e.target.closest("[data-more]");
+  if (!button) return;
+  const card = button.closest(".app");
+  openCard(card, !card.classList.contains("open"));
+  card.scrollIntoView({ block: "nearest" });
+});
 
 const filterTo = (value) => {
   document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === value));
@@ -263,7 +283,12 @@ document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click
   filterTo(b.dataset.filter);
   if ($("nav").getBoundingClientRect().top <= 0) $("#apps").scrollIntoView();
 }));
-$("#shelf").addEventListener("click", () => filterTo("all"));
+$("#shelf").addEventListener("click", (e) => {
+  const link = e.target.closest("a");
+  if (!link) return;
+  filterTo("all");
+  openCard(document.querySelector(link.hash));
+});
 
 // Teilen über das Menü des Geräts, sonst den Link kopieren
 let toastTimer;
@@ -290,6 +315,7 @@ $("#random").onclick = () => {
   const others = apps.filter((a) => a.id !== last);
   last = others[Math.floor(Math.random() * others.length)].id;
   document.querySelectorAll(".app").forEach((el) => el.classList.toggle("spot", el.id === last));
+  openCard(document.getElementById(last));
   document.getElementById(last).scrollIntoView();
 };
 
@@ -309,7 +335,8 @@ $("#viewer").addEventListener("click", (e) => { if (e.target === $("#viewer")) $
 $("#viewer").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
 
 // Direktlinks wie …/#radio erst nach dem Aufbau anspringen
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+const target = document.getElementById(location.hash.slice(1));
+if (target?.classList.contains("app")) { openCard(target); target.scrollIntoView(); }
 </script>
 </body>
 </html>
