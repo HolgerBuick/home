@@ -143,7 +143,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
 </nav>
 
 <main class="wrap" id="apps"></main>
-<noscript><p class="wrap">Für die App-Liste wird JavaScript benötigt. Alle Projekte findest du auch auf <a href="https://github.com/HolgerBuick">GitHub</a>.</p></noscript>
+<noscript><p class="wrap">Für die App-Liste wird JavaScript benötigt.</p></noscript>
 
 <section class="wrap" aria-label="Hilfe">
   <details class="help">
@@ -159,7 +159,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
 <footer class="wrap">
   <p>Die Bildschirmfotos stammen aus den Apps selbst, aufgenommen im Handyformat.</p>
   <p>Dino-Fotos darin von Wikimedia Commons, Urheber und Lizenz jeweils auf der Bildseite: <a href="https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg">Tyrannosaurus</a>, <a href="https://commons.wikimedia.org/wiki/File:Triceratops_herd_AM.jpg">Triceratops</a>, <a href="https://commons.wikimedia.org/wiki/File:Journal.pone.0138352.g001A.jpg">Stegosaurus</a>, <a href="https://commons.wikimedia.org/wiki/File:Brachiosaurus_mount.jpg">Brachiosaurus</a>, <a href="https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg">Velociraptor</a>, <a href="https://commons.wikimedia.org/wiki/File:CM_Diplodocus.jpg">Diplodocus</a>, <a href="https://commons.wikimedia.org/wiki/File:Andrewsi.jpg">Protoceratops</a>.</p>
-  <p><a href="https://github.com/HolgerBuick">Alle Projekte auf GitHub</a></p>
+  <p><a href="impressum.html">Impressum und Datenschutz</a></p>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
@@ -233,11 +233,10 @@ const apps = [
 const $ = (s) => document.querySelector(s);
 const iconOf = (a) => `img/icons/${a.id}.${a.icon || "webp"}`;
 
-$("#shelf").innerHTML = apps.map((a) => `<li><a href="#${a.id}"><img src="${iconOf(a)}" alt="" width="68" height="68">${a.name.replace("Autismus-Selbsteinschätzung", "Selbsttest")}</a></li>`).join("");
+$("#shelf").innerHTML = apps.map((a) => `<li><a href="#${a.id}"><img src="${iconOf(a)}" alt="" width="68" height="68">${a.name}</a></li>`).join("");
 
 $("#apps").innerHTML = apps.map((a) => {
   const [bg, fg, accent, on] = a.colors;
-  const code = `https://github.com/HolgerBuick/${a.repo}`;
   const live = a.url || `https://holgerbuick.github.io/${a.path || a.repo + "/"}`;
   return `<article class="app" id="${a.id}" data-group="${a.group}" style="--bg:${bg};--fg:${fg};--accent:${accent};--on-accent:${on}">
     <div class="text">
@@ -246,7 +245,7 @@ $("#apps").innerHTML = apps.map((a) => {
       <p class="desc">${a.desc}</p>
       <ul>${a.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
       <div class="actions">
-        <a class="btn main" data-live href="${live}">App öffnen</a><button type="button" class="btn" data-share="${a.id}">Teilen</button><a class="btn" href="${code}">Code</a>
+        <a class="btn main" data-live href="${live}">App öffnen</a><button type="button" class="btn" data-share="${a.id}">Teilen</button>
       </div>
       ${a.hint ? `<p class="hint">${a.hint}</p>` : ""}
     </div>
