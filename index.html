@@ -29,27 +29,27 @@ a { color: inherit; }
 h1, h2, h3, .display { font-family: Bricolage, system-ui, sans-serif; line-height: 1.02; letter-spacing: -.025em; }
 .wrap { width: min(1140px, 100% - 36px); margin-inline: auto; }
 
-header { padding: 40px 0 36px; }
-.mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; }
-.brand { margin: 0; text-align: center; }
-.logo { display: block; width: min(440px, 82vw); height: auto; }
+header { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); grid-template-areas: "brand title" "brand lead" "brand tools" "shelf shelf"; align-content: start; column-gap: 40px; padding: 28px 0 24px; }
+.brand { grid-area: brand; align-self: center; margin: 0; text-align: center; }
+.logo { display: block; width: 100%; height: auto; }
 .say { margin: 0; font-size: 14px; color: var(--soft); }
-.headline { flex: 1 1 380px; }
-.tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+h1 { grid-area: title; margin: 0; font-size: clamp(34px, 4.4vw, 54px); font-weight: 750; }
+.lead { grid-area: lead; max-width: 62ch; margin: 12px 0 0; font-size: 18px; color: var(--soft); }
+.tools { grid-area: tools; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .tools button { min-height: 48px; padding: 0 22px; border-radius: 99px; border: 1.5px solid var(--ink); background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
 .tools button:first-child { background: var(--ink); color: var(--paper); }
-.who { margin: 0 0 14px; font-weight: 650; color: var(--soft); }
-h1 { margin: 0; max-width: 14ch; font-size: clamp(38px, 5.6vw, 66px); font-weight: 750; }
-.lead { max-width: 56ch; margin: 22px 0 0; font-size: clamp(17px, 2.2vw, 20px); color: var(--soft); }
-.shelf { display: flex; flex-wrap: wrap; gap: 14px; margin: 38px 0 0; padding: 0; list-style: none; }
-.shelf a { display: block; width: 68px; text-decoration: none; text-align: center; font-size: 11px; line-height: 1.25; color: var(--soft); }
-.shelf img { width: 68px; height: 68px; border-radius: 17px; display: block; margin-bottom: 7px; box-shadow: 0 6px 16px rgb(40 30 10 / 18%); transition: transform .18s; }
+.overview { grid-area: shelf; margin-top: 26px; }
+.shelf { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 16px 8px; margin: 0; padding: 0; list-style: none; }
+.shelf a { display: block; text-decoration: none; text-align: center; font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
+.shelf img { width: 100%; max-width: 72px; height: auto; aspect-ratio: 1; border-radius: 24%; display: block; margin: 0 auto 7px; box-shadow: 0 6px 16px rgb(40 30 10 / 18%); transition: transform .18s; }
 .shelf a:hover img { transform: translateY(-5px) rotate(-3deg); }
+.up { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 8; min-height: 48px; padding: 0 18px; border: 1.5px solid var(--paper); border-radius: 99px; background: var(--ink); color: var(--paper); font: inherit; font-size: 15px; font-weight: 650; box-shadow: 0 6px 18px rgb(0 0 0 / 30%); cursor: pointer; }
+.up[hidden] { display: none; }
 
-nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 94%, transparent); border-block: 1px solid var(--line); backdrop-filter: blur(10px); }
-nav .wrap { display: flex; gap: 8px; padding: 10px 0; overflow-x: auto; }
-nav button { flex: none; min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
-nav button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.filter { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 94%, transparent); border-block: 1px solid var(--line); backdrop-filter: blur(10px); }
+.filter .wrap { display: flex; gap: 8px; padding: 10px 0; overflow-x: auto; }
+.filter button { flex: none; min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+.filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 34px 0 40px; }
 .app { min-width: 0; display: flex; flex-direction: column; padding: 26px; border-radius: 28px; background: var(--bg); color: var(--fg); overflow: hidden; }
@@ -96,51 +96,59 @@ dialog img { display: block; max-width: min(520px, 94vw); max-height: 82dvh; wid
 .toast { position: fixed; left: 50%; bottom: 22px; z-index: 9; translate: -50% 0; padding: 12px 20px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 15px; }
 .toast:empty { display: none; }
 .app.spot { outline: 4px solid var(--red); outline-offset: 3px; }
-footer { padding: 34px 0 48px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+footer { padding: 34px 0 84px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
 footer p { max-width: 75ch; margin: 0 0 8px; }
 
 @media (max-width: 900px) {
   .more { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); gap: 14px; } .app { padding: 22px; border-radius: 24px; } }
+@media (max-width: 900px) {
+  header { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); grid-template-areas: "brand title" "shelf shelf" "lead lead" "tools tools"; column-gap: 20px; }
+  .lead { margin-top: 24px; }
+  .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
 @media (max-width: 520px) {
-  header { padding: 24px 0; }
-  .logo { width: min(260px, 70vw); margin-inline: auto; }
-  .brand { width: 100%; }
-  .shelf { display: none; }
+  header { grid-template-columns: minmax(0, 116px) minmax(0, 1fr); column-gap: 14px; padding: 16px 0 20px; }
+  h1 { font-size: clamp(25px, 8vw, 34px); }
+  .say { font-size: 12px; }
+  .overview { margin-top: 18px; }
+  .shelf { gap: 14px 6px; }
+  .shelf a { font-size: 11px; }
+  .lead { font-size: 16px; }
+  .filter .wrap { gap: 6px; }
+  .filter button { flex: auto; padding: 0 10px; white-space: nowrap; }
+  .filter .zum { display: none; }
   .phone { flex-basis: 56%; }
   .phone:nth-child(2) { margin-right: -28%; }
   .phone:nth-child(3) { margin-left: -28%; }
   .screens.two .phone { flex-basis: 52%; }
 }
+@media (min-width: 901px) and (max-width: 1100px) { .shelf a { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
 <header class="wrap">
-  <div class="mast">
-    <div class="brand">
+  <div class="brand">
       <svg class="logo" viewBox="20 0 500 345" role="img" aria-label="tsoo, gesprochen wie Zoo"><defs><path id="bar" d="M 62 112 C 90 76 130 78 172 90 C 214 102 254 96 300 68"/><path id="diag" d="M 278 42 C 268 68 260 88 250 104 C 218 154 170 206 106 264"/><path id="s" d="M 252 194 C 232 168 182 174 184 207 C 186 236 258 234 252 267 C 244 304 176 296 134 282 C 108 272 84 272 58 296"/><path id="o1" d="M 334 188 C 294 188 276 232 282 262 C 290 300 342 298 360 258 C 376 220 364 188 334 188 C 320 188 312 196 308 204"/><path id="o2" d="M 452 188 C 412 188 394 232 400 262 C 408 300 460 298 478 258 C 494 220 482 188 452 188 C 438 188 430 196 426 204"/></defs><g fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><use href="#bar" x="-11.5" y="9.6"/><use href="#bar" x="-10.9" y="9.2"/><use href="#bar" x="-10.3" y="8.7"/><use href="#bar" x="-9.8" y="8.2"/><use href="#bar" x="-9.2" y="7.7"/><use href="#bar" x="-8.6" y="7.2"/><use href="#bar" x="-8.0" y="6.8"/><use href="#bar" x="-7.5" y="6.3"/><use href="#bar" x="-6.9" y="5.8"/><use href="#bar" x="-6.3" y="5.3"/><use href="#bar" x="-5.7" y="4.8"/><use href="#bar" x="-5.2" y="4.3"/><use href="#bar" x="-4.6" y="3.9"/><use href="#bar" x="-4.0" y="3.4"/><use href="#bar" x="-3.4" y="2.9"/><use href="#bar" x="-2.9" y="2.4"/><use href="#bar" x="-2.3" y="1.9"/><use href="#bar" x="-1.7" y="1.4"/><use href="#bar" x="-1.1" y="1.0"/><use href="#bar" x="-0.6" y="0.5"/><use href="#bar" x="0.0" y="-0.0"/><use href="#bar" x="0.6" y="-0.5"/><use href="#bar" x="1.1" y="-1.0"/><use href="#bar" x="1.7" y="-1.4"/><use href="#bar" x="2.3" y="-1.9"/><use href="#bar" x="2.9" y="-2.4"/><use href="#bar" x="3.4" y="-2.9"/><use href="#bar" x="4.0" y="-3.4"/><use href="#bar" x="4.6" y="-3.9"/><use href="#bar" x="5.2" y="-4.3"/><use href="#bar" x="5.7" y="-4.8"/><use href="#bar" x="6.3" y="-5.3"/><use href="#bar" x="6.9" y="-5.8"/><use href="#bar" x="7.5" y="-6.3"/><use href="#bar" x="8.0" y="-6.8"/><use href="#bar" x="8.6" y="-7.2"/><use href="#bar" x="9.2" y="-7.7"/><use href="#bar" x="9.8" y="-8.2"/><use href="#bar" x="10.3" y="-8.7"/><use href="#bar" x="10.9" y="-9.2"/><use href="#bar" x="11.5" y="-9.6"/></g><g fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><use href="#diag" x="-11.5" y="9.6"/><use href="#diag" x="-10.9" y="9.2"/><use href="#diag" x="-10.3" y="8.7"/><use href="#diag" x="-9.8" y="8.2"/><use href="#diag" x="-9.2" y="7.7"/><use href="#diag" x="-8.6" y="7.2"/><use href="#diag" x="-8.0" y="6.8"/><use href="#diag" x="-7.5" y="6.3"/><use href="#diag" x="-6.9" y="5.8"/><use href="#diag" x="-6.3" y="5.3"/><use href="#diag" x="-5.7" y="4.8"/><use href="#diag" x="-5.2" y="4.3"/><use href="#diag" x="-4.6" y="3.9"/><use href="#diag" x="-4.0" y="3.4"/><use href="#diag" x="-3.4" y="2.9"/><use href="#diag" x="-2.9" y="2.4"/><use href="#diag" x="-2.3" y="1.9"/><use href="#diag" x="-1.7" y="1.4"/><use href="#diag" x="-1.1" y="1.0"/><use href="#diag" x="-0.6" y="0.5"/><use href="#diag" x="0.0" y="-0.0"/><use href="#diag" x="0.6" y="-0.5"/><use href="#diag" x="1.1" y="-1.0"/><use href="#diag" x="1.7" y="-1.4"/><use href="#diag" x="2.3" y="-1.9"/><use href="#diag" x="2.9" y="-2.4"/><use href="#diag" x="3.4" y="-2.9"/><use href="#diag" x="4.0" y="-3.4"/><use href="#diag" x="4.6" y="-3.9"/><use href="#diag" x="5.2" y="-4.3"/><use href="#diag" x="5.7" y="-4.8"/><use href="#diag" x="6.3" y="-5.3"/><use href="#diag" x="6.9" y="-5.8"/><use href="#diag" x="7.5" y="-6.3"/><use href="#diag" x="8.0" y="-6.8"/><use href="#diag" x="8.6" y="-7.2"/><use href="#diag" x="9.2" y="-7.7"/><use href="#diag" x="9.8" y="-8.2"/><use href="#diag" x="10.3" y="-8.7"/><use href="#diag" x="10.9" y="-9.2"/><use href="#diag" x="11.5" y="-9.6"/></g><g fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><use href="#s" x="-11.5" y="9.6"/><use href="#s" x="-10.9" y="9.2"/><use href="#s" x="-10.3" y="8.7"/><use href="#s" x="-9.8" y="8.2"/><use href="#s" x="-9.2" y="7.7"/><use href="#s" x="-8.6" y="7.2"/><use href="#s" x="-8.0" y="6.8"/><use href="#s" x="-7.5" y="6.3"/><use href="#s" x="-6.9" y="5.8"/><use href="#s" x="-6.3" y="5.3"/><use href="#s" x="-5.7" y="4.8"/><use href="#s" x="-5.2" y="4.3"/><use href="#s" x="-4.6" y="3.9"/><use href="#s" x="-4.0" y="3.4"/><use href="#s" x="-3.4" y="2.9"/><use href="#s" x="-2.9" y="2.4"/><use href="#s" x="-2.3" y="1.9"/><use href="#s" x="-1.7" y="1.4"/><use href="#s" x="-1.1" y="1.0"/><use href="#s" x="-0.6" y="0.5"/><use href="#s" x="0.0" y="-0.0"/><use href="#s" x="0.6" y="-0.5"/><use href="#s" x="1.1" y="-1.0"/><use href="#s" x="1.7" y="-1.4"/><use href="#s" x="2.3" y="-1.9"/><use href="#s" x="2.9" y="-2.4"/><use href="#s" x="3.4" y="-2.9"/><use href="#s" x="4.0" y="-3.4"/><use href="#s" x="4.6" y="-3.9"/><use href="#s" x="5.2" y="-4.3"/><use href="#s" x="5.7" y="-4.8"/><use href="#s" x="6.3" y="-5.3"/><use href="#s" x="6.9" y="-5.8"/><use href="#s" x="7.5" y="-6.3"/><use href="#s" x="8.0" y="-6.8"/><use href="#s" x="8.6" y="-7.2"/><use href="#s" x="9.2" y="-7.7"/><use href="#s" x="9.8" y="-8.2"/><use href="#s" x="10.3" y="-8.7"/><use href="#s" x="10.9" y="-9.2"/><use href="#s" x="11.5" y="-9.6"/></g><g fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><use href="#o1" x="-10.0" y="8.4"/><use href="#o1" x="-9.5" y="7.9"/><use href="#o1" x="-9.0" y="7.5"/><use href="#o1" x="-8.5" y="7.1"/><use href="#o1" x="-8.0" y="6.7"/><use href="#o1" x="-7.5" y="6.3"/><use href="#o1" x="-7.0" y="5.9"/><use href="#o1" x="-6.5" y="5.4"/><use href="#o1" x="-6.0" y="5.0"/><use href="#o1" x="-5.5" y="4.6"/><use href="#o1" x="-5.0" y="4.2"/><use href="#o1" x="-4.5" y="3.8"/><use href="#o1" x="-4.0" y="3.3"/><use href="#o1" x="-3.5" y="2.9"/><use href="#o1" x="-3.0" y="2.5"/><use href="#o1" x="-2.5" y="2.1"/><use href="#o1" x="-2.0" y="1.7"/><use href="#o1" x="-1.5" y="1.3"/><use href="#o1" x="-1.0" y="0.8"/><use href="#o1" x="-0.5" y="0.4"/><use href="#o1" x="0.0" y="-0.0"/><use href="#o1" x="0.5" y="-0.4"/><use href="#o1" x="1.0" y="-0.8"/><use href="#o1" x="1.5" y="-1.3"/><use href="#o1" x="2.0" y="-1.7"/><use href="#o1" x="2.5" y="-2.1"/><use href="#o1" x="3.0" y="-2.5"/><use href="#o1" x="3.5" y="-2.9"/><use href="#o1" x="4.0" y="-3.3"/><use href="#o1" x="4.5" y="-3.8"/><use href="#o1" x="5.0" y="-4.2"/><use href="#o1" x="5.5" y="-4.6"/><use href="#o1" x="6.0" y="-5.0"/><use href="#o1" x="6.5" y="-5.4"/><use href="#o1" x="7.0" y="-5.9"/><use href="#o1" x="7.5" y="-6.3"/><use href="#o1" x="8.0" y="-6.7"/><use href="#o1" x="8.5" y="-7.1"/><use href="#o1" x="9.0" y="-7.5"/><use href="#o1" x="9.5" y="-7.9"/><use href="#o1" x="10.0" y="-8.4"/><use href="#o2" x="-10.0" y="8.4"/><use href="#o2" x="-9.5" y="7.9"/><use href="#o2" x="-9.0" y="7.5"/><use href="#o2" x="-8.5" y="7.1"/><use href="#o2" x="-8.0" y="6.7"/><use href="#o2" x="-7.5" y="6.3"/><use href="#o2" x="-7.0" y="5.9"/><use href="#o2" x="-6.5" y="5.4"/><use href="#o2" x="-6.0" y="5.0"/><use href="#o2" x="-5.5" y="4.6"/><use href="#o2" x="-5.0" y="4.2"/><use href="#o2" x="-4.5" y="3.8"/><use href="#o2" x="-4.0" y="3.3"/><use href="#o2" x="-3.5" y="2.9"/><use href="#o2" x="-3.0" y="2.5"/><use href="#o2" x="-2.5" y="2.1"/><use href="#o2" x="-2.0" y="1.7"/><use href="#o2" x="-1.5" y="1.3"/><use href="#o2" x="-1.0" y="0.8"/><use href="#o2" x="-0.5" y="0.4"/><use href="#o2" x="0.0" y="-0.0"/><use href="#o2" x="0.5" y="-0.4"/><use href="#o2" x="1.0" y="-0.8"/><use href="#o2" x="1.5" y="-1.3"/><use href="#o2" x="2.0" y="-1.7"/><use href="#o2" x="2.5" y="-2.1"/><use href="#o2" x="3.0" y="-2.5"/><use href="#o2" x="3.5" y="-2.9"/><use href="#o2" x="4.0" y="-3.3"/><use href="#o2" x="4.5" y="-3.8"/><use href="#o2" x="5.0" y="-4.2"/><use href="#o2" x="5.5" y="-4.6"/><use href="#o2" x="6.0" y="-5.0"/><use href="#o2" x="6.5" y="-5.4"/><use href="#o2" x="7.0" y="-5.9"/><use href="#o2" x="7.5" y="-6.3"/><use href="#o2" x="8.0" y="-6.7"/><use href="#o2" x="8.5" y="-7.1"/><use href="#o2" x="9.0" y="-7.5"/><use href="#o2" x="9.5" y="-7.9"/><use href="#o2" x="10.0" y="-8.4"/></g></svg>
       <p class="say">sprich: Zoo</p>
     </div>
-    <div class="headline">
-      <h1>Ein kleiner Zoo voller Apps.</h1>
-      <p class="lead">Spiele, Lern-Apps und Werkzeuge von Holger Buick, zusammen mit Claude Code gebaut. Die meisten öffnest du direkt im Browser und legst sie wie eine App auf dein Handy.</p>
-      <div class="tools">
-        <button type="button" id="random">Überrasch mich</button>
-        <button type="button" id="shareAll">tsoo.de teilen</button>
-      </div>
-    </div>
+  <h1>Ein kleiner Zoo voller Apps.</h1>
+  <p class="lead">Spiele, Lern-Apps und Werkzeuge von Holger Buick, zusammen mit Claude Code gebaut. Die meisten öffnest du direkt im Browser und legst sie wie eine App auf dein Handy.</p>
+  <div class="tools">
+    <button type="button" id="random">Überrasch mich</button>
+    <button type="button" id="shareAll">tsoo.de teilen</button>
   </div>
-  <ul class="shelf" id="shelf"></ul>
+  <nav class="overview" aria-label="Alle Apps im Überblick"><ul class="shelf" id="shelf"></ul></nav>
 </header>
 
-<nav aria-label="Nach Thema filtern">
+<nav class="filter" aria-label="Nach Thema filtern">
   <div class="wrap">
     <button type="button" data-filter="all" aria-pressed="true">Alle</button>
-    <button type="button" data-filter="spielen" aria-pressed="false">Zum Toben</button>
-    <button type="button" data-filter="lernen" aria-pressed="false">Zum Schlauwerden</button>
-    <button type="button" data-filter="nuetzlich" aria-pressed="false">Zum Stöbern</button>
+    <button type="button" data-filter="spielen" aria-pressed="false"><span class="zum">Zum </span>Toben</button>
+    <button type="button" data-filter="lernen" aria-pressed="false"><span class="zum">Zum </span>Schlauwerden</button>
+    <button type="button" data-filter="nuetzlich" aria-pressed="false"><span class="zum">Zum </span>Stöbern</button>
   </div>
 </nav>
 
@@ -164,6 +172,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
   <p><a href="impressum.html">Impressum und Datenschutz</a></p>
 </footer>
 
+<button type="button" class="up" id="up" hidden>↑ Übersicht</button>
 <div class="toast" id="toast" role="status"></div>
 
 <dialog id="viewer" aria-label="Bildschirmfoto">
@@ -205,7 +214,7 @@ const apps = [
     desc: "Auf sieben Inseln leben 28 freundliche Fantasiewesen, eines zu jedem Buchstaben. Mit kleinen Hör- und Suchspielen werden sie zu Freunden.",
     facts: ["Figur durch eine 3D-Welt führen", "Über 160 Wörter entdecken und aus Buchstaben bauen", "Gesprochen wird Arabisch, nach dem ersten Start auch ohne Internet"],
     shots: ["Die Blumenwiese mit den ersten Buchstaben", "Auswahl der eigenen Figur", "Titelbild der Buchstaben-Inseln"] },
-  { id: "dino", name: "Dino-Entdecker", repo: "Dino", group: "lernen", kind: "Wissens-App für Kinder", colors: ["#f5d98e", "#22391f", "#1f5130", "#ffffff"],
+  { id: "dino", name: "Dino-Entdecker", label: "Dino-Ent\u00addecker", repo: "Dino", group: "lernen", kind: "Wissens-App für Kinder", colors: ["#f5d98e", "#22391f", "#1f5130", "#ffffff"],
     hook: "200 Millionen Jahre zurück.",
     desc: "Dinosaurier im Lexikon kennenlernen, im Quiz raten, Sticker sammeln und Memory spielen. Texte lassen sich vorlesen. Eine zweite Welt gehört den Pokémon.",
     facts: ["Große Knöpfe und Vorlesefunktion", "Sticker-Album mit 42 Urzeit-Tieren", "Bilder aus Wikipedia und Wikimedia Commons"],
@@ -220,7 +229,7 @@ const apps = [
     desc: "Eine Lern-App mit Gliederung, Karteikarten, Quiz und kniffligen Fällen zum Lösen, auch nach Gehör mit echten Herz- und Lungengeräuschen.",
     facts: ["13 Datensätze mit über 4.600 Einträgen", "Über 70 Fälle, dazu eine Bibliothek häufiger Krankheiten", "Lernstand auf mehreren Geräten, Lernen in der Gruppe"],
     shots: ["Gliederung des Herz-Kreislauf-Systems", "Eine Karteikarte zum rechten Vorhof", "Die Tagesübersicht mit einem Fall"] },
-  { id: "radio", name: "Radio-Zeitmaschine", repo: "radiotimemachine", group: "nuetzlich", kind: "Tondokumente von 1900 bis 1990", colors: ["#3a2415", "#f7e9d2", "#f0a93c", "#271700"],
+  { id: "radio", name: "Radio-Zeitmaschine", label: "Radio-Zeit\u00admaschine", repo: "radiotimemachine", group: "nuetzlich", kind: "Tondokumente von 1900 bis 1990", colors: ["#3a2415", "#f7e9d2", "#f0a93c", "#271700"],
     hook: "Dreh am Jahr und hör hin.",
     desc: "Jede Epoche bekommt ihr eigenes Gerät, vom Grammophon über das Kathedralradio bis zum Kofferradio. Du hörst Reden, Nachrichten und Musik aus dem gewählten Jahr.",
     facts: ["Historische Momente direkt anspringen", "Suche und Fahrt durch die Zeit", "Weltempfänger mit Live-Sendern von heute"],
@@ -235,7 +244,7 @@ const apps = [
 const $ = (s) => document.querySelector(s);
 const iconOf = (a) => `img/icons/${a.id}.${a.icon || "webp"}`;
 
-$("#shelf").innerHTML = apps.map((a) => `<li><a href="#${a.id}"><img src="${iconOf(a)}" alt="" width="68" height="68">${a.name}</a></li>`).join("");
+$("#shelf").innerHTML = apps.map((a) => `<li><a href="#${a.id}"><img src="${iconOf(a)}" alt="" width="68" height="68">${a.label || a.name}</a></li>`).join("");
 
 $("#apps").innerHTML = apps.map((a) => {
   const [bg, fg, accent, on] = a.colors;
@@ -276,12 +285,12 @@ $("#apps").addEventListener("click", (e) => {
 });
 
 const filterTo = (value) => {
-  document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === value));
+  document.querySelectorAll(".filter button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === value));
   document.querySelectorAll(".app").forEach((el) => { el.hidden = value !== "all" && el.dataset.group !== value; });
 };
-document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => {
+document.querySelectorAll(".filter button").forEach((b) => b.addEventListener("click", () => {
   filterTo(b.dataset.filter);
-  if ($("nav").getBoundingClientRect().top <= 0) $("#apps").scrollIntoView();
+  if ($(".filter").getBoundingClientRect().top <= 0) $("#apps").scrollIntoView();
 }));
 $("#shelf").addEventListener("click", (e) => {
   const link = e.target.closest("a");
@@ -289,6 +298,10 @@ $("#shelf").addEventListener("click", (e) => {
   filterTo("all");
   openCard(document.querySelector(link.hash));
 });
+
+// Zurück zur Übersicht, sobald sie aus dem Bild gescrollt ist
+new IntersectionObserver(([e]) => { $("#up").hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe($("#shelf"));
+$("#up").onclick = () => scrollTo({ top: 0 });
 
 // Teilen über das Menü des Geräts, sonst den Link kopieren
 let toastTimer;
