@@ -3,12 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f1e7">
-<meta name="description" content="Spiele, Lern-Apps und Werkzeuge von Holger Buick. Alle laufen im Browser und aufs Handy.">
-<title>Holger Buick · Meine Apps</title>
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="tsoo (sprich: Zoo): Spiele, Lern-Apps und Werkzeuge von Holger Buick. Sie laufen im Browser und auf dem Handy.">
+<title>tsoo · Ein kleiner Zoo voller Apps</title>
+<link rel="canonical" href="https://tsoo.de/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tsoo.de/">
+<meta property="og:title" content="tsoo · Ein kleiner Zoo voller Apps">
+<meta property="og:description" content="Spiele, Lern-Apps und Werkzeuge von Holger Buick. Direkt im Browser.">
+<meta property="og:image" content="https://tsoo.de/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face { font-family: Bricolage; src: url(fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-:root { --paper: #f6f1e7; --ink: #1d1a16; --soft: #625b51; --line: #ddd4c3; }
+:root { color-scheme: light dark; --paper: #f6f1e7; --ink: #1d1a16; --soft: #625b51; --line: #ddd4c3; --red: #d2492a; }
+@media (prefers-color-scheme: dark) { :root { --paper: #171512; --ink: #f3ecdf; --soft: #b8ae9e; --line: #38332b; --red: #ee6a48; } }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -17,16 +29,24 @@ a { color: inherit; }
 h1, h2, h3, .display { font-family: Bricolage, system-ui, sans-serif; line-height: 1.02; letter-spacing: -.025em; }
 .wrap { width: min(1140px, 100% - 36px); margin-inline: auto; }
 
-header { padding: 64px 0 36px; }
+header { padding: 40px 0 36px; }
+.mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; }
+.brand { margin: 0; text-align: center; }
+.logo { display: block; width: min(440px, 82vw); height: auto; }
+.say { margin: 0; font-size: 14px; color: var(--soft); }
+.headline { flex: 1 1 380px; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.tools button { min-height: 48px; padding: 0 22px; border-radius: 99px; border: 1.5px solid var(--ink); background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+.tools button:first-child { background: var(--ink); color: var(--paper); }
 .who { margin: 0 0 14px; font-weight: 650; color: var(--soft); }
-h1 { margin: 0; max-width: 16ch; font-size: clamp(46px, 9vw, 104px); font-weight: 750; }
+h1 { margin: 0; max-width: 14ch; font-size: clamp(38px, 5.6vw, 66px); font-weight: 750; }
 .lead { max-width: 56ch; margin: 22px 0 0; font-size: clamp(17px, 2.2vw, 20px); color: var(--soft); }
 .shelf { display: flex; flex-wrap: wrap; gap: 14px; margin: 38px 0 0; padding: 0; list-style: none; }
 .shelf a { display: block; width: 68px; text-decoration: none; text-align: center; font-size: 11px; line-height: 1.25; color: var(--soft); }
 .shelf img { width: 68px; height: 68px; border-radius: 17px; display: block; margin-bottom: 7px; box-shadow: 0 6px 16px rgb(40 30 10 / 18%); transition: transform .18s; }
 .shelf a:hover img { transform: translateY(-5px) rotate(-3deg); }
 
-nav { position: sticky; top: 0; z-index: 5; background: rgb(246 241 231 / 94%); border-block: 1px solid var(--line); backdrop-filter: blur(10px); }
+nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 94%, transparent); border-block: 1px solid var(--line); backdrop-filter: blur(10px); }
 nav .wrap { display: flex; gap: 8px; padding: 10px 0; overflow-x: auto; }
 nav button { flex: none; min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
 nav button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -47,6 +67,7 @@ main { padding: 34px 0 40px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 99px; border: 1.5px solid currentColor; font-weight: 650; font-size: 15px; text-decoration: none; }
 .btn.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button.btn { background: none; color: inherit; font-family: inherit; cursor: pointer; }
 .btn:hover { filter: brightness(1.12); text-decoration: underline; }
 .hint { margin: 14px 0 0; font-size: 13px; opacity: .75; }
 
@@ -65,6 +86,13 @@ dialog img { display: block; max-width: min(520px, 94vw); max-height: 82dvh; wid
 .viewer { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
 .viewer button { min-width: 56px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 99px; background: #fff; color: #111; font: inherit; cursor: pointer; }
 
+.help { margin: 10px 0 30px; padding: 6px 26px; border: 1px solid var(--line); border-radius: 26px; }
+.help summary { min-height: 56px; display: flex; align-items: center; font: 700 22px Bricolage, system-ui, sans-serif; cursor: pointer; }
+.help dt { font-weight: 700; margin-top: 12px; }
+.help dd { margin: 0 0 6px; color: var(--soft); }
+.toast { position: fixed; left: 50%; bottom: 22px; z-index: 9; translate: -50% 0; padding: 12px 20px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 15px; }
+.toast:empty { display: none; }
+.app.spot { outline: 4px solid var(--red); outline-offset: 3px; }
 footer { padding: 34px 0 48px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
 footer p { max-width: 75ch; margin: 0 0 8px; }
 
@@ -88,28 +116,52 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
 </head>
 <body>
 <header class="wrap">
-  <p class="who">Holger Buick</p>
-  <h1>Apps zum Spielen, Lernen und Staunen.</h1>
-  <p class="lead">Alle hier sind zusammen mit Claude Code entstanden. Die meisten öffnest du direkt im Browser und legst sie wie eine App auf den Startbildschirm deines Handys.</p>
+  <div class="mast">
+    <div class="brand">
+      <svg class="logo" viewBox="20 0 500 345" role="img" aria-label="tsoo, gesprochen wie Zoo"><defs><path id="bar" d="M 62 112 C 90 76 130 78 172 90 C 214 102 254 96 300 68"/><path id="diag" d="M 278 42 C 268 68 260 88 250 104 C 218 154 170 206 106 264"/><path id="s" d="M 252 194 C 232 168 182 174 184 207 C 186 236 258 234 252 267 C 244 304 176 296 134 282 C 108 272 84 272 58 296"/><path id="o1" d="M 334 188 C 294 188 276 232 282 262 C 290 300 342 298 360 258 C 376 220 364 188 334 188 C 320 188 312 196 308 204"/><path id="o2" d="M 452 188 C 412 188 394 232 400 262 C 408 300 460 298 478 258 C 494 220 482 188 452 188 C 438 188 430 196 426 204"/></defs><g fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><use href="#bar" x="-11.5" y="9.6"/><use href="#bar" x="-10.9" y="9.2"/><use href="#bar" x="-10.3" y="8.7"/><use href="#bar" x="-9.8" y="8.2"/><use href="#bar" x="-9.2" y="7.7"/><use href="#bar" x="-8.6" y="7.2"/><use href="#bar" x="-8.0" y="6.8"/><use href="#bar" x="-7.5" y="6.3"/><use href="#bar" x="-6.9" y="5.8"/><use href="#bar" x="-6.3" y="5.3"/><use href="#bar" x="-5.7" y="4.8"/><use href="#bar" x="-5.2" y="4.3"/><use href="#bar" x="-4.6" y="3.9"/><use href="#bar" x="-4.0" y="3.4"/><use href="#bar" x="-3.4" y="2.9"/><use href="#bar" x="-2.9" y="2.4"/><use href="#bar" x="-2.3" y="1.9"/><use href="#bar" x="-1.7" y="1.4"/><use href="#bar" x="-1.1" y="1.0"/><use href="#bar" x="-0.6" y="0.5"/><use href="#bar" x="0.0" y="-0.0"/><use href="#bar" x="0.6" y="-0.5"/><use href="#bar" x="1.1" y="-1.0"/><use href="#bar" x="1.7" y="-1.4"/><use href="#bar" x="2.3" y="-1.9"/><use href="#bar" x="2.9" y="-2.4"/><use href="#bar" x="3.4" y="-2.9"/><use href="#bar" x="4.0" y="-3.4"/><use href="#bar" x="4.6" y="-3.9"/><use href="#bar" x="5.2" y="-4.3"/><use href="#bar" x="5.7" y="-4.8"/><use href="#bar" x="6.3" y="-5.3"/><use href="#bar" x="6.9" y="-5.8"/><use href="#bar" x="7.5" y="-6.3"/><use href="#bar" x="8.0" y="-6.8"/><use href="#bar" x="8.6" y="-7.2"/><use href="#bar" x="9.2" y="-7.7"/><use href="#bar" x="9.8" y="-8.2"/><use href="#bar" x="10.3" y="-8.7"/><use href="#bar" x="10.9" y="-9.2"/><use href="#bar" x="11.5" y="-9.6"/></g><g fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><use href="#diag" x="-11.5" y="9.6"/><use href="#diag" x="-10.9" y="9.2"/><use href="#diag" x="-10.3" y="8.7"/><use href="#diag" x="-9.8" y="8.2"/><use href="#diag" x="-9.2" y="7.7"/><use href="#diag" x="-8.6" y="7.2"/><use href="#diag" x="-8.0" y="6.8"/><use href="#diag" x="-7.5" y="6.3"/><use href="#diag" x="-6.9" y="5.8"/><use href="#diag" x="-6.3" y="5.3"/><use href="#diag" x="-5.7" y="4.8"/><use href="#diag" x="-5.2" y="4.3"/><use href="#diag" x="-4.6" y="3.9"/><use href="#diag" x="-4.0" y="3.4"/><use href="#diag" x="-3.4" y="2.9"/><use href="#diag" x="-2.9" y="2.4"/><use href="#diag" x="-2.3" y="1.9"/><use href="#diag" x="-1.7" y="1.4"/><use href="#diag" x="-1.1" y="1.0"/><use href="#diag" x="-0.6" y="0.5"/><use href="#diag" x="0.0" y="-0.0"/><use href="#diag" x="0.6" y="-0.5"/><use href="#diag" x="1.1" y="-1.0"/><use href="#diag" x="1.7" y="-1.4"/><use href="#diag" x="2.3" y="-1.9"/><use href="#diag" x="2.9" y="-2.4"/><use href="#diag" x="3.4" y="-2.9"/><use href="#diag" x="4.0" y="-3.4"/><use href="#diag" x="4.6" y="-3.9"/><use href="#diag" x="5.2" y="-4.3"/><use href="#diag" x="5.7" y="-4.8"/><use href="#diag" x="6.3" y="-5.3"/><use href="#diag" x="6.9" y="-5.8"/><use href="#diag" x="7.5" y="-6.3"/><use href="#diag" x="8.0" y="-6.8"/><use href="#diag" x="8.6" y="-7.2"/><use href="#diag" x="9.2" y="-7.7"/><use href="#diag" x="9.8" y="-8.2"/><use href="#diag" x="10.3" y="-8.7"/><use href="#diag" x="10.9" y="-9.2"/><use href="#diag" x="11.5" y="-9.6"/></g><g fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><use href="#s" x="-11.5" y="9.6"/><use href="#s" x="-10.9" y="9.2"/><use href="#s" x="-10.3" y="8.7"/><use href="#s" x="-9.8" y="8.2"/><use href="#s" x="-9.2" y="7.7"/><use href="#s" x="-8.6" y="7.2"/><use href="#s" x="-8.0" y="6.8"/><use href="#s" x="-7.5" y="6.3"/><use href="#s" x="-6.9" y="5.8"/><use href="#s" x="-6.3" y="5.3"/><use href="#s" x="-5.7" y="4.8"/><use href="#s" x="-5.2" y="4.3"/><use href="#s" x="-4.6" y="3.9"/><use href="#s" x="-4.0" y="3.4"/><use href="#s" x="-3.4" y="2.9"/><use href="#s" x="-2.9" y="2.4"/><use href="#s" x="-2.3" y="1.9"/><use href="#s" x="-1.7" y="1.4"/><use href="#s" x="-1.1" y="1.0"/><use href="#s" x="-0.6" y="0.5"/><use href="#s" x="0.0" y="-0.0"/><use href="#s" x="0.6" y="-0.5"/><use href="#s" x="1.1" y="-1.0"/><use href="#s" x="1.7" y="-1.4"/><use href="#s" x="2.3" y="-1.9"/><use href="#s" x="2.9" y="-2.4"/><use href="#s" x="3.4" y="-2.9"/><use href="#s" x="4.0" y="-3.4"/><use href="#s" x="4.6" y="-3.9"/><use href="#s" x="5.2" y="-4.3"/><use href="#s" x="5.7" y="-4.8"/><use href="#s" x="6.3" y="-5.3"/><use href="#s" x="6.9" y="-5.8"/><use href="#s" x="7.5" y="-6.3"/><use href="#s" x="8.0" y="-6.8"/><use href="#s" x="8.6" y="-7.2"/><use href="#s" x="9.2" y="-7.7"/><use href="#s" x="9.8" y="-8.2"/><use href="#s" x="10.3" y="-8.7"/><use href="#s" x="10.9" y="-9.2"/><use href="#s" x="11.5" y="-9.6"/></g><g fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><use href="#o1" x="-10.0" y="8.4"/><use href="#o1" x="-9.5" y="7.9"/><use href="#o1" x="-9.0" y="7.5"/><use href="#o1" x="-8.5" y="7.1"/><use href="#o1" x="-8.0" y="6.7"/><use href="#o1" x="-7.5" y="6.3"/><use href="#o1" x="-7.0" y="5.9"/><use href="#o1" x="-6.5" y="5.4"/><use href="#o1" x="-6.0" y="5.0"/><use href="#o1" x="-5.5" y="4.6"/><use href="#o1" x="-5.0" y="4.2"/><use href="#o1" x="-4.5" y="3.8"/><use href="#o1" x="-4.0" y="3.3"/><use href="#o1" x="-3.5" y="2.9"/><use href="#o1" x="-3.0" y="2.5"/><use href="#o1" x="-2.5" y="2.1"/><use href="#o1" x="-2.0" y="1.7"/><use href="#o1" x="-1.5" y="1.3"/><use href="#o1" x="-1.0" y="0.8"/><use href="#o1" x="-0.5" y="0.4"/><use href="#o1" x="0.0" y="-0.0"/><use href="#o1" x="0.5" y="-0.4"/><use href="#o1" x="1.0" y="-0.8"/><use href="#o1" x="1.5" y="-1.3"/><use href="#o1" x="2.0" y="-1.7"/><use href="#o1" x="2.5" y="-2.1"/><use href="#o1" x="3.0" y="-2.5"/><use href="#o1" x="3.5" y="-2.9"/><use href="#o1" x="4.0" y="-3.3"/><use href="#o1" x="4.5" y="-3.8"/><use href="#o1" x="5.0" y="-4.2"/><use href="#o1" x="5.5" y="-4.6"/><use href="#o1" x="6.0" y="-5.0"/><use href="#o1" x="6.5" y="-5.4"/><use href="#o1" x="7.0" y="-5.9"/><use href="#o1" x="7.5" y="-6.3"/><use href="#o1" x="8.0" y="-6.7"/><use href="#o1" x="8.5" y="-7.1"/><use href="#o1" x="9.0" y="-7.5"/><use href="#o1" x="9.5" y="-7.9"/><use href="#o1" x="10.0" y="-8.4"/><use href="#o2" x="-10.0" y="8.4"/><use href="#o2" x="-9.5" y="7.9"/><use href="#o2" x="-9.0" y="7.5"/><use href="#o2" x="-8.5" y="7.1"/><use href="#o2" x="-8.0" y="6.7"/><use href="#o2" x="-7.5" y="6.3"/><use href="#o2" x="-7.0" y="5.9"/><use href="#o2" x="-6.5" y="5.4"/><use href="#o2" x="-6.0" y="5.0"/><use href="#o2" x="-5.5" y="4.6"/><use href="#o2" x="-5.0" y="4.2"/><use href="#o2" x="-4.5" y="3.8"/><use href="#o2" x="-4.0" y="3.3"/><use href="#o2" x="-3.5" y="2.9"/><use href="#o2" x="-3.0" y="2.5"/><use href="#o2" x="-2.5" y="2.1"/><use href="#o2" x="-2.0" y="1.7"/><use href="#o2" x="-1.5" y="1.3"/><use href="#o2" x="-1.0" y="0.8"/><use href="#o2" x="-0.5" y="0.4"/><use href="#o2" x="0.0" y="-0.0"/><use href="#o2" x="0.5" y="-0.4"/><use href="#o2" x="1.0" y="-0.8"/><use href="#o2" x="1.5" y="-1.3"/><use href="#o2" x="2.0" y="-1.7"/><use href="#o2" x="2.5" y="-2.1"/><use href="#o2" x="3.0" y="-2.5"/><use href="#o2" x="3.5" y="-2.9"/><use href="#o2" x="4.0" y="-3.3"/><use href="#o2" x="4.5" y="-3.8"/><use href="#o2" x="5.0" y="-4.2"/><use href="#o2" x="5.5" y="-4.6"/><use href="#o2" x="6.0" y="-5.0"/><use href="#o2" x="6.5" y="-5.4"/><use href="#o2" x="7.0" y="-5.9"/><use href="#o2" x="7.5" y="-6.3"/><use href="#o2" x="8.0" y="-6.7"/><use href="#o2" x="8.5" y="-7.1"/><use href="#o2" x="9.0" y="-7.5"/><use href="#o2" x="9.5" y="-7.9"/><use href="#o2" x="10.0" y="-8.4"/></g></svg>
+      <p class="say">sprich: Zoo</p>
+    </div>
+    <div class="headline">
+      <h1>Ein kleiner Zoo voller Apps.</h1>
+      <p class="lead">Spiele, Lern-Apps und Werkzeuge von Holger Buick, zusammen mit Claude Code gebaut. Die meisten öffnest du direkt im Browser und legst sie wie eine App auf dein Handy.</p>
+      <div class="tools">
+        <button type="button" id="random">Überrasch mich</button>
+        <button type="button" id="shareAll">tsoo.de teilen</button>
+      </div>
+    </div>
+  </div>
   <ul class="shelf" id="shelf"></ul>
 </header>
 
 <nav aria-label="Nach Thema filtern">
   <div class="wrap">
     <button type="button" data-filter="all" aria-pressed="true">Alle</button>
-    <button type="button" data-filter="spielen" aria-pressed="false">Spielen</button>
-    <button type="button" data-filter="lernen" aria-pressed="false">Lernen</button>
-    <button type="button" data-filter="nuetzlich" aria-pressed="false">Entdecken &amp; Nützliches</button>
+    <button type="button" data-filter="spielen" aria-pressed="false">Zum Toben</button>
+    <button type="button" data-filter="lernen" aria-pressed="false">Zum Schlauwerden</button>
+    <button type="button" data-filter="nuetzlich" aria-pressed="false">Zum Stöbern</button>
   </div>
 </nav>
 
 <main class="wrap" id="apps"></main>
 <noscript><p class="wrap">Für die App-Liste wird JavaScript benötigt. Alle Projekte findest du auch auf <a href="https://github.com/HolgerBuick">GitHub</a>.</p></noscript>
 
+<section class="wrap" aria-label="Hilfe">
+  <details class="help">
+    <summary>So kommt eine App auf dein Handy</summary>
+    <dl>
+      <dt>iPhone und iPad (Safari)</dt><dd>App öffnen, unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</dd>
+      <dt>Android (Chrome)</dt><dd>App öffnen, Menü ⋮, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.</dd>
+      <dt>Android (Firefox)</dt><dd>App öffnen, Menü ⋮, dann „Installieren“ oder „Zum Startbildschirm“.</dd>
+    </dl>
+  </details>
+</section>
+
 <footer class="wrap">
   <p>Die Bildschirmfotos stammen aus den Apps selbst, aufgenommen im Handyformat.</p>
   <p><a href="https://github.com/HolgerBuick">Alle Projekte auf GitHub</a></p>
 </footer>
+
+<div class="toast" id="toast" role="status"></div>
 
 <dialog id="viewer" aria-label="Bildschirmfoto">
   <img id="big" alt="">
@@ -198,7 +250,7 @@ $("#apps").innerHTML = apps.map((a) => {
       <p class="desc">${a.desc}</p>
       <ul>${a.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
       <div class="actions">
-        <a class="btn main" href="${live}">App öffnen</a><a class="btn" href="${code}">Code ansehen</a>
+        <a class="btn main" data-live href="${live}">App öffnen</a><button type="button" class="btn" data-share="${a.id}">Teilen</button><a class="btn" href="${code}">Code</a>
       </div>
       ${a.hint ? `<p class="hint">${a.hint}</p>` : ""}
     </div>
@@ -217,6 +269,34 @@ document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click
   if ($("nav").getBoundingClientRect().top <= 0) $("#apps").scrollIntoView();
 }));
 $("#shelf").addEventListener("click", () => filterTo("all"));
+
+// Teilen über das Menü des Geräts, sonst den Link kopieren
+let toastTimer;
+const say = (text) => { $("#toast").textContent = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("#toast").textContent = ""; }, 3500); };
+const share = async (title, url) => {
+  try {
+    if (navigator.share) await navigator.share({ title, url });
+    else { await navigator.clipboard.writeText(url); say("Link kopiert"); }
+  } catch (e) {
+    if (e.name !== "AbortError") say(url);
+  }
+};
+$("#apps").addEventListener("click", (e) => {
+  const button = e.target.closest("[data-share]");
+  if (!button) return;
+  const card = button.closest(".app");
+  share(card.querySelector("h2").textContent, card.querySelector("[data-live]").href);
+});
+$("#shareAll").onclick = () => share("tsoo · Ein kleiner Zoo voller Apps", "https://tsoo.de/");
+
+let last = "";
+$("#random").onclick = () => {
+  filterTo("all");
+  const others = apps.filter((a) => a.id !== last);
+  last = others[Math.floor(Math.random() * others.length)].id;
+  document.querySelectorAll(".app").forEach((el) => el.classList.toggle("spot", el.id === last));
+  document.getElementById(last).scrollIntoView();
+};
 
 let set = [], at = 0;
 const show = (i) => { at = (i + set.length) % set.length; $("#big").src = set[at].src; $("#big").alt = set[at].alt; };
