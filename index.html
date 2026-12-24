@@ -52,22 +52,25 @@ nav .wrap { display: flex; gap: 8px; padding: 10px 0; overflow-x: auto; }
 nav button { flex: none; min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
 nav button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
-main { padding: 34px 0 40px; }
-.app { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: center; margin-bottom: 26px; padding: 44px; border-radius: 34px; background: var(--bg); color: var(--fg); overflow: hidden; }
+main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 34px 0 40px; }
+.app { min-width: 0; display: flex; flex-direction: column; padding: 26px; border-radius: 28px; background: var(--bg); color: var(--fg); overflow: hidden; }
 .app[hidden] { display: none; }
-.app:nth-of-type(even) .text { order: 2; }
+.app.open { grid-column: 1 / -1; }
+.more { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 30px; align-items: center; margin-top: 26px; }
+.more[hidden] { display: none; }
 .title { display: flex; align-items: center; gap: 16px; }
 .title img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
-.app h2 { margin: 0; font-size: clamp(32px, 4.2vw, 48px); font-weight: 720; }
+.app h2 { margin: 0; font-size: clamp(27px, 3vw, 36px); font-weight: 720; overflow-wrap: anywhere; }
 .kind { margin: 0 0 4px; font-size: 14px; opacity: .8; }
-.hook { margin: 24px 0 10px; font-size: 23px; font-weight: 600; line-height: 1.25; }
+.hook { margin: 16px 0 0; font-size: 20px; font-weight: 600; line-height: 1.25; }
 .app p.desc { margin: 0; opacity: .88; }
 .app ul { margin: 18px 0 0; padding: 0 0 0 1.1em; font-size: 15px; }
 .app li { margin-bottom: 5px; }
+.more .actions { margin-top: 0; }
 .app li::marker { color: var(--accent); }
-.more summary { display: none; }
-.no-js nav, .no-js .tools, .no-js [data-share] { display: none; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.no-js nav, .no-js .tools, .no-js [data-share], .no-js [data-more] { display: none; }
+.no-js .more[hidden] { display: grid; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 20px; }
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 99px; border: 1.5px solid currentColor; font-weight: 650; font-size: 15px; text-decoration: none; }
 .btn.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 button.btn { background: none; color: inherit; font-family: inherit; cursor: pointer; }
@@ -102,35 +105,18 @@ footer { padding: 34px 0 48px; border-top: 1px solid var(--line); color: var(--s
 footer p { max-width: 75ch; margin: 0 0 8px; }
 
 @media (max-width: 900px) {
-  .app { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 28px 22px; border-radius: 26px; }
-  .app:nth-of-type(even) .text { order: 0; }
+  .more { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); gap: 14px; } .app { padding: 22px; border-radius: 24px; } }
 @media (max-width: 520px) {
-  header { padding: 14px 0 22px; }
-  .mast { gap: 10px; justify-content: center; }
-  .logo { width: 176px; margin-inline: auto; }
-  .say { font-size: 12px; }
-  h1 { max-width: none; font-size: 31px; }
-  .lead { margin-top: 10px; font-size: 16px; line-height: 1.45; }
-  .tools { margin-top: 14px; }
-  .shelf { flex-wrap: nowrap; gap: 4px; overflow-x: auto; margin: 16px -18px 0; padding: 0 18px 4px; scroll-padding-inline: 18px; }
-  .shelf li { flex: none; }
-  .shelf a { width: 80px; hyphens: auto; }
-  .shelf img { width: 62px; height: 62px; margin-inline: auto; }
+  header { padding: 24px 0; }
+  .logo { width: min(260px, 70vw); margin-inline: auto; }
+  .brand { width: 100%; }
+  .shelf { display: none; }
   .phone { flex-basis: 56%; }
   .phone:nth-child(2) { margin-right: -28%; }
   .phone:nth-child(3) { margin-left: -28%; }
   .screens.two .phone { flex-basis: 52%; }
-  .app { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-  .text { display: contents; }
-  .title { order: -2; }
-  .screens { order: -1; margin-top: 10px; }
-  .hook { margin-top: 16px; }
-  .more summary { display: flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 6px; font-weight: 650; font-size: 15px; cursor: pointer; }
-  .more summary::before { content: "+"; }
-  .more[open] summary::before { content: "−"; }
-  .more ul { margin-top: 0; }
-  .actions { margin-top: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
@@ -175,165 +161,185 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
 
 <main class="wrap" id="apps"><!--apps-->
 <article class="app" id="uferlos" data-group="spielen" style="--bg:#15496e;--fg:#fdf8ec;--accent:#ff5a67;--on-accent:#2a0408">
-  <div class="text">
     <div class="title"><img src="img/icons/uferlos.webp" alt="" width="64" height="64"><div><p class="kind">Rätsel und Abenteuer auf dem Meer</p><h2>Uferlos</h2></div></div>
     <p class="hook display">Mal neues Land und hol deine Freunde heim.</p>
-    <p class="desc">Ein Sturm hat alle Inseln verschluckt. Ein Otter zieht mit seiner Schnur neues Land ins Meer, rettet seine Freunde von ihren Flößen und bringt sie auf die Heimatinsel.</p>
-    <details class="more" open><summary>Mehr</summary><ul><li>30 Meere in fünf Welten, mit Kraken als Wächtern</li><li>Erst denken: Wer darf mit wem in einen Bogen?</li><li>Heimatinsel, Endlosmodus und jeden Tag ein neues Meer</li></ul></details>
     <div class="actions">
-      <a class="btn main" data-live href="https://holgerbuick.github.io/3d-game/">App öffnen</a><button type="button" class="btn" data-share>Teilen</button>
+      <a class="btn main" data-live href="https://holgerbuick.github.io/3d-game/">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-uferlos">Mehr ansehen</button>
     </div>
-  </div>
-  <div class="screens">
-    <button type="button" class="phone" aria-label="Der Otter zieht seine Schnur um zwei Küken vergrößern"><img src="img/shots/uferlos-1.webp" alt="Der Otter zieht seine Schnur um zwei Küken" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Titelbild mit dem Otter auf seiner Insel vergrößern"><img src="img/shots/uferlos-2.webp" alt="Titelbild mit dem Otter auf seiner Insel" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Die erste Aufgabe: Umschließ deine Freunde vergrößern"><img src="img/shots/uferlos-3.webp" alt="Die erste Aufgabe: Umschließ deine Freunde" width="520" height="1040" loading="lazy" decoding="async"></button>
-  </div>
-</article>
+    <div class="more" id="more-uferlos" hidden>
+      <div>
+        <p class="desc">Ein Sturm hat alle Inseln verschluckt. Ein Otter zieht mit seiner Schnur neues Land ins Meer, rettet seine Freunde von ihren Flößen und bringt sie auf die Heimatinsel.</p>
+        <ul><li>30 Meere in fünf Welten, mit Kraken als Wächtern</li><li>Erst denken: Wer darf mit wem in einen Bogen?</li><li>Heimatinsel, Endlosmodus und jeden Tag ein neues Meer</li></ul>
+        
+        <div class="actions"><button type="button" class="btn" data-share="uferlos">Teilen</button></div>
+      </div>
+      <div class="screens">
+        <button type="button" class="phone" aria-label="Der Otter zieht seine Schnur um zwei Küken vergrößern"><img src="img/shots/uferlos-1.webp" alt="Der Otter zieht seine Schnur um zwei Küken" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Titelbild mit dem Otter auf seiner Insel vergrößern"><img src="img/shots/uferlos-2.webp" alt="Titelbild mit dem Otter auf seiner Insel" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Die erste Aufgabe: Umschließ deine Freunde vergrößern"><img src="img/shots/uferlos-3.webp" alt="Die erste Aufgabe: Umschließ deine Freunde" width="520" height="1040" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </article>
 <article class="app" id="dopamin" data-group="spielen" style="--bg:#1a0b2e;--fg:#f6ecff;--accent:#ff4d8d;--on-accent:#22000f">
-  <div class="text">
     <div class="title"><img src="img/icons/dopamin.webp" alt="" width="64" height="64"><div><p class="kind">Schnelles Arcade-Spiel</p><h2>Dopamin</h2></div></div>
     <p class="hook display">Ein Finger, pures Adrenalin.</p>
-    <p class="desc">Du steuerst einen leuchtenden Kern, sammelst Funken und weichst allem Roten aus. Knappe Manöver füllen die Leiste, bis der Overdrive zündet.</p>
-    <details class="more" open><summary>Mehr</summary><ul><li>Bosse, Kräfte zum Wählen und Upgrades</li><li>Reise mit Etappen und Sternen</li><li>Tägliche Missionen und Belohnungen</li></ul></details>
     <div class="actions">
-      <a class="btn main" data-live href="https://holgerbuick.github.io/dopamin/">App öffnen</a><button type="button" class="btn" data-share>Teilen</button>
+      <a class="btn main" data-live href="https://holgerbuick.github.io/dopamin/">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-dopamin">Mehr ansehen</button>
     </div>
-  </div>
-  <div class="screens">
-    <button type="button" class="phone" aria-label="Eine laufende Runde mit Funken und Gegnern vergrößern"><img src="img/shots/dopamin-1.webp" alt="Eine laufende Runde mit Funken und Gegnern" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Startbildschirm von Dopamin vergrößern"><img src="img/shots/dopamin-2.webp" alt="Startbildschirm von Dopamin" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Die Reisekarte mit Etappen vergrößern"><img src="img/shots/dopamin-3.webp" alt="Die Reisekarte mit Etappen" width="520" height="1040" loading="lazy" decoding="async"></button>
-  </div>
-</article>
+    <div class="more" id="more-dopamin" hidden>
+      <div>
+        <p class="desc">Du steuerst einen leuchtenden Kern, sammelst Funken und weichst allem Roten aus. Knappe Manöver füllen die Leiste, bis der Overdrive zündet.</p>
+        <ul><li>Bosse, Kräfte zum Wählen und Upgrades</li><li>Reise mit Etappen und Sternen</li><li>Tageslauf, Wochen-Aufgabe und Trophäen</li></ul>
+        
+        <div class="actions"><button type="button" class="btn" data-share="dopamin">Teilen</button></div>
+      </div>
+      <div class="screens">
+        <button type="button" class="phone" aria-label="Eine laufende Runde mit Funken und Gegnern vergrößern"><img src="img/shots/dopamin-1.webp" alt="Eine laufende Runde mit Funken und Gegnern" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Startbildschirm von Dopamin vergrößern"><img src="img/shots/dopamin-2.webp" alt="Startbildschirm von Dopamin" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Die Reisekarte mit Etappen vergrößern"><img src="img/shots/dopamin-3.webp" alt="Die Reisekarte mit Etappen" width="520" height="1040" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </article>
 <article class="app" id="cube" data-group="spielen" style="--bg:#0e1630;--fg:#e9edff;--accent:#7ea2ff;--on-accent:#06102b">
-  <div class="text">
     <div class="title"><img src="img/icons/cube.webp" alt="" width="64" height="64"><div><p class="kind">3D-Puzzle · Oberfläche auf Englisch</p><h2>Cube Swap</h2></div></div>
     <p class="hook display">Ein Würfel, in den man hineinsehen kann.</p>
-    <p class="desc">27 durchsichtige kleine Würfel sind durcheinandergeraten. Tausche und drehe sie, bis das Bild im Inneren wieder stimmt, vom Molekül bis zum Korallenriff.</p>
-    <details class="more" open><summary>Mehr</summary><ul><li>Drehen, Schieben und Spreizen mit den Fingern</li><li>Geführte Einführung beim ersten Start</li><li>Rückgängig, Tipps und mehrere Stufen</li></ul></details>
     <div class="actions">
-      <a class="btn main" data-live href="https://holgerbuick.github.io/3dgame/">App öffnen</a><button type="button" class="btn" data-share>Teilen</button>
+      <a class="btn main" data-live href="https://holgerbuick.github.io/3dgame/">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-cube">Mehr ansehen</button>
     </div>
-  </div>
-  <div class="screens two">
-    <button type="button" class="phone" aria-label="Durchsichtiger Würfel mit Molekülen vergrößern"><img src="img/shots/cube-1.webp" alt="Durchsichtiger Würfel mit Molekülen" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Menü über einem Würfel mit Korallen vergrößern"><img src="img/shots/cube-2.webp" alt="Menü über einem Würfel mit Korallen" width="520" height="1040" loading="lazy" decoding="async"></button>
-  </div>
-</article>
+    <div class="more" id="more-cube" hidden>
+      <div>
+        <p class="desc">27 durchsichtige kleine Würfel sind durcheinandergeraten. Tausche und drehe sie, bis das Bild im Inneren wieder stimmt, vom Molekül bis zum Korallenriff.</p>
+        <ul><li>Drehen, Schieben und Spreizen mit den Fingern</li><li>Geführte Einführung beim ersten Start</li><li>Rückgängig, Tipps und mehrere Stufen</li></ul>
+        
+        <div class="actions"><button type="button" class="btn" data-share="cube">Teilen</button></div>
+      </div>
+      <div class="screens two">
+        <button type="button" class="phone" aria-label="Durchsichtiger Würfel mit Molekülen vergrößern"><img src="img/shots/cube-1.webp" alt="Durchsichtiger Würfel mit Molekülen" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Menü über einem Würfel mit Korallen vergrößern"><img src="img/shots/cube-2.webp" alt="Menü über einem Würfel mit Korallen" width="520" height="1040" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </article>
 <article class="app" id="insel" data-group="spielen" style="--bg:#d8edc4;--fg:#17301a;--accent:#2c6e3f;--on-accent:#ffffff">
-  <div class="text">
     <div class="title"><img src="img/icons/insel.webp" alt="" width="64" height="64"><div><p class="kind">Gemeinsames Inselleben · 2 bis 8 Personen</p><h2>Die Insel</h2></div></div>
     <p class="hook display">Sammeln, anbauen, bauen. Zusammen.</p>
-    <p class="desc">Eine gemütliche Welt für kleine private Gruppen: Bäume fällen, Felder bestellen, Tiere halten, kochen, bauen und zu weiteren Inseln fliegen.</p>
-    <details class="more" open><summary>Mehr</summary><ul><li>Eigene Welt mit Beitrittscode</li><li>Ziele, Abzeichen, Markt und Inselkarte</li><li>Deutsch oder Englisch</li></ul></details>
     <div class="actions">
-      <a class="btn main" data-live href="https://insel.tsoo.de/">App öffnen</a><button type="button" class="btn" data-share>Teilen</button>
+      <a class="btn main" data-live href="https://insel.tsoo.de/">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-insel">Mehr ansehen</button>
     </div>
-    <p class="hint">Zum Mitspielen legst du dir beim ersten Besuch ein Konto an.</p>
-  </div>
-  <div class="screens">
-    <button type="button" class="phone" aria-label="Figur auf der Wiese mit Baumenü vergrößern"><img src="img/shots/insel-1.webp" alt="Figur auf der Wiese mit Baumenü" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Karte mit drei Inseln vergrößern"><img src="img/shots/insel-2.webp" alt="Karte mit drei Inseln" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Wiese mit Bäumen und Steinen vergrößern"><img src="img/shots/insel-3.webp" alt="Wiese mit Bäumen und Steinen" width="520" height="1040" loading="lazy" decoding="async"></button>
-  </div>
-</article>
+    <div class="more" id="more-insel" hidden>
+      <div>
+        <p class="desc">Eine gemütliche Welt für kleine private Gruppen: Bäume fällen, Felder bestellen, Tiere halten, kochen, bauen und zu weiteren Inseln fliegen.</p>
+        <ul><li>Eigene Welt mit Beitrittscode</li><li>Angeln, Schatzkarten, Markt und Ziele</li><li>Deutsch oder Englisch</li></ul>
+        <p class="hint">Zum Mitspielen legst du dir beim ersten Besuch ein Konto an.</p>
+        <div class="actions"><button type="button" class="btn" data-share="insel">Teilen</button></div>
+      </div>
+      <div class="screens">
+        <button type="button" class="phone" aria-label="Figur auf der Wiese mit Baumenü vergrößern"><img src="img/shots/insel-1.webp" alt="Figur auf der Wiese mit Baumenü" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Karte mit drei Inseln vergrößern"><img src="img/shots/insel-2.webp" alt="Karte mit drei Inseln" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Wiese mit Bäumen und Steinen vergrößern"><img src="img/shots/insel-3.webp" alt="Wiese mit Bäumen und Steinen" width="520" height="1040" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </article>
 <article class="app" id="harfimon" data-group="lernen" style="--bg:#bfe6f7;--fg:#14304a;--accent:#2e2a72;--on-accent:#ffffff">
-  <div class="text">
     <div class="title"><img src="img/icons/harfimon.webp" alt="" width="64" height="64"><div><p class="kind">Arabisches Alphabet · ab etwa 5 Jahren</p><h2>Harfimon</h2></div></div>
     <p class="hook display">Buchstaben finden heißt Freunde finden.</p>
-    <p class="desc">Auf sieben Inseln leben 28 freundliche Fantasiewesen, eines zu jedem Buchstaben. Mit kleinen Hör- und Suchspielen werden sie zu Freunden.</p>
-    <details class="more" open><summary>Mehr</summary><ul><li>Figur durch eine 3D-Welt führen</li><li>Hören, erkennen und Buchstaben nachfahren</li><li>Nach dem ersten Start auch ohne Internet</li></ul></details>
     <div class="actions">
-      <a class="btn main" data-live href="https://holgerbuick.github.io/Pokemonlabyrint/">App öffnen</a><button type="button" class="btn" data-share>Teilen</button>
+      <a class="btn main" data-live href="https://holgerbuick.github.io/Pokemonlabyrint/">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-harfimon">Mehr ansehen</button>
     </div>
-  </div>
-  <div class="screens">
-    <button type="button" class="phone" aria-label="Die Blumenwiese mit den ersten Buchstaben vergrößern"><img src="img/shots/harfimon-1.webp" alt="Die Blumenwiese mit den ersten Buchstaben" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Auswahl der eigenen Figur vergrößern"><img src="img/shots/harfimon-2.webp" alt="Auswahl der eigenen Figur" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Titelbild der Buchstaben-Inseln vergrößern"><img src="img/shots/harfimon-3.webp" alt="Titelbild der Buchstaben-Inseln" width="520" height="1040" loading="lazy" decoding="async"></button>
-  </div>
-</article>
+    <div class="more" id="more-harfimon" hidden>
+      <div>
+        <p class="desc">Auf sieben Inseln leben 28 freundliche Fantasiewesen, eines zu jedem Buchstaben. Mit kleinen Hör- und Suchspielen werden sie zu Freunden.</p>
+        <ul><li>Figur durch eine 3D-Welt führen</li><li>Über 160 Wörter entdecken und aus Buchstaben bauen</li><li>Gesprochen wird Arabisch, nach dem ersten Start auch ohne Internet</li></ul>
+        
+        <div class="actions"><button type="button" class="btn" data-share="harfimon">Teilen</button></div>
+      </div>
+      <div class="screens">
+        <button type="button" class="phone" aria-label="Die Blumenwiese mit den ersten Buchstaben vergrößern"><img src="img/shots/harfimon-1.webp" alt="Die Blumenwiese mit den ersten Buchstaben" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Auswahl der eigenen Figur vergrößern"><img src="img/shots/harfimon-2.webp" alt="Auswahl der eigenen Figur" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Titelbild der Buchstaben-Inseln vergrößern"><img src="img/shots/harfimon-3.webp" alt="Titelbild der Buchstaben-Inseln" width="520" height="1040" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </article>
 <article class="app" id="dino" data-group="lernen" style="--bg:#f5d98e;--fg:#22391f;--accent:#1f5130;--on-accent:#ffffff">
-  <div class="text">
     <div class="title"><img src="img/icons/dino.webp" alt="" width="64" height="64"><div><p class="kind">Wissens-App für Kinder</p><h2>Dino-Entdecker</h2></div></div>
     <p class="hook display">200 Millionen Jahre zurück.</p>
-    <p class="desc">Dinosaurier im Lexikon kennenlernen, im Quiz raten, Sticker sammeln und Memory spielen. Texte lassen sich vorlesen.</p>
-    <details class="more" open><summary>Mehr</summary><ul><li>Große Knöpfe und Vorlesefunktion</li><li>Sticker-Album mit 31 Plätzen</li><li>Bilder aus Wikipedia und Wikimedia Commons</li></ul></details>
     <div class="actions">
-      <a class="btn main" data-live href="https://holgerbuick.github.io/Dino/">App öffnen</a><button type="button" class="btn" data-share>Teilen</button>
+      <a class="btn main" data-live href="https://holgerbuick.github.io/Dino/">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-dino">Mehr ansehen</button>
     </div>
-  </div>
-  <div class="screens">
-    <button type="button" class="phone" aria-label="Startseite mit einem Tyrannosaurus-Skelett vergrößern"><img src="img/shots/dino-1.webp" alt="Startseite mit einem Tyrannosaurus-Skelett" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Das Dino-Lexikon mit Fotos vergrößern"><img src="img/shots/dino-2.webp" alt="Das Dino-Lexikon mit Fotos" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Eine Quizfrage zum Protoceratops vergrößern"><img src="img/shots/dino-3.webp" alt="Eine Quizfrage zum Protoceratops" width="520" height="1040" loading="lazy" decoding="async"></button>
-  </div>
-</article>
+    <div class="more" id="more-dino" hidden>
+      <div>
+        <p class="desc">Dinosaurier im Lexikon kennenlernen, im Quiz raten, Sticker sammeln und Memory spielen. Texte lassen sich vorlesen.</p>
+        <ul><li>Große Knöpfe und Vorlesefunktion</li><li>Sticker-Album mit 42 Urzeit-Tieren</li><li>Bilder aus Wikipedia und Wikimedia Commons</li></ul>
+        
+        <div class="actions"><button type="button" class="btn" data-share="dino">Teilen</button></div>
+      </div>
+      <div class="screens two">
+        <button type="button" class="phone" aria-label="Das Dino-Lexikon mit Fotos vergrößern"><img src="img/shots/dino-1.webp" alt="Das Dino-Lexikon mit Fotos" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Eine Quizfrage zum Protoceratops vergrößern"><img src="img/shots/dino-2.webp" alt="Eine Quizfrage zum Protoceratops" width="520" height="1040" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </article>
 <article class="app" id="koran" data-group="lernen" style="--bg:#0f4a3c;--fg:#f4efdf;--accent:#e3c478;--on-accent:#1d1603">
-  <div class="text">
     <div class="title"><img src="img/icons/koran.webp" alt="" width="64" height="64"><div><p class="kind">Lesen, Hören, Lernen</p><h2>Koran</h2></div></div>
     <p class="hook display">Lesen, hören und auswendig lernen.</p>
-    <p class="desc">Alle 114 Suren mit arabischem Text, deutscher Übersetzung und Umschrift, dazu Rezitation Vers für Vers und ein Plan für das eigene Tempo.</p>
-    <details class="more" open><summary>Mehr</summary><ul><li>Über 30 Rezitatoren, Wiederholen von Abschnitten</li><li>Hifz-Trainer, Karteikarten und Quiz</li><li>Text offline, Audio zum Speichern</li></ul></details>
     <div class="actions">
-      <a class="btn main" data-live href="https://holgerbuick.github.io/koran-app/">App öffnen</a><button type="button" class="btn" data-share>Teilen</button>
+      <a class="btn main" data-live href="https://holgerbuick.github.io/koran-app/">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-koran">Mehr ansehen</button>
     </div>
-  </div>
-  <div class="screens">
-    <button type="button" class="phone" aria-label="Sure Al-Fatiha mit Übersetzung vergrößern"><img src="img/shots/koran-1.webp" alt="Sure Al-Fatiha mit Übersetzung" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Startseite mit Leseplan vergrößern"><img src="img/shots/koran-2.webp" alt="Startseite mit Leseplan" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Die Lernmöglichkeiten vergrößern"><img src="img/shots/koran-3.webp" alt="Die Lernmöglichkeiten" width="520" height="1040" loading="lazy" decoding="async"></button>
-  </div>
-</article>
+    <div class="more" id="more-koran" hidden>
+      <div>
+        <p class="desc">Alle 114 Suren mit arabischem Text, deutscher Übersetzung und Umschrift, dazu Rezitation Vers für Vers und ein Plan für das eigene Tempo.</p>
+        <ul><li>Über 30 Rezitatoren, das gesprochene Wort ist markiert</li><li>Arabisch verstehen: Suren Wort für Wort</li><li>Hifz-Trainer, Karteikarten und Quiz</li><li>Lernstand auf mehreren Geräten, Text offline</li></ul>
+        
+        <div class="actions"><button type="button" class="btn" data-share="koran">Teilen</button></div>
+      </div>
+      <div class="screens">
+        <button type="button" class="phone" aria-label="Sure Al-Fatiha mit Übersetzung vergrößern"><img src="img/shots/koran-1.webp" alt="Sure Al-Fatiha mit Übersetzung" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Startseite mit Leseplan vergrößern"><img src="img/shots/koran-2.webp" alt="Startseite mit Leseplan" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Arabisch verstehen: die Lektionen vergrößern"><img src="img/shots/koran-3.webp" alt="Arabisch verstehen: die Lektionen" width="520" height="1040" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </article>
 <article class="app" id="anatomie" data-group="lernen" style="--bg:#e3e8fb;--fg:#161f45;--accent:#3f55d6;--on-accent:#ffffff">
-  <div class="text">
-    <div class="title"><img src="img/icons/anatomie.webp" alt="" width="64" height="64"><div><p class="kind">Anatomie und Physiologie · auf Englisch</p><h2>Anatomie lernen</h2></div></div>
+    <div class="title"><img src="img/icons/anatomie.webp" alt="" width="64" height="64"><div><p class="kind">Anatomie und Physiologie · Deutsch und Englisch</p><h2>Anatomie lernen</h2></div></div>
     <p class="hook display">Den Körper als Zusammenhang verstehen.</p>
-    <p class="desc">Eine Lern-App mit Gliederung, Karteikarten, Quiz und Fallbeispielen. Dazu gehört ein Wissensgraph, dessen Aussagen mit Quellen belegt sind.</p>
-    <details class="more" open><summary>Mehr</summary><ul><li>12 Datensätze mit über 4.000 Strukturen</li><li>Wiederholen nach Plan</li><li>Nach dem Laden ohne Internet nutzbar</li></ul></details>
     <div class="actions">
-      <a class="btn main" data-live href="https://holgerbuick.github.io/colab-knowledge-graph/learning-app/">App öffnen</a><button type="button" class="btn" data-share>Teilen</button>
+      <a class="btn main" data-live href="https://holgerbuick.github.io/colab-knowledge-graph/learning-app/">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-anatomie">Mehr ansehen</button>
     </div>
-  </div>
-  <div class="screens">
-    <button type="button" class="phone" aria-label="Gliederung des Herz-Kreislauf-Systems vergrößern"><img src="img/shots/anatomie-1.webp" alt="Gliederung des Herz-Kreislauf-Systems" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Eine Karteikarte zum Herzen vergrößern"><img src="img/shots/anatomie-2.webp" alt="Eine Karteikarte zum Herzen" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Die Tagesübersicht vergrößern"><img src="img/shots/anatomie-3.webp" alt="Die Tagesübersicht" width="520" height="1040" loading="lazy" decoding="async"></button>
-  </div>
-</article>
+    <div class="more" id="more-anatomie" hidden>
+      <div>
+        <p class="desc">Eine Lern-App mit Gliederung, Karteikarten, Quiz und kniffligen Fällen zum Lösen, auch nach Gehör mit echten Herz- und Lungengeräuschen.</p>
+        <ul><li>13 Datensätze mit über 4.600 Einträgen</li><li>Über 70 Fälle, dazu eine Bibliothek häufiger Krankheiten</li><li>Lernstand auf mehreren Geräten, Lernen in der Gruppe</li></ul>
+        
+        <div class="actions"><button type="button" class="btn" data-share="anatomie">Teilen</button></div>
+      </div>
+      <div class="screens">
+        <button type="button" class="phone" aria-label="Gliederung des Herz-Kreislauf-Systems vergrößern"><img src="img/shots/anatomie-1.webp" alt="Gliederung des Herz-Kreislauf-Systems" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Eine Karteikarte zum rechten Vorhof vergrößern"><img src="img/shots/anatomie-2.webp" alt="Eine Karteikarte zum rechten Vorhof" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Die Tagesübersicht mit einem Fall vergrößern"><img src="img/shots/anatomie-3.webp" alt="Die Tagesübersicht mit einem Fall" width="520" height="1040" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </article>
 <article class="app" id="radio" data-group="werkeln" style="--bg:#3a2415;--fg:#f7e9d2;--accent:#f0a93c;--on-accent:#271700">
-  <div class="text">
     <div class="title"><img src="img/icons/radio.webp" alt="" width="64" height="64"><div><p class="kind">Tondokumente von 1900 bis 1990</p><h2>Radio-Zeitmaschine</h2></div></div>
     <p class="hook display">Dreh am Jahr und hör hin.</p>
-    <p class="desc">Jede Epoche bekommt ihr eigenes Gerät, vom Grammophon über das Kathedralradio bis zum Kofferradio. Du hörst Reden, Nachrichten und Musik aus dem gewählten Jahr.</p>
-    <details class="more" open><summary>Mehr</summary><ul><li>Historische Momente direkt anspringen</li><li>Suche und Fahrt durch die Zeit</li><li>Weltempfänger mit Live-Sendern von heute</li></ul></details>
     <div class="actions">
-      <a class="btn main" data-live href="https://holgerbuick.github.io/radiotimemachine/">App öffnen</a><button type="button" class="btn" data-share>Teilen</button>
+      <a class="btn main" data-live href="https://holgerbuick.github.io/radiotimemachine/">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-radio">Mehr ansehen</button>
     </div>
-  </div>
-  <div class="screens">
-    <button type="button" class="phone" aria-label="Kofferradio aus dem Jahr 1969 vergrößern"><img src="img/shots/radio-1.webp" alt="Kofferradio aus dem Jahr 1969" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Kathedralradio aus dem Jahr 1933 vergrößern"><img src="img/shots/radio-2.webp" alt="Kathedralradio aus dem Jahr 1933" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Grammophon aus dem Jahr 1908 vergrößern"><img src="img/shots/radio-3.webp" alt="Grammophon aus dem Jahr 1908" width="520" height="1040" loading="lazy" decoding="async"></button>
-  </div>
-</article>
+    <div class="more" id="more-radio" hidden>
+      <div>
+        <p class="desc">Jede Epoche bekommt ihr eigenes Gerät, vom Grammophon über das Kathedralradio bis zum Kofferradio. Du hörst Reden, Nachrichten und Musik aus dem gewählten Jahr.</p>
+        <ul><li>Historische Momente direkt anspringen</li><li>Suche und Fahrt durch die Zeit</li><li>Weltempfänger mit Live-Sendern von heute</li></ul>
+        
+        <div class="actions"><button type="button" class="btn" data-share="radio">Teilen</button></div>
+      </div>
+      <div class="screens">
+        <button type="button" class="phone" aria-label="Kofferradio aus dem Jahr 1969 vergrößern"><img src="img/shots/radio-1.webp" alt="Kofferradio aus dem Jahr 1969" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Kathedralradio aus dem Jahr 1933 vergrößern"><img src="img/shots/radio-2.webp" alt="Kathedralradio aus dem Jahr 1933" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Grammophon aus dem Jahr 1908 vergrößern"><img src="img/shots/radio-3.webp" alt="Grammophon aus dem Jahr 1908" width="520" height="1040" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </article>
 <article class="app" id="foto3d" data-group="werkeln" style="--bg:#1b2a63;--fg:#eef1ff;--accent:#8fb0ff;--on-accent:#0a1440">
-  <div class="text">
     <div class="title"><img src="img/icons/foto3d.webp" alt="" width="64" height="64"><div><p class="kind">Werkzeug für das Handy</p><h2>Foto zu 3D</h2></div></div>
     <p class="hook display">Aus Fotos wird ein drehbares Modell.</p>
-    <p class="desc">Nimm einen Gegenstand von allen Seiten auf, und die App baut daraus ein 3D-Modell. Gerechnet wird auf dem Handy, deine Fotos werden nicht hochgeladen.</p>
-    <details class="more" open><summary>Mehr</summary><ul><li>Frei aufnehmen oder auf einem Teller drehen</li><li>Als Video teilen oder als 3D-Datei speichern</li><li>Ein Beispiel zum Ausprobieren ist dabei</li></ul></details>
     <div class="actions">
-      <a class="btn main" data-live href="https://holgerbuick.github.io/3d/">App öffnen</a><button type="button" class="btn" data-share>Teilen</button>
+      <a class="btn main" data-live href="https://holgerbuick.github.io/3d/">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-foto3d">Mehr ansehen</button>
     </div>
-  </div>
-  <div class="screens">
-    <button type="button" class="phone" aria-label="Fertiges 3D-Modell einer Tasse vergrößern"><img src="img/shots/foto3d-1.webp" alt="Fertiges 3D-Modell einer Tasse" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Die Tasse von oben gedreht vergrößern"><img src="img/shots/foto3d-2.webp" alt="Die Tasse von oben gedreht" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <button type="button" class="phone" aria-label="Startseite zum Aufnehmen vergrößern"><img src="img/shots/foto3d-3.webp" alt="Startseite zum Aufnehmen" width="520" height="1040" loading="lazy" decoding="async"></button>
-  </div>
-</article>
+    <div class="more" id="more-foto3d" hidden>
+      <div>
+        <p class="desc">Nimm einen Gegenstand von allen Seiten auf, und die App baut daraus ein 3D-Modell. Gerechnet wird auf dem Handy, deine Fotos werden nicht hochgeladen.</p>
+        <ul><li>Frei aufnehmen oder auf einem Teller drehen</li><li>Als Video teilen oder als 3D-Datei speichern</li><li>Ein Beispiel zum Ausprobieren ist dabei</li></ul>
+        
+        <div class="actions"><button type="button" class="btn" data-share="foto3d">Teilen</button></div>
+      </div>
+      <div class="screens">
+        <button type="button" class="phone" aria-label="Fertiges 3D-Modell einer Tasse vergrößern"><img src="img/shots/foto3d-1.webp" alt="Fertiges 3D-Modell einer Tasse" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Die Tasse von oben gedreht vergrößern"><img src="img/shots/foto3d-2.webp" alt="Die Tasse von oben gedreht" width="520" height="1040" loading="lazy" decoding="async"></button><button type="button" class="phone" aria-label="Startseite zum Aufnehmen vergrößern"><img src="img/shots/foto3d-3.webp" alt="Startseite zum Aufnehmen" width="520" height="1040" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </article>
 <!--/apps--></main>
 
 <section class="wrap" aria-label="Hilfe">
@@ -372,11 +378,20 @@ const $ = (s) => document.querySelector(s);
 const cards = [...document.querySelectorAll(".app")];
 const groups = [...document.querySelectorAll("nav button")].map((b) => b.dataset.filter);
 
-// Auf schmalen Bildschirmen sind die Stichpunkte zugeklappt
-const narrow = matchMedia("(max-width: 520px)");
-const fold = () => document.querySelectorAll(".more").forEach((d) => { d.open = !narrow.matches; });
-narrow.addEventListener("change", fold);
-fold();
+const openCard = (card, open = true) => {
+  card.classList.toggle("open", open);
+  card.querySelector(".more").hidden = !open;
+  const button = card.querySelector("[data-more]");
+  button.setAttribute("aria-expanded", open);
+  button.textContent = open ? "Weniger" : "Mehr ansehen";
+};
+$("#apps").addEventListener("click", (e) => {
+  const button = e.target.closest("[data-more]");
+  if (!button) return;
+  const card = button.closest(".app");
+  openCard(card, !card.classList.contains("open"));
+  card.scrollIntoView({ block: "nearest" });
+});
 
 const filterTo = (value) => {
   document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === value));
@@ -389,19 +404,12 @@ document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click
   remember(b.dataset.filter);
   if ($("nav").getBoundingClientRect().top <= 0) $("#apps").scrollIntoView();
 }));
-$("#shelf").addEventListener("click", () => filterTo("all"));
-
-const follow = () => {
-  const target = location.hash.slice(1);
-  if (target !== "all" && groups.includes(target)) {
-    filterTo(target);
-    $("#apps").scrollIntoView();
-    return;
-  }
+$("#shelf").addEventListener("click", (e) => {
+  const link = e.target.closest("a");
+  if (!link) return;
   filterTo("all");
-  document.getElementById(target)?.scrollIntoView();
-};
-addEventListener("hashchange", follow);
+  openCard(document.querySelector(link.hash));
+});
 
 // Teilen über das Menü des Geräts, sonst den Link kopieren
 let toastTimer;
@@ -429,6 +437,7 @@ $("#random").onclick = () => {
   const others = cards.filter((el) => el.id !== last);
   last = others[Math.floor(Math.random() * others.length)].id;
   cards.forEach((el) => el.classList.toggle("spot", el.id === last));
+  openCard(document.getElementById(last));
   document.getElementById(last).scrollIntoView();
 };
 
@@ -461,6 +470,20 @@ $("#viewer").addEventListener("touchend", (e) => {
 });
 
 // Direktlinks wie …/#radio oder …/#lernen
+const follow = () => {
+  const target = location.hash.slice(1);
+  if (target !== "all" && groups.includes(target)) {
+    filterTo(target);
+    $("#apps").scrollIntoView();
+    return;
+  }
+  const card = cards.find((el) => el.id === target);
+  if (!card) return filterTo("all");
+  filterTo("all");
+  openCard(card);
+  card.scrollIntoView();
+};
+addEventListener("hashchange", follow);
 if (location.hash) follow();
 </script>
 </body>
