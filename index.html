@@ -51,15 +51,22 @@ h1 { grid-area: title; margin: 0; font-size: clamp(34px, 4.4vw, 54px); font-weig
 .filter button { flex: none; min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
 .filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 34px 0 40px; }
-.app { min-width: 0; display: flex; flex-direction: column; padding: 26px; border-radius: 28px; background: var(--bg); color: var(--fg); overflow: hidden; }
+main { display: grid; grid-auto-flow: row dense; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 34px 0 40px; }
+.app { position: relative; min-width: 0; display: flex; flex-direction: column; padding: 26px; border-radius: 28px; background: var(--bg); color: var(--fg); overflow: hidden; }
 .app[hidden] { display: none; }
 .app.open { grid-column: 1 / -1; }
+.app:not(.open) { padding-right: 162px; }
+.peek { position: absolute; top: 30px; right: 22px; width: 122px; padding: 5px; border: 0; border-radius: 22px; background: #0c0c0e; box-shadow: 0 14px 30px rgb(0 0 0 / 30%); transform: rotate(6deg); cursor: pointer; transition: transform .2s; }
+.peek img { display: block; width: 100%; height: auto; aspect-ratio: 1/2; border-radius: 18px; }
+.app:hover .peek { transform: rotate(2deg) translateY(-8px); }
+.app.open .peek { display: none; }
 .more { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 30px; align-items: center; margin-top: 26px; }
 .more[hidden] { display: none; }
+.more { animation: rein .3s ease-out; }
+@keyframes rein { from { opacity: 0; translate: 0 10px; } }
 .title { display: flex; align-items: center; gap: 16px; }
 .title img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
-.app h2 { margin: 0; font-size: clamp(27px, 3vw, 36px); font-weight: 720; overflow-wrap: anywhere; }
+.app h2 { margin: 0; font-size: clamp(25px, 2.6vw, 33px); font-weight: 720; overflow-wrap: anywhere; }
 .kind { margin: 0 0 4px; font-size: 14px; opacity: .8; }
 .hook { margin: 16px 0 0; font-size: 20px; font-weight: 600; line-height: 1.25; }
 .app p.desc { margin: 0; opacity: .88; }
@@ -85,24 +92,45 @@ button.btn { background: none; color: inherit; font-family: inherit; cursor: poi
 
 dialog { padding: 0; border: 0; background: none; max-width: 100vw; max-height: 100dvh; }
 dialog::backdrop { background: rgb(10 8 6 / 88%); }
-dialog img { display: block; max-width: min(520px, 94vw); max-height: 82dvh; width: auto; height: auto; border-radius: 22px; }
+dialog img { display: block; max-width: min(520px, 94vw); max-height: 76dvh; width: auto; height: auto; margin-inline: auto; border-radius: 22px; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-drag: none; }
+.count { margin: 10px 0 0; text-align: center; color: #fff; font-size: 14px; }
 .viewer { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
 .viewer button { min-width: 56px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 99px; background: #fff; color: #111; font: inherit; cursor: pointer; }
 
-.help { margin: 10px 0 30px; padding: 6px 26px; border: 1px solid var(--line); border-radius: 26px; }
-.help summary { min-height: 56px; display: flex; align-items: center; font: 700 22px Bricolage, system-ui, sans-serif; cursor: pointer; }
-.help dt { font-weight: 700; margin-top: 12px; }
-.help dd { margin: 0 0 6px; color: var(--soft); }
+.help { margin: 0 0 30px; padding: 6px 26px; border: 1px solid var(--line); border-radius: 26px; }
+.help summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 700 22px/1.25 Bricolage, system-ui, sans-serif; cursor: pointer; list-style: none; }
+.help summary::-webkit-details-marker { display: none; }
+.help summary::after { content: "+"; font-size: 28px; font-weight: 400; color: var(--red); }
+.help[open] summary::after { content: "−"; }
+.help dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 26px; margin: 4px 0 18px; }
+.help dt { font-weight: 700; }
+.help dd { margin: 4px 0 8px; color: var(--soft); }
 .toast { position: fixed; left: 50%; bottom: 22px; z-index: 9; translate: -50% 0; padding: 12px 20px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 15px; }
 .toast:empty { display: none; }
 .app.spot { outline: 4px solid var(--red); outline-offset: 3px; }
 footer { padding: 34px 0 84px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
 footer p { max-width: 75ch; margin: 0 0 8px; }
+footer summary { min-height: 40px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+footer summary::before { content: "▸"; }
+footer details[open] summary::before { content: "▾"; }
 
 @media (max-width: 900px) {
   .more { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); gap: 14px; } .app { padding: 22px; border-radius: 24px; } }
+@media (max-width: 1000px) and (min-width: 701px), (max-width: 520px) {
+  .app:not(.open) { padding-right: 90px; }
+  .peek { right: -16px; width: 92px; border-radius: 18px; }
+  .peek img { border-radius: 14px; }
+  .title { gap: 12px; }
+  .title img { width: 52px; height: 52px; border-radius: 13px; }
+  .app h2 { font-size: 24px; }
+  .kind { font-size: 13px; line-height: 1.35; }
+  .hook { font-size: 18px; }
+  .actions { gap: 8px; }
+  .actions .btn { padding: 0 16px; }
+  .ansehen { display: none; }
+}
 @media (max-width: 900px) {
   header { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); grid-template-areas: "brand title" "shelf shelf" "lead lead" "tools tools"; column-gap: 20px; }
   .lead { margin-top: 24px; }
@@ -125,7 +153,9 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
   .screens.two .phone { flex-basis: 52%; }
 }
 @media (min-width: 901px) and (max-width: 1100px) { .shelf a { font-size: 11px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (max-width: 359px) { .app:not(.open) { padding-right: 22px; } .peek { display: none; } }
+@media (prefers-color-scheme: dark) { .app { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -159,16 +189,19 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
   <details class="help">
     <summary>So kommt eine App auf dein Handy</summary>
     <dl>
-      <dt>iPhone und iPad (Safari)</dt><dd>App öffnen, unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</dd>
-      <dt>Android (Chrome)</dt><dd>App öffnen, Menü ⋮, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.</dd>
-      <dt>Android (Firefox)</dt><dd>App öffnen, Menü ⋮, dann „Installieren“ oder „Zum Startbildschirm“.</dd>
+      <div><dt>iPhone und iPad (Safari)</dt><dd>App öffnen, unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</dd></div>
+      <div><dt>Android (Chrome)</dt><dd>App öffnen, Menü ⋮, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.</dd></div>
+      <div><dt>Android (Firefox)</dt><dd>App öffnen, Menü ⋮, dann „Installieren“ oder „Zum Startbildschirm“.</dd></div>
     </dl>
   </details>
 </section>
 
 <footer class="wrap">
+  <details>
+  <summary>Bildquellen</summary>
   <p>Die Bildschirmfotos stammen aus den Apps selbst, aufgenommen im Handyformat.</p>
   <p>Dino-Fotos darin von Wikimedia Commons, Urheber und Lizenz jeweils auf der Bildseite: <a href="https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg">Tyrannosaurus</a>, <a href="https://commons.wikimedia.org/wiki/File:Triceratops_herd_AM.jpg">Triceratops</a>, <a href="https://commons.wikimedia.org/wiki/File:Journal.pone.0138352.g001A.jpg">Stegosaurus</a>, <a href="https://commons.wikimedia.org/wiki/File:Brachiosaurus_mount.jpg">Brachiosaurus</a>, <a href="https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg">Velociraptor</a>, <a href="https://commons.wikimedia.org/wiki/File:CM_Diplodocus.jpg">Diplodocus</a>, <a href="https://commons.wikimedia.org/wiki/File:Andrewsi.jpg">Protoceratops</a>.</p>
+  </details>
   <p><a href="impressum.html">Impressum und Datenschutz</a></p>
 </footer>
 
@@ -177,6 +210,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
 
 <dialog id="viewer" aria-label="Bildschirmfoto">
   <img id="big" alt="">
+  <p class="count" id="count" aria-live="polite"></p>
   <div class="viewer">
     <button type="button" id="prev" aria-label="Vorheriges Bild">←</button>
     <button type="button" id="close">Schließen</button>
@@ -188,7 +222,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
 // Neue App: einen Eintrag ergänzen, Bilder nach img/shots/<id>-1.webp … und img/icons/<id>.webp legen.
 // colors: Hintergrund, Schrift, Akzent, Schrift auf dem Akzent
 const apps = [
-  { id: "uferlos", name: "Uferlos", repo: "3d-game", group: "spielen", kind: "Rätsel und Abenteuer auf dem Meer", colors: ["#15496e", "#fdf8ec", "#ff5a67", "#2a0408"],
+  { id: "uferlos", name: "Uferlos", repo: "uferlos", group: "spielen", kind: "Rätsel und Abenteuer auf dem Meer", colors: ["#15496e", "#fdf8ec", "#ff5a67", "#2a0408"],
     hook: "Mal neues Land und hol deine Freunde heim.",
     desc: "Ein Sturm hat alle Inseln verschluckt. Ein Otter zieht mit seiner Schnur neues Land ins Meer, rettet seine Freunde von ihren Flößen und bringt sie auf die Heimatinsel.",
     facts: ["30 Meere in fünf Welten, mit Kraken als Wächtern", "Erst denken: Wer darf mit wem in einen Bogen?", "Heimatinsel, Endlosmodus und jeden Tag ein neues Meer"],
@@ -198,7 +232,7 @@ const apps = [
     desc: "Du steuerst einen leuchtenden Kern, sammelst Funken und weichst allem Roten aus. Knappe Manöver füllen die Leiste, bis der Overdrive zündet.",
     facts: ["Bosse, Kräfte zum Wählen und Upgrades", "Reise mit Etappen und Sternen", "Tageslauf, Wochen-Aufgabe und Trophäen"],
     shots: ["Eine laufende Runde mit Funken und Gegnern", "Startbildschirm von Dopamin", "Die Reisekarte mit Etappen"] },
-  { id: "cube", name: "Cube Swap", repo: "3dgame", group: "spielen", kind: "3D-Puzzle · Oberfläche auf Englisch", colors: ["#0e1630", "#e9edff", "#7ea2ff", "#06102b"],
+  { id: "cube", name: "Cube Swap", repo: "cube-swap", group: "spielen", kind: "3D-Puzzle · Oberfläche auf Englisch", colors: ["#0e1630", "#e9edff", "#7ea2ff", "#06102b"],
     hook: "Ein Würfel, in den man hineinsehen kann.",
     desc: "27 durchsichtige kleine Würfel sind durcheinandergeraten. Tausche und drehe sie, bis das Bild im Inneren wieder stimmt, vom Molekül bis zum Korallenriff.",
     facts: ["Drehen, Schieben und Spreizen mit den Fingern", "Geführte Einführung beim ersten Start", "Rückgängig, Tipps und mehrere Stufen"],
@@ -216,7 +250,7 @@ const apps = [
     shots: ["Die Blumenwiese mit den ersten Buchstaben", "Auswahl der eigenen Figur", "Titelbild der Buchstaben-Inseln"] },
   { id: "dino", name: "Dino-Entdecker", label: "Dino-Ent\u00addecker", repo: "Dino", group: "lernen", kind: "Wissens-App für Kinder", colors: ["#f5d98e", "#22391f", "#1f5130", "#ffffff"],
     hook: "200 Millionen Jahre zurück.",
-    desc: "Dinosaurier im Lexikon kennenlernen, im Quiz raten, Sticker sammeln und Memory spielen. Texte lassen sich vorlesen. Eine zweite Welt gehört den Pokémon.",
+    desc: "Dinosaurier im Lexikon kennenlernen, im Quiz raten, Sticker sammeln, Memory oder ein Duell spielen. Texte lassen sich vorlesen. Eine zweite Welt gehört den Pokémon.",
     facts: ["Große Knöpfe und Vorlesefunktion", "Sticker-Album mit 42 Urzeit-Tieren", "Bilder aus Wikipedia und Wikimedia Commons"],
     shots: ["Startseite mit einem Tyrannosaurus-Skelett", "Das Dino-Lexikon mit Fotos", "Eine Quizfrage zum Protoceratops"] },
   { id: "koran", name: "Koran", repo: "koran-app", group: "lernen", kind: "Lesen, Hören, Lernen", colors: ["#0f4a3c", "#f4efdf", "#e3c478", "#1d1603"],
@@ -234,7 +268,7 @@ const apps = [
     desc: "Jede Epoche bekommt ihr eigenes Gerät, vom Grammophon über das Kathedralradio bis zum Kofferradio. Du hörst Reden, Nachrichten und Musik aus dem gewählten Jahr.",
     facts: ["Historische Momente direkt anspringen", "Suche und Fahrt durch die Zeit", "Weltempfänger mit Live-Sendern von heute"],
     shots: ["Kofferradio aus dem Jahr 1969", "Kathedralradio aus dem Jahr 1933", "Grammophon aus dem Jahr 1908"] },
-  { id: "foto3d", name: "Foto zu 3D", repo: "3d", group: "nuetzlich", kind: "Werkzeug für das Handy", colors: ["#1b2a63", "#eef1ff", "#8fb0ff", "#0a1440"],
+  { id: "foto3d", name: "Foto zu 3D", repo: "foto-zu-3d", group: "nuetzlich", kind: "Werkzeug für das Handy", colors: ["#1b2a63", "#eef1ff", "#8fb0ff", "#0a1440"],
     hook: "Aus Fotos wird ein drehbares Modell.",
     desc: "Nimm einen Gegenstand von allen Seiten auf, und die App baut daraus ein 3D-Modell. Gerechnet wird auf dem Handy, deine Fotos werden nicht hochgeladen.",
     facts: ["Frei aufnehmen oder auf einem Teller drehen", "Als Video teilen oder als 3D-Datei speichern", "Ein Beispiel zum Ausprobieren ist dabei"],
@@ -253,8 +287,9 @@ $("#apps").innerHTML = apps.map((a) => {
     <div class="title"><img src="${iconOf(a)}" alt="" width="64" height="64"><div><p class="kind">${a.kind}</p><h2>${a.name}</h2></div></div>
     <p class="hook display">${a.hook}</p>
     <div class="actions">
-      <a class="btn main" data-live href="${live}">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-${a.id}">Mehr ansehen</button>
+      <a class="btn main" data-live href="${live}">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-${a.id}"><span>Mehr<span class="ansehen"> ansehen</span></span></button>
     </div>
+    <button type="button" class="peek" tabindex="-1" aria-hidden="true"><img src="img/shots/${a.id}-1.webp" alt="" width="520" height="1040" loading="lazy" decoding="async"></button>
     <div class="more" id="more-${a.id}" hidden>
       <div>
         <p class="desc">${a.desc}</p>
@@ -274,10 +309,10 @@ const openCard = (card, open = true) => {
   card.querySelector(".more").hidden = !open;
   const button = card.querySelector("[data-more]");
   button.setAttribute("aria-expanded", open);
-  button.textContent = open ? "Weniger" : "Mehr ansehen";
+  button.innerHTML = open ? "Weniger" : '<span>Mehr<span class="ansehen"> ansehen</span></span>';
 };
 $("#apps").addEventListener("click", (e) => {
-  const button = e.target.closest("[data-more]");
+  const button = e.target.closest("[data-more], .peek");
   if (!button) return;
   const card = button.closest(".app");
   openCard(card, !card.classList.contains("open"));
@@ -290,6 +325,7 @@ const filterTo = (value) => {
 };
 document.querySelectorAll(".filter button").forEach((b) => b.addEventListener("click", () => {
   filterTo(b.dataset.filter);
+  history.replaceState(null, "", b.dataset.filter === "all" ? location.pathname : "#" + b.dataset.filter);
   if ($(".filter").getBoundingClientRect().top <= 0) $("#apps").scrollIntoView();
 }));
 $("#shelf").addEventListener("click", (e) => {
@@ -333,7 +369,7 @@ $("#random").onclick = () => {
 };
 
 let set = [], at = 0;
-const show = (i) => { at = (i + set.length) % set.length; $("#big").src = set[at].src; $("#big").alt = set[at].alt; };
+const show = (i) => { at = (i + set.length) % set.length; $("#big").src = set[at].src; $("#big").alt = set[at].alt; $("#count").textContent = `${at + 1} / ${set.length}`; };
 $("#apps").addEventListener("click", (e) => {
   const phone = e.target.closest(".phone");
   if (!phone) return;
@@ -341,6 +377,9 @@ $("#apps").addEventListener("click", (e) => {
   show(set.indexOf(phone.querySelector("img")));
   $("#viewer").showModal();
 });
+let startX = null;
+$("#big").addEventListener("pointerdown", (e) => { startX = e.clientX; });
+$("#big").addEventListener("pointerup", (e) => { if (startX !== null && Math.abs(e.clientX - startX) > 40) show(at + (e.clientX < startX ? 1 : -1)); startX = null; });
 $("#prev").onclick = () => show(at - 1);
 $("#next").onclick = () => show(at + 1);
 $("#close").onclick = () => $("#viewer").close();
@@ -348,7 +387,9 @@ $("#viewer").addEventListener("click", (e) => { if (e.target === $("#viewer")) $
 $("#viewer").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
 
 // Direktlinks wie …/#radio erst nach dem Aufbau anspringen
-const target = document.getElementById(location.hash.slice(1));
+const hash = location.hash.slice(1);
+if (document.querySelector(`[data-filter="${CSS.escape(hash)}"]`)) filterTo(hash);
+const target = document.getElementById(hash);
 if (target?.classList.contains("app")) { openCard(target); target.scrollIntoView(); }
 </script>
 </body>

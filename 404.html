@@ -1,5 +1,19 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Gehege leer · tsoo</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px;font:18px/1.6 system-ui,sans-serif;background:#f6f1e7;color:#1d1a16}@media(prefers-color-scheme:dark){body{background:#171512;color:#f3ecdf}}a{color:inherit;font-weight:700}</style></head>
-<body><h1>Dieses Gehege ist leer.</h1><p>Die Seite, die du suchst, gibt es hier nicht.</p><p><a href="/">Zurück in den Zoo</a></p></body></html>
+<style>
+@font-face { font-family: Bricolage; src: url(/fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+:root { color-scheme: light dark; --paper: #f6f1e7; --ink: #1d1a16; }
+@media (prefers-color-scheme: dark) { :root { --paper: #171512; --ink: #f3ecdf; } }
+body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; text-align: center; padding: 24px; background: var(--paper); color: var(--ink); font: 18px/1.6 system-ui, sans-serif; }
+h1 { margin: 20px 0 0; font: 750 clamp(30px, 7vw, 48px)/1.1 Bricolage, system-ui, sans-serif; letter-spacing: -.025em; }
+.icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 340px; margin: 8px 0 30px; }
+.icons img { display: block; border-radius: 14px; }
+.back { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 99px; background: var(--ink); color: var(--paper); font-weight: 650; font-size: 16px; text-decoration: none; }
+a:focus-visible { outline: 3px solid #e4572e; outline-offset: 3px; }
+</style></head>
+<body><img src="/favicon.svg" alt="tsoo" width="104" height="104">
+<h1>Dieses Gehege ist leer.</h1><p>Die Seite gibt es hier nicht. Vielleicht wohnt dein Tier nebenan?</p>
+<div class="icons"><a href="/#uferlos"><img src="/img/icons/uferlos.webp" alt="Uferlos" width="56" height="56"></a><a href="/#dopamin"><img src="/img/icons/dopamin.webp" alt="Dopamin" width="56" height="56"></a><a href="/#cube"><img src="/img/icons/cube.webp" alt="Cube Swap" width="56" height="56"></a><a href="/#insel"><img src="/img/icons/insel.webp" alt="Die Insel" width="56" height="56"></a><a href="/#harfimon"><img src="/img/icons/harfimon.webp" alt="Harfimon" width="56" height="56"></a><a href="/#dino"><img src="/img/icons/dino.webp" alt="Dino-Entdecker" width="56" height="56"></a><a href="/#koran"><img src="/img/icons/koran.webp" alt="Koran" width="56" height="56"></a><a href="/#anatomie"><img src="/img/icons/anatomie.webp" alt="Anatomie lernen" width="56" height="56"></a><a href="/#radio"><img src="/img/icons/radio.webp" alt="Radio-Zeitmaschine" width="56" height="56"></a><a href="/#foto3d"><img src="/img/icons/foto3d.webp" alt="Foto zu 3D" width="56" height="56"></a></div>
+<a class="back" href="/">Zurück in den Zoo</a></body></html>
