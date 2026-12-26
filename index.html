@@ -138,7 +138,9 @@ footer details[open] summary::before { content: "▾"; }
   .group h2 { margin-bottom: 11px; font-size: 15px; }
   .shelf a { padding: 0 2px; font-size: 11px; }
   .shelf img { max-width: 66px; }
-  .group.kin { margin: -6px -7px 0; padding: 8px 4px 9px; }
+  /* Der gelbe Rahmen bekommt am Handy eine eigene Zeile, drei Apps nebeneinander */
+  .group.kin { grid-column: 1 / -1; margin: -6px -7px 0; padding: 8px 4px 9px; }
+  .kin .shelf li { width: calc(100% / 3); }
   #spielen { grid-column: 1 / -1; margin-inline: 10%; }
 }
 @media (max-width: 520px) {
@@ -251,7 +253,7 @@ const apps = [
   { id: "baukasten", name: "Baukasten", label: "Bau\u00adkasten", repo: "baukasten", group: "baukasten-familie", icon: "svg", kind: "Apps, die zusammenarbeiten", colors: ["#ffc93c", "#1d1a16", "#1f5fbf", "#ffffff"],
     hook: "Verbinde deine Apps.",
     desc: "Zwei Apps auf einem Bildschirm, die immer dasselbe Thema zeigen. Lerne ein Organ und sieh es im 3D-Modell, oder lies über die Pest und sieh auf der Weltkugel, wo sie begann. Wähle ein fertiges Paar oder verbinde selbst.",
-    facts: ["HumanMed, ChronoGlobe, Lern-App und Radio-Zeitmaschine passen zusammen", "3D-Ansicht, Schaubilder, Tabellen und Werte", "Eigene Daten aus einer Datei laden"],
+    facts: ["HumanMed, ChronoGlobe, Lern-App, Radio-Zeitmaschine und Chemie 3D passen zusammen", "3D-Ansicht, Schaubilder, Tabellen und Werte", "Eigene Daten aus einer Datei laden"],
     shots: ["Das Herz im 3D-Modell und in der Lern-App", "Die Pest auf der Weltkugel und in der Lern-App", "Startseite mit fertig verbundenen Apps"] },
   { id: "humanmed", name: "HumanMed", label: "Human\u00adMed", repo: "humanmed", group: "baukasten-familie", kind: "Der menschliche Körper in 3D", colors: ["#0d1320", "#eef2fb", "#4fd1c5", "#06201d"],
     hook: "Einmal durch den Körper schauen.",
@@ -274,6 +276,11 @@ const apps = [
     desc: "Jede Epoche bekommt ihr eigenes Gerät, vom Grammophon über das Kathedralradio bis zum Kofferradio. Du hörst Reden, Nachrichten und Musik aus dem gewählten Jahr.",
     facts: ["Historische Momente direkt anspringen", "Suche und Fahrt durch die Zeit", "Weltempfänger mit Live-Sendern von heute"],
     shots: ["Kofferradio aus dem Jahr 1969", "Kathedralradio aus dem Jahr 1933", "Grammophon aus dem Jahr 1908"] },
+  { id: "chemie", name: "Chemie 3D", label: "Chemie 3D", repo: "chemie", group: "baukasten-familie", kind: "Moleküle in 3D", colors: ["#111a2e", "#eef2fb", "#4fd1c5", "#06201d"],
+    hook: "Dreh das Molekül in deiner Hand.",
+    desc: "Wasser, Koffein, Zucker oder Diamant: Jede Verbindung schwebt als räumliches Modell vor dir. Dreh sie, zieh sie groß und tipp ein Atom an, dann siehst du, was es ist und woran es hängt.",
+    facts: ["57 Verbindungen, von der Luft bis zum Wirkstoff, mit Suche", "Vier Ansichten, von Kugel und Stab bis Buchstaben", "Läuft nach dem ersten Start auch ohne Internet"],
+    shots: ["Das Koffein-Molekül", "Glucose mit ausgefüllten Atomen", "Liste der Verbindungen mit Suche"] },
   { id: "data", name: "Data", repo: "tsoodata", group: "nuetzlich", icon: "svg", url: "https://data.tsoo.de/", kind: "Ablage für Links und Infos", colors: ["#e6ecfa", "#14213d", "#2457d6", "#ffffff"],
     hook: "Einmal speichern, immer wiederfinden.",
     desc: "Links, Notizen, Kontakte, Geräte und Verträge in Ordnern ablegen, verknüpfen und wiederfinden. Jedes Konto sieht nur seine eigenen Einträge.",
