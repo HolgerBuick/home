@@ -22,7 +22,7 @@
 :root { color-scheme: light dark; --paper: #f6f1e7; --ink: #1d1a16; --soft: #625b51; --line: #ddd4c3; --red: #d2492a; }
 @media (prefers-color-scheme: dark) { :root { --paper: #171512; --ink: #f3ecdf; --soft: #b8ae9e; --line: #38332b; --red: #ee6a48; } }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid #e4572e; outline-offset: 3px; }
@@ -33,65 +33,57 @@ header { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); 
 .brand { grid-area: brand; align-self: center; margin: 0; text-align: center; }
 .logo { display: block; width: 100%; height: auto; }
 .say { margin: 0; font-size: 14px; color: var(--soft); }
-h1 { grid-area: title; margin: 0; font-size: clamp(34px, 4.4vw, 54px); font-weight: 750; }
+h1 { grid-area: title; align-self: end; margin: 0; font-size: clamp(34px, 4.4vw, 54px); font-weight: 750; }
 .lead { grid-area: lead; max-width: 62ch; margin: 12px 0 0; font-size: 18px; color: var(--soft); }
-.tools { grid-area: tools; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.tools { grid-area: tools; align-self: start; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .tools button { min-height: 48px; padding: 0 22px; border-radius: 99px; border: 1.5px solid var(--ink); background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
 .tools button:first-child { background: var(--ink); color: var(--paper); }
-.overview { grid-area: shelf; margin-top: 26px; }
-.shelf { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 16px 8px; margin: 0; padding: 0; list-style: none; }
-.shelf a { display: block; text-decoration: none; text-align: center; font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
-.shelf img { width: 100%; max-width: 72px; height: auto; aspect-ratio: 1; border-radius: 24%; display: block; margin: 0 auto 7px; box-shadow: 0 6px 16px rgb(40 30 10 / 18%); transition: transform .18s; }
+
+/* Die Übersicht: eine Gruppe je Thema, --n ist die Zahl der Spalten */
+.overview { grid-area: shelf; display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: 30px 34px; margin-top: 38px; }
+.group { width: calc(var(--n) * 100px); scroll-margin-top: 16px; }
+.group h2 { margin: 0 4px 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 700; line-height: 1.2; letter-spacing: 0; text-align: center; white-space: nowrap; }
+.shelf { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 16px; margin: 0; padding: 0; list-style: none; }
+.shelf li { width: calc(100% / var(--n)); min-width: 0; }
+.shelf a { display: block; padding: 0 3px; text-decoration: none; text-align: center; font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
+.shelf img { width: 100%; max-width: 78px; height: auto; aspect-ratio: 1; border-radius: 24%; display: block; margin: 0 auto 7px; box-shadow: 0 6px 16px rgb(40 30 10 / 18%); transition: transform .18s; }
 .shelf a:hover img { transform: translateY(-5px) rotate(-3deg); }
-.kin { grid-column: span 5; margin: -11px -6px; padding: 8px 3px; border: 3px solid #ffc93c; border-radius: 22px; }
-.kin > span { display: block; margin: 0 0 6px; font-size: 13px; line-height: 1.25; text-align: center; color: var(--soft); }
-.kin .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.up { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 8; min-height: 48px; padding: 0 18px; border: 1.5px solid var(--paper); border-radius: 99px; background: var(--ink); color: var(--paper); font: inherit; font-size: 15px; font-weight: 650; box-shadow: 0 6px 18px rgb(0 0 0 / 30%); cursor: pointer; }
-.up[hidden] { display: none; }
+.group.kin { width: calc(var(--n) * 100px + 18px); margin-top: -12px; padding: 9px 6px 10px; border: 3px solid #ffc93c; border-radius: 24px; }
 
-.filter { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 94%, transparent); border-block: 1px solid var(--line); backdrop-filter: blur(10px); }
-.filter .wrap { display: flex; gap: 8px; padding: 10px 0; overflow-x: auto; }
-.filter button { flex: none; min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
-.filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-
-main { display: grid; grid-auto-flow: row dense; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 34px 0 40px; }
-.kinbox { grid-column: 1 / -1; display: grid; grid-auto-flow: row dense; grid-template-columns: subgrid; gap: 18px; padding: 26px 18px 18px; border: 3px solid #ffc93c; border-radius: 34px; }
-.kinbox.loose { display: contents; }
-.kinbox.loose .kinhead { display: none; }
-.kinhead { grid-column: 1 / -1; padding: 0 8px; }
-.kinhead h2 { margin: 0; font-size: clamp(25px, 2.6vw, 33px); font-weight: 720; }
-.kinhead p { max-width: 62ch; margin: 8px 0 0; color: var(--soft); }
-.kinbox:not(.loose) #baukasten { grid-column: 1 / -1; }
-.app { position: relative; min-width: 0; display: flex; flex-direction: column; padding: 26px; border-radius: 28px; background: var(--bg); color: var(--fg); overflow: hidden; }
-.app[hidden] { display: none; }
-.app.open { grid-column: 1 / -1; }
-.app:not(.open) { padding-right: 162px; }
-.peek { position: absolute; top: 30px; right: 22px; width: 122px; padding: 5px; border: 0; border-radius: 22px; background: #0c0c0e; box-shadow: 0 14px 30px rgb(0 0 0 / 30%); transform: rotate(6deg); cursor: pointer; transition: transform .2s; }
-.peek img { display: block; width: 100%; height: auto; aspect-ratio: 1/2; border-radius: 18px; }
-.app:hover .peek { transform: rotate(2deg) translateY(-8px); }
-.app.open .peek { display: none; }
-.more { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 30px; align-items: center; margin-top: 26px; }
-.more[hidden] { display: none; }
-.more { animation: rein .3s ease-out; }
-@keyframes rein { from { opacity: 0; translate: 0 10px; } }
+/* Die Einzelansicht */
+html:has(dialog[open]) { overflow: hidden; }
+#sheet { width: min(980px, 100% - 32px); max-width: none; max-height: min(92dvh, 100% - 32px); overflow: auto; overscroll-behavior: contain; border-radius: 30px; background: var(--bg); color: var(--fg); box-shadow: 0 30px 80px rgb(0 0 0 / 45%); }
+#sheet[open] { animation: rein .25s ease-out; }
+@keyframes rein { from { opacity: 0; translate: 0 14px; } }
+.app { outline: 0; padding: 0 30px 30px; }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; gap: 10px; margin: 0 -30px; padding: 16px 30px 12px; background: var(--bg); }
+.bar div { display: flex; gap: 8px; }
+.bar button { min-width: 48px; min-height: 44px; padding: 0 16px; border: 1.5px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+.body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "head screens" "text screens"; grid-template-rows: auto 1fr; column-gap: 30px; margin-top: 10px; }
+.head { grid-area: head; }
+.text { grid-area: text; margin-top: 24px; }
 .title { display: flex; align-items: center; gap: 16px; }
 .title img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
 .app h2 { margin: 0; font-size: clamp(25px, 2.6vw, 33px); font-weight: 720; overflow-wrap: anywhere; }
-.kind { margin: 0 0 4px; font-size: 14px; opacity: .8; }
-.hook { margin: 16px 0 0; font-size: 20px; font-weight: 600; line-height: 1.25; }
+.kind { margin: 0 0 4px; font-size: 14px; line-height: 1.35; opacity: .8; }
+.hook { margin: 18px 0 0; font-size: 20px; font-weight: 600; line-height: 1.25; }
 .app p.desc { margin: 0; opacity: .88; }
 .app ul { margin: 18px 0 0; padding: 0 0 0 1.1em; font-size: 15px; }
 .app li { margin-bottom: 5px; }
-.more .actions { margin-top: 0; }
 .app li::marker { color: var(--accent); }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 20px; }
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 99px; border: 1.5px solid currentColor; font-weight: 650; font-size: 15px; text-decoration: none; }
 .btn.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 button.btn { background: none; color: inherit; font-family: inherit; cursor: pointer; }
 .btn:hover { filter: brightness(1.12); text-decoration: underline; }
 .hint { margin: 14px 0 0; font-size: 13px; opacity: .75; }
+.together { margin-top: 26px; padding: 16px 18px; border: 3px solid #ffc93c; border-radius: 22px; font-size: 14px; }
+.together p { margin: 0 0 12px; }
+.together div { display: flex; flex-wrap: wrap; gap: 10px; }
+.together button { padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; }
+.together img { display: block; width: 46px; height: 46px; border-radius: 12px; }
 
-.screens { display: flex; justify-content: center; align-items: center; min-width: 0; padding: 14px 0; }
+.screens { grid-area: screens; align-self: center; display: flex; justify-content: center; align-items: center; min-width: 0; padding: 14px 0; }
 .phone { flex: 0 1 230px; min-width: 0; padding: 7px; border: 0; border-radius: 32px; background: #0c0c0e; box-shadow: 0 22px 44px rgb(0 0 0 / 30%); cursor: zoom-in; transition: transform .2s; }
 .phone img { display: block; width: 100%; height: auto; aspect-ratio: 1/2; border-radius: 26px; }
 .phone:nth-child(1) { z-index: 2; }
@@ -100,9 +92,10 @@ button.btn { background: none; color: inherit; font-family: inherit; cursor: poi
 .screens.two .phone:nth-child(2) { margin: 0 0 0 -18px; order: 0; transform: rotate(5deg) scale(.92); }
 .phone:hover, .phone:focus-visible { z-index: 3; transform: rotate(0) scale(1.02); }
 
-dialog { padding: 0; border: 0; background: none; max-width: 100vw; max-height: 100dvh; }
-dialog::backdrop { background: rgb(10 8 6 / 88%); }
-dialog img { display: block; max-width: min(520px, 94vw); max-height: 76dvh; width: auto; height: auto; margin-inline: auto; border-radius: 22px; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-drag: none; }
+dialog { padding: 0; border: 0; }
+dialog::backdrop { background: rgb(10 8 6 / 82%); }
+#viewer { background: none; max-width: 100vw; max-height: 100dvh; }
+#viewer img { display: block; max-width: min(520px, 94vw); max-height: 76dvh; width: auto; height: auto; margin-inline: auto; border-radius: 22px; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-drag: none; }
 .count { margin: 10px 0 0; text-align: center; color: #fff; font-size: 14px; }
 .viewer { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
 .viewer button { min-width: 56px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 99px; background: #fff; color: #111; font: inherit; cursor: pointer; }
@@ -117,54 +110,48 @@ dialog img { display: block; max-width: min(520px, 94vw); max-height: 76dvh; wid
 .help dd { margin: 4px 0 8px; color: var(--soft); }
 .toast { position: fixed; left: 50%; bottom: 22px; z-index: 9; translate: -50% 0; padding: 12px 20px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 15px; }
 .toast:empty { display: none; }
-.app.spot { outline: 4px solid var(--red); outline-offset: 3px; }
-footer { padding: 34px 0 84px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+.toast { position: fixed; left: 50%; bottom: 22px; z-index: 9; translate: -50% 0; padding: 12px 20px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 15px; }
+.toast:empty { display: none; }
+footer { padding: 30px 0 50px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
 footer p { max-width: 75ch; margin: 0 0 8px; }
 footer summary { min-height: 40px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
 footer summary::before { content: "▸"; }
 footer details[open] summary::before { content: "▾"; }
+.help { margin-top: 20px; }
 
 @media (max-width: 900px) {
-  .more { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); gap: 14px; } .app { padding: 22px; border-radius: 24px; } .kinbox { gap: 14px; padding: 20px 8px 8px; border-radius: 30px; } }
-@media (max-width: 1000px) and (min-width: 701px), (max-width: 520px) {
-  .app:not(.open) { padding-right: 90px; }
-  .peek { right: -16px; width: 92px; border-radius: 18px; }
-  .peek img { border-radius: 14px; }
-  .title { gap: 12px; }
-  .title img { width: 52px; height: 52px; border-radius: 13px; }
-  .app h2 { font-size: 24px; }
-  .kind { font-size: 13px; line-height: 1.35; }
-  .hook { font-size: 18px; }
-  .actions { gap: 8px; }
-  .actions .btn { padding: 0 16px; }
-  .ansehen { display: none; }
-}
-@media (max-width: 900px) {
   header { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); grid-template-areas: "brand title" "shelf shelf" "lead lead" "tools tools"; column-gap: 20px; }
-  .lead { margin-top: 24px; }
-  .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  h1 { align-self: center; }
+  .lead { margin-top: 30px; }
+}
+@media (max-width: 700px) {
+  #sheet { width: 100%; height: 100%; max-height: 100%; margin: 0; border-radius: 0; }
+  .app { padding: 0 20px calc(30px + env(safe-area-inset-bottom)); }
+  .bar { margin: 0 -20px; padding: 12px 20px 10px; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "screens" "text"; grid-template-rows: none; }
+  .screens { padding: 24px 0 6px; }
+  .text { margin-top: 20px; }
+}
+@media (max-width: 600px) {
+  .overview { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 0; margin-top: 22px; }
+  .group, .group.kin { grid-column: span var(--n); width: auto; min-width: 0; }
+  .group h2 { margin-bottom: 11px; font-size: 15px; }
+  .shelf a { padding: 0 2px; font-size: 11px; }
+  .shelf img { max-width: 66px; }
+  .group.kin { margin: -6px -7px 0; padding: 8px 4px 9px; }
+  #spielen { grid-column: 1 / -1; margin-inline: 10%; }
 }
 @media (max-width: 520px) {
   header { grid-template-columns: minmax(0, 116px) minmax(0, 1fr); column-gap: 14px; padding: 16px 0 20px; }
   h1 { font-size: clamp(25px, 8vw, 34px); }
   .say { font-size: 12px; }
-  .overview { margin-top: 18px; }
-  .shelf { gap: 14px 6px; }
-  .shelf a { font-size: 11px; }
   .lead { font-size: 16px; }
-  .filter .wrap { gap: 6px; }
-  .filter button { flex: auto; padding: 0 10px; white-space: nowrap; }
-  .filter .zum { display: none; }
   .phone { flex-basis: 56%; }
   .phone:nth-child(2) { margin-right: -28%; }
   .phone:nth-child(3) { margin-left: -28%; }
   .screens.two .phone { flex-basis: 52%; }
 }
-@media (min-width: 901px) and (max-width: 1100px) { .shelf a { font-size: 11px; } }
-@media (max-width: 359px) { .app:not(.open) { padding-right: 22px; } .peek { display: none; } }
-@media (prefers-color-scheme: dark) { .app { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%); } }
+@media (prefers-color-scheme: dark) { #sheet { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -180,20 +167,9 @@ footer details[open] summary::before { content: "▾"; }
     <button type="button" id="random">Überrasch mich</button>
     <button type="button" id="shareAll">tsoo.de teilen</button>
   </div>
-  <nav class="overview" aria-label="Alle Apps im Überblick"><ul class="shelf" id="shelf"></ul></nav>
+  <main class="overview" id="shelf" aria-label="Alle Apps im Überblick"></main>
 </header>
 
-<nav class="filter" aria-label="Nach Thema filtern">
-  <div class="wrap">
-    <button type="button" data-filter="all" aria-pressed="true">Alle</button>
-    <button type="button" data-filter="spielen" aria-pressed="false"><span class="zum">Zum </span>Toben</button>
-    <button type="button" data-filter="lernen" aria-pressed="false"><span class="zum">Zum </span>Schlauwerden</button>
-    <button type="button" data-filter="nuetzlich" aria-pressed="false"><span class="zum">Zum </span>Stöbern</button>
-    <button type="button" data-filter="baukasten-familie" aria-pressed="false"><span class="zum">Zum </span>Verbinden</button>
-  </div>
-</nav>
-
-<main class="wrap" id="apps"></main>
 <noscript><p class="wrap">Für die App-Liste wird JavaScript benötigt.</p></noscript>
 
 <section class="wrap" aria-label="Hilfe">
@@ -216,8 +192,9 @@ footer details[open] summary::before { content: "▾"; }
   <p><a href="impressum.html">Impressum und Datenschutz</a></p>
 </footer>
 
-<button type="button" class="up" id="up" hidden>↑ Übersicht</button>
 <div class="toast" id="toast" role="status"></div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
 
 <dialog id="viewer" aria-label="Bildschirmfoto">
   <img id="big" alt="">
@@ -231,7 +208,7 @@ footer details[open] summary::before { content: "▾"; }
 
 <script>
 // Neue App: einen Eintrag ergänzen, Bilder nach img/shots/<id>-1.webp … und img/icons/<id>.webp legen.
-// family: true stellt die App zum Baukasten in den gemeinsamen Rahmen
+// group: spielen, lernen, nuetzlich oder baukasten-familie (die gelb umrahmten, die zusammenarbeiten)
 // colors: Hintergrund, Schrift, Akzent, Schrift auf dem Akzent
 const apps = [
   { id: "uferlos", name: "Uferlos", repo: "uferlos", group: "spielen", kind: "Rätsel und Abenteuer auf dem Meer", colors: ["#15496e", "#fdf8ec", "#ff5a67", "#2a0408"],
@@ -270,29 +247,29 @@ const apps = [
     desc: "Alle 114 Suren mit arabischem Text, deutscher Übersetzung und Umschrift, dazu Rezitation Vers für Vers und ein Plan für das eigene Tempo.",
     facts: ["Über 30 Rezitatoren, das gesprochene Wort ist markiert", "Arabisch verstehen: Suren Wort für Wort", "Hifz-Trainer, Karteikarten und Quiz", "Lernstand auf mehreren Geräten, Text offline"],
     shots: ["Sure Al-Fatiha mit Übersetzung", "Startseite mit Leseplan", "Arabisch verstehen: die Lektionen"] },
-  // Der Baukasten und seine Teile (family) stehen in einem eigenen Rahmen zusammen
-  { id: "baukasten", name: "Baukasten", label: "Bau\u00adkasten", repo: "baukasten", family: true, group: "nuetzlich", icon: "svg", kind: "Apps, die zusammenarbeiten", colors: ["#ffc93c", "#1d1a16", "#1f5fbf", "#ffffff"],
+  // Der Baukasten und seine Teile stehen in einem eigenen Rahmen zusammen
+  { id: "baukasten", name: "Baukasten", label: "Bau\u00adkasten", repo: "baukasten", group: "baukasten-familie", icon: "svg", kind: "Apps, die zusammenarbeiten", colors: ["#ffc93c", "#1d1a16", "#1f5fbf", "#ffffff"],
     hook: "Verbinde deine Apps.",
     desc: "Zwei Apps auf einem Bildschirm, die immer dasselbe Thema zeigen. Lerne ein Organ und sieh es im 3D-Modell, oder lies über die Pest und sieh auf der Weltkugel, wo sie begann. Wähle ein fertiges Paar oder verbinde selbst.",
     facts: ["HumanMed, ChronoGlobe, Lern-App und Radio-Zeitmaschine passen zusammen", "3D-Ansicht, Schaubilder, Tabellen und Werte", "Eigene Daten aus einer Datei laden"],
     shots: ["Das Herz im 3D-Modell und in der Lern-App", "Die Pest auf der Weltkugel und in der Lern-App", "Startseite mit fertig verbundenen Apps"] },
-  { id: "humanmed", name: "HumanMed", label: "Human\u00adMed", repo: "humanmed", family: true, group: "lernen", kind: "Der menschliche Körper in 3D", colors: ["#0d1320", "#eef2fb", "#4fd1c5", "#06201d"],
+  { id: "humanmed", name: "HumanMed", label: "Human\u00adMed", repo: "humanmed", group: "baukasten-familie", kind: "Der menschliche Körper in 3D", colors: ["#0d1320", "#eef2fb", "#4fd1c5", "#06201d"],
     hook: "Einmal durch den Körper schauen.",
     desc: "Skelett, Muskeln, Kreislauf, Nerven und Organe einzeln oder zusammen ansehen, drehen und antippen. Zum Lernen, nicht für Diagnosen oder Behandlung.",
     facts: ["Namen auf Deutsch, Latein und Englisch, mit Suche", "Gelenke bewegen, Gehen, Herzschlag und Atmung", "Als App installieren, herunterladen und teilen"],
     shots: ["Der Körper mit allen Muskeln von vorn", "Skelett, Kreislauf und Organe im Rumpf", "Der Oberschenkelknochen ausgewählt mit seinen Namen"] },
-  { id: "chronoglobe", name: "ChronoGlobe", label: "Chrono\u00adGlobe", repo: "chronoglobe", icon: "svg", family: true, group: "lernen", kind: "Geschichte auf dem Globus", colors: ["#111a2c", "#e8ecf4", "#ffb347", "#241400"],
+  { id: "chronoglobe", name: "ChronoGlobe", label: "Chrono\u00adGlobe", repo: "chronoglobe", icon: "svg", group: "baukasten-familie", kind: "Geschichte auf dem Globus", colors: ["#111a2c", "#e8ecf4", "#ffb347", "#241400"],
     hook: "Reise durch die Zeit rund um die Welt.",
     desc: "Dreh den Globus, schieb die Zeitleiste und sieh, was wo geschah: von Schlachten über Erfindungen bis zu Musik und Glauben. Zu jedem Ereignis gibt es einen kurzen Text und ein Video von YouTube.",
     facts: ["Über 100 Ereignisse in acht Kategorien", "Als App installieren, herunterladen und teilen", "Jedes Ereignis hat einen eigenen Link zum Weitergeben"],
     shots: ["Globus mit Ereignissen in Europa", "Liste der Ereignisse einer Kategorie"] },
   // Die Kennung bleibt „anatomie“, damit alte Links weiter ankommen
-  { id: "anatomie", name: "Lern-App", repo: "colab-knowledge-graph", path: "colab-knowledge-graph/learning-app/", family: true, group: "lernen", kind: "Für jedes Thema · Deutsch und Englisch", colors: ["#e3e8fb", "#161f45", "#3f55d6", "#ffffff"],
+  { id: "anatomie", name: "Lern-App", repo: "colab-knowledge-graph", path: "colab-knowledge-graph/learning-app/", group: "baukasten-familie", kind: "Für jedes Thema · Deutsch und Englisch", colors: ["#e3e8fb", "#161f45", "#3f55d6", "#ffffff"],
     hook: "Lerne, was du willst.",
     desc: "Karteikarten, Quiz, Übersichtskarten und Spiele zu jedem Thema. Den Körper und die Geschichte gibt es fertig zum Laden, eigene Themen legst du selbst oder mit einer KI an.",
     facts: ["Körper und Medizin: 13 Datensätze und über 70 Fälle zum Lösen", "Geschichte: 1347 bis 1789 und 1900 bis 1991", "Lernstand auf mehreren Geräten, Lernen in der Gruppe"],
     shots: ["Willkommen: Was möchtest du lernen?", "Eine Karteikarte zum rechten Vorhof", "Die Pest von 1347 mit Ursachen und Folgen"] },
-  { id: "radio", name: "Radio-Zeitmaschine", label: "Radio-Zeit\u00admaschine", repo: "radiotimemachine", family: true, group: "nuetzlich", kind: "Tondokumente von 1900 bis 1990", colors: ["#3a2415", "#f7e9d2", "#f0a93c", "#271700"],
+  { id: "radio", name: "Radio-Zeitmaschine", label: "Radio-Zeit\u00admaschine", repo: "radiotimemachine", group: "baukasten-familie", kind: "Tondokumente von 1900 bis 1990", colors: ["#3a2415", "#f7e9d2", "#f0a93c", "#271700"],
     hook: "Dreh am Jahr und hör hin.",
     desc: "Jede Epoche bekommt ihr eigenes Gerät, vom Grammophon über das Kathedralradio bis zum Kofferradio. Du hörst Reden, Nachrichten und Musik aus dem gewählten Jahr.",
     facts: ["Historische Momente direkt anspringen", "Suche und Fahrt durch die Zeit", "Weltempfänger mit Live-Sendern von heute"],
@@ -313,80 +290,98 @@ const apps = [
 const $ = (s) => document.querySelector(s);
 const iconOf = (a) => `img/icons/${a.id}.${a.icon || "webp"}`;
 
-const family = apps.filter((a) => a.family), others = apps.filter((a) => !a.family);
+const groups = [["spielen", "Zum Toben"], ["lernen", "Zum Schlauwerden"], ["nuetzlich", "Zum Stöbern"], ["baukasten-familie", "Zum Verbinden"]];
+const membersOf = (group) => apps.filter((a) => a.group === group);
+const order = groups.flatMap(([group]) => membersOf(group));   // Reihenfolge zum Blättern
+const appOf = (id) => apps.find((a) => a.id === id);
 
-const tile = (a) => `<li><a href="#${a.id}"><img src="${iconOf(a)}" alt="" width="68" height="68">${a.label || a.name}</a></li>`;
-const tiles = others.map(tile);
-tiles.splice(5, 0, `<li class="kin"><span id="kinName">Passt zusammen</span><ul class="shelf" aria-labelledby="kinName">${family.map(tile).join("")}</ul></li>`);   // nach einer vollen Reihe
-$("#shelf").innerHTML = tiles.join("");
+$("#shelf").innerHTML = groups.map(([group, title]) => {
+  const members = membersOf(group);
+  return `<section class="group${group === "baukasten-familie" ? " kin" : ""}" id="${group}" style="--n:${members.length}" aria-labelledby="h-${group}">
+    <h2 id="h-${group}">${title}</h2>
+    <ul class="shelf">${members.map((a) => `<li><a href="#${a.id}" aria-haspopup="dialog"><img src="${iconOf(a)}" alt="" width="68" height="68">${a.label || a.name}</a></li>`).join("")}</ul>
+  </section>`;
+}).join("");
 
-const cardOf = (a) => {
-  const [bg, fg, accent, on] = a.colors;
+const viewOf = (a) => {
   const live = a.url || `https://holgerbuick.github.io/${a.path || a.repo + "/"}`;
-  return `<article class="app" id="${a.id}" data-group="${a.group}" style="--bg:${bg};--fg:${fg};--accent:${accent};--on-accent:${on}">
-    <div class="title"><img src="${iconOf(a)}" alt="" width="64" height="64"><div><p class="kind">${a.kind}</p><h2>${a.name}</h2></div></div>
-    <p class="hook display">${a.hook}</p>
-    <div class="actions">
-      <a class="btn main" data-live href="${live}">App öffnen</a><button type="button" class="btn" data-more aria-expanded="false" aria-controls="more-${a.id}"><span>Mehr<span class="ansehen"> ansehen</span></span></button>
+  const kin = a.group === "baukasten-familie" ? membersOf(a.group).filter((b) => b !== a) : [];
+  return `<article class="app" tabindex="-1" autofocus>
+    <div class="bar">
+      <button type="button" data-close>← Übersicht</button>
+      <div><button type="button" data-step="-1" aria-label="Vorherige App">‹</button><button type="button" data-step="1" aria-label="Nächste App">›</button></div>
     </div>
-    <button type="button" class="peek" tabindex="-1" aria-hidden="true"><img src="img/shots/${a.id}-1.webp" alt="" width="520" height="1040" loading="lazy" decoding="async"></button>
-    <div class="more" id="more-${a.id}" hidden>
-      <div>
-        <p class="desc">${a.desc}</p>
-        <ul>${a.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
+    <div class="body">
+      <div class="head">
+        <div class="title"><img src="${iconOf(a)}" alt="" width="64" height="64"><div><p class="kind">${a.kind}</p><h2 id="sheetTitle">${a.name}</h2></div></div>
+        <p class="hook display">${a.hook}</p>
+        <div class="actions"><a class="btn main" data-live href="${live}">App öffnen</a><button type="button" class="btn" data-share>Teilen</button></div>
         ${a.hint ? `<p class="hint">${a.hint}</p>` : ""}
-        <div class="actions"><button type="button" class="btn" data-share="${a.id}">Teilen</button></div>
       </div>
       <div class="screens${a.shots.length === 2 ? " two" : ""}">
-        ${a.shots.map((alt, i) => `<button type="button" class="phone" aria-label="${alt} vergrößern"><img src="img/shots/${a.id}-${i + 1}.webp" alt="${alt}" width="520" height="1040" loading="lazy" decoding="async"></button>`).join("")}
+        ${a.shots.map((alt, i) => `<button type="button" class="phone" aria-label="${alt} vergrößern"><img src="img/shots/${a.id}-${i + 1}.webp" alt="${alt}" width="520" height="1040" decoding="async"></button>`).join("")}
+      </div>
+      <div class="text">
+        <p class="desc">${a.desc}</p>
+        <ul>${a.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
+        ${kin.length ? `<div class="together"><p>Läuft für sich allein. Im Baukasten steckst du sie mit anderen zusammen, dann zeigen sie dasselbe Thema.</p><div>${kin.map((b) => `<button type="button" data-go="${b.id}" title="${b.name}" aria-label="${b.name} ansehen"><img src="${iconOf(b)}" alt="" width="46" height="46"></button>`).join("")}</div></div>` : ""}
       </div>
     </div>
   </article>`;
 };
-$("#apps").innerHTML = apps.map((a) => !a.family ? cardOf(a) : a !== family[0] ? "" : `<section class="kinbox" aria-labelledby="kinTitle">
-    <div class="kinhead"><h2 id="kinTitle">Der Baukasten und seine Teile</h2><p>Jede dieser Apps läuft für sich allein. Im Baukasten steckst du sie zusammen, dann zeigen sie immer dasselbe Thema.</p></div>
-    ${family.map(cardOf).join("")}
-  </section>`).join("");
 
-const openCard = (card, open = true) => {
-  card.classList.toggle("open", open);
-  card.querySelector(".more").hidden = !open;
-  const button = card.querySelector("[data-more]");
-  button.setAttribute("aria-expanded", open);
-  button.innerHTML = open ? "Weniger" : '<span>Mehr<span class="ansehen"> ansehen</span></span>';
+// Die Adresse bestimmt, was offen ist: …/#radio zeigt die Einzelansicht, die Zurück-Taste schließt sie
+const sheet = $("#sheet"), viewer = $("#viewer");
+let shown = "", leaving = false;
+const sync = () => {
+  leaving = false;
+  const app = appOf(location.hash.slice(1));
+  if (!app) {
+    shown = "";
+    if (viewer.open) viewer.close();
+    if (sheet.open) sheet.close();
+    return;
+  }
+  if (app.id !== shown) {
+    shown = app.id;
+    const [bg, fg, accent, on] = app.colors;
+    sheet.style.cssText = `--bg:${bg};--fg:${fg};--accent:${accent};--on-accent:${on}`;
+    sheet.innerHTML = viewOf(app);
+  }
+  if (!sheet.open) sheet.showModal(); else sheet.querySelector(".app").focus();
+  sheet.scrollTop = 0;
 };
-$("#apps").addEventListener("click", (e) => {
-  const button = e.target.closest("[data-more], .peek");
-  if (!button) return;
-  const card = button.closest(".app");
-  openCard(card, !card.classList.contains("open"));
-  card.scrollIntoView({ block: "nearest" });
-});
+const openApp = (id) => { history.pushState({ app: true }, "", "#" + id); sync(); };
+const goTo = (id) => { history.replaceState(history.state, "", "#" + id); sync(); };   // blättern, ohne den Verlauf zu füllen
+const closeApp = () => {
+  if (history.state?.app) { if (!leaving) { leaving = true; history.back(); } return; }
+  history.replaceState(null, "", location.pathname + location.search);   // direkt über einen Link gekommen
+  sync();
+};
+addEventListener("popstate", sync);
+addEventListener("hashchange", sync);
+sheet.addEventListener("cancel", (e) => { e.preventDefault(); closeApp(); });
+sheet.addEventListener("close", () => { if (!sheet.open && appOf(location.hash.slice(1))) closeApp(); });
 
-const filterTo = (value) => {
-  document.querySelectorAll(".filter button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === value));
-  document.querySelectorAll(".app").forEach((el) => { el.hidden = value !== "all" && (value === "baukasten-familie" ? !el.closest(".kinbox") : el.dataset.group !== value); });
-  $(".kinbox").classList.toggle("loose", value !== "all" && value !== "baukasten-familie");   // ohne Rahmen, wenn nur einzelne Teile zum Filter passen
-};
-document.querySelectorAll(".filter button").forEach((b) => b.addEventListener("click", () => {
-  filterTo(b.dataset.filter);
-  history.replaceState(null, "", b.dataset.filter === "all" ? location.pathname : "#" + b.dataset.filter);
-  if ($(".filter").getBoundingClientRect().top <= 0) $("#apps").scrollIntoView();
-}));
 $("#shelf").addEventListener("click", (e) => {
   const link = e.target.closest("a");
-  if (!link) return;
-  filterTo("all");
-  openCard(document.querySelector(link.hash));
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  openApp(link.hash.slice(1));
 });
 
-// Zurück zur Übersicht, sobald sie aus dem Bild gescrollt ist
-new IntersectionObserver(([e]) => { $("#up").hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe($("#shelf"));
-$("#up").onclick = () => scrollTo({ top: 0 });
+const step = (d) => goTo(order[(order.indexOf(appOf(shown)) + d + order.length) % order.length].id);
+sheet.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
 
 // Teilen über das Menü des Geräts, sonst den Link kopieren
 let toastTimer;
-const say = (text) => { $("#toast").textContent = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("#toast").textContent = ""; }, 3500); };
+const say = (text) => {
+  (sheet.open ? sheet : document.body).append(toast);   // über der offenen Einzelansicht sichtbar
+  toast.textContent = text;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.textContent = ""; }, 3500);
+};
+const toast = $("#toast");
 const share = async (title, url) => {
   try {
     if (navigator.share) await navigator.share({ title, url });
@@ -395,47 +390,44 @@ const share = async (title, url) => {
     if (e.name !== "AbortError") say(url);
   }
 };
-$("#apps").addEventListener("click", (e) => {
-  const button = e.target.closest("[data-share]");
-  if (!button) return;
-  const card = button.closest(".app");
-  share(card.querySelector("h2").textContent, card.querySelector("[data-live]").href);
-});
 $("#shareAll").onclick = () => share("tsoo · Ein kleiner Zoo voller Apps", "https://tsoo.de/");
 
 let last = "";
 $("#random").onclick = () => {
-  filterTo("all");
-  const others = apps.filter((a) => a.id !== last);
-  last = others[Math.floor(Math.random() * others.length)].id;
-  document.querySelectorAll(".app").forEach((el) => el.classList.toggle("spot", el.id === last));
-  openCard(document.getElementById(last));
-  document.getElementById(last).scrollIntoView();
+  const rest = apps.filter((a) => a.id !== last);
+  last = rest[Math.floor(Math.random() * rest.length)].id;
+  openApp(last);
 };
 
 let set = [], at = 0;
 const show = (i) => { at = (i + set.length) % set.length; $("#big").src = set[at].src; $("#big").alt = set[at].alt; $("#count").textContent = `${at + 1} / ${set.length}`; };
-$("#apps").addEventListener("click", (e) => {
-  const phone = e.target.closest(".phone");
-  if (!phone) return;
-  set = [...phone.parentElement.querySelectorAll("img")];
-  show(set.indexOf(phone.querySelector("img")));
-  $("#viewer").showModal();
+sheet.addEventListener("click", (e) => {
+  if (e.target === sheet) return closeApp();   // daneben getippt
+  const el = e.target.closest("button");
+  if (!el) return;
+  if (el.matches("[data-close]")) closeApp();
+  else if (el.dataset.step) step(+el.dataset.step);
+  else if (el.dataset.go) goTo(el.dataset.go);
+  else if (el.matches("[data-share]")) share(appOf(shown).name, sheet.querySelector("[data-live]").href);
+  else if (el.matches(".phone")) {
+    set = [...el.parentElement.querySelectorAll("img")];
+    show(set.indexOf(el.querySelector("img")));
+    viewer.showModal();
+  }
 });
 let startX = null;
 $("#big").addEventListener("pointerdown", (e) => { startX = e.clientX; });
 $("#big").addEventListener("pointerup", (e) => { if (startX !== null && Math.abs(e.clientX - startX) > 40) show(at + (e.clientX < startX ? 1 : -1)); startX = null; });
 $("#prev").onclick = () => show(at - 1);
 $("#next").onclick = () => show(at + 1);
-$("#close").onclick = () => $("#viewer").close();
-$("#viewer").addEventListener("click", (e) => { if (e.target === $("#viewer")) $("#viewer").close(); });
-$("#viewer").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
+$("#close").onclick = () => viewer.close();
+viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+viewer.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
 
-// Direktlinks wie …/#radio erst nach dem Aufbau anspringen
-const hash = location.hash.slice(1);
-if (document.querySelector(`[data-filter="${CSS.escape(hash)}"]`)) filterTo(hash);
-const target = document.getElementById(hash);
-if (target?.classList.contains("app")) { openCard(target); target.scrollIntoView(); }
+// Direktlinks wie …/#radio oder …/#lernen erst nach dem Aufbau anspringen
+const start = location.hash.slice(1);
+if (appOf(start)) sync();
+else if (groups.some(([group]) => group === start)) document.getElementById(start).scrollIntoView();
 </script>
 </body>
 </html>
