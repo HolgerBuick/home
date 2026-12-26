@@ -43,6 +43,9 @@ h1 { grid-area: title; margin: 0; font-size: clamp(34px, 4.4vw, 54px); font-weig
 .shelf a { display: block; text-decoration: none; text-align: center; font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
 .shelf img { width: 100%; max-width: 72px; height: auto; aspect-ratio: 1; border-radius: 24%; display: block; margin: 0 auto 7px; box-shadow: 0 6px 16px rgb(40 30 10 / 18%); transition: transform .18s; }
 .shelf a:hover img { transform: translateY(-5px) rotate(-3deg); }
+.kin { grid-column: span 5; margin: -11px -6px; padding: 8px 3px; border: 3px solid #ffc93c; border-radius: 22px; }
+.kin > span { display: block; margin: 0 0 6px; font-size: 13px; line-height: 1.25; text-align: center; color: var(--soft); }
+.kin .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .up { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 8; min-height: 48px; padding: 0 18px; border: 1.5px solid var(--paper); border-radius: 99px; background: var(--ink); color: var(--paper); font: inherit; font-size: 15px; font-weight: 650; box-shadow: 0 6px 18px rgb(0 0 0 / 30%); cursor: pointer; }
 .up[hidden] { display: none; }
 
@@ -52,6 +55,13 @@ h1 { grid-area: title; margin: 0; font-size: clamp(34px, 4.4vw, 54px); font-weig
 .filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 main { display: grid; grid-auto-flow: row dense; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 34px 0 40px; }
+.kinbox { grid-column: 1 / -1; display: grid; grid-auto-flow: row dense; grid-template-columns: subgrid; gap: 18px; padding: 26px 18px 18px; border: 3px solid #ffc93c; border-radius: 34px; }
+.kinbox.loose { display: contents; }
+.kinbox.loose .kinhead { display: none; }
+.kinhead { grid-column: 1 / -1; padding: 0 8px; }
+.kinhead h2 { margin: 0; font-size: clamp(25px, 2.6vw, 33px); font-weight: 720; }
+.kinhead p { max-width: 62ch; margin: 8px 0 0; color: var(--soft); }
+.kinbox:not(.loose) #baukasten { grid-column: 1 / -1; }
 .app { position: relative; min-width: 0; display: flex; flex-direction: column; padding: 26px; border-radius: 28px; background: var(--bg); color: var(--fg); overflow: hidden; }
 .app[hidden] { display: none; }
 .app.open { grid-column: 1 / -1; }
@@ -117,7 +127,7 @@ footer details[open] summary::before { content: "▾"; }
 @media (max-width: 900px) {
   .more { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); gap: 14px; } .app { padding: 22px; border-radius: 24px; } }
+@media (max-width: 700px) { main { grid-template-columns: minmax(0, 1fr); gap: 14px; } .app { padding: 22px; border-radius: 24px; } .kinbox { gap: 14px; padding: 20px 8px 8px; border-radius: 30px; } }
 @media (max-width: 1000px) and (min-width: 701px), (max-width: 520px) {
   .app:not(.open) { padding-right: 90px; }
   .peek { right: -16px; width: 92px; border-radius: 18px; }
@@ -179,6 +189,7 @@ footer details[open] summary::before { content: "▾"; }
     <button type="button" data-filter="spielen" aria-pressed="false"><span class="zum">Zum </span>Toben</button>
     <button type="button" data-filter="lernen" aria-pressed="false"><span class="zum">Zum </span>Schlauwerden</button>
     <button type="button" data-filter="nuetzlich" aria-pressed="false"><span class="zum">Zum </span>Stöbern</button>
+    <button type="button" data-filter="baukasten-familie" aria-pressed="false"><span class="zum">Zum </span>Verbinden</button>
   </div>
 </nav>
 
@@ -220,6 +231,7 @@ footer details[open] summary::before { content: "▾"; }
 
 <script>
 // Neue App: einen Eintrag ergänzen, Bilder nach img/shots/<id>-1.webp … und img/icons/<id>.webp legen.
+// family: true stellt die App zum Baukasten in den gemeinsamen Rahmen
 // colors: Hintergrund, Schrift, Akzent, Schrift auf dem Akzent
 const apps = [
   { id: "uferlos", name: "Uferlos", repo: "uferlos", group: "spielen", kind: "Rätsel und Abenteuer auf dem Meer", colors: ["#15496e", "#fdf8ec", "#ff5a67", "#2a0408"],
@@ -258,22 +270,29 @@ const apps = [
     desc: "Alle 114 Suren mit arabischem Text, deutscher Übersetzung und Umschrift, dazu Rezitation Vers für Vers und ein Plan für das eigene Tempo.",
     facts: ["Über 30 Rezitatoren, das gesprochene Wort ist markiert", "Arabisch verstehen: Suren Wort für Wort", "Hifz-Trainer, Karteikarten und Quiz", "Lernstand auf mehreren Geräten, Text offline"],
     shots: ["Sure Al-Fatiha mit Übersetzung", "Startseite mit Leseplan", "Arabisch verstehen: die Lektionen"] },
-  { id: "anatomie", name: "Anatomie lernen", repo: "colab-knowledge-graph", path: "colab-knowledge-graph/learning-app/", group: "lernen", kind: "Anatomie und Physiologie · Deutsch und Englisch", colors: ["#e3e8fb", "#161f45", "#3f55d6", "#ffffff"],
-    hook: "Den Körper als Zusammenhang verstehen.",
-    desc: "Eine Lern-App mit Gliederung, Karteikarten, Quiz und kniffligen Fällen zum Lösen, auch nach Gehör mit echten Herz- und Lungengeräuschen.",
-    facts: ["13 Datensätze mit über 4.600 Einträgen", "Über 70 Fälle, dazu eine Bibliothek häufiger Krankheiten", "Lernstand auf mehreren Geräten, Lernen in der Gruppe"],
-    shots: ["Gliederung des Herz-Kreislauf-Systems", "Eine Karteikarte zum rechten Vorhof", "Die Tagesübersicht mit einem Fall"] },
-  { id: "humanmed", name: "HumanMed", label: "Human\u00adMed", repo: "humanmed", group: "lernen", kind: "Der menschliche Körper in 3D", colors: ["#0d1320", "#eef2fb", "#4fd1c5", "#06201d"],
+  // Der Baukasten und seine Teile (family) stehen in einem eigenen Rahmen zusammen
+  { id: "baukasten", name: "Baukasten", label: "Bau\u00adkasten", repo: "baukasten", family: true, group: "nuetzlich", icon: "svg", kind: "Apps, die zusammenarbeiten", colors: ["#ffc93c", "#1d1a16", "#1f5fbf", "#ffffff"],
+    hook: "Verbinde deine Apps.",
+    desc: "Zwei Apps auf einem Bildschirm, die immer dasselbe Thema zeigen. Lerne ein Organ und sieh es im 3D-Modell, oder lies über die Pest und sieh auf der Weltkugel, wo sie begann. Wähle ein fertiges Paar oder verbinde selbst.",
+    facts: ["HumanMed, ChronoGlobe, Lern-App und Radio-Zeitmaschine passen zusammen", "3D-Ansicht, Schaubilder, Tabellen und Werte", "Eigene Daten aus einer Datei laden"],
+    shots: ["Das Herz im 3D-Modell und in der Lern-App", "Die Pest auf der Weltkugel und in der Lern-App", "Startseite mit fertig verbundenen Apps"] },
+  { id: "humanmed", name: "HumanMed", label: "Human\u00adMed", repo: "humanmed", family: true, group: "lernen", kind: "Der menschliche Körper in 3D", colors: ["#0d1320", "#eef2fb", "#4fd1c5", "#06201d"],
     hook: "Einmal durch den Körper schauen.",
     desc: "Skelett, Muskeln, Kreislauf, Nerven und Organe einzeln oder zusammen ansehen, drehen und antippen. Zum Lernen, nicht für Diagnosen oder Behandlung.",
     facts: ["Namen auf Deutsch, Latein und Englisch, mit Suche", "Gelenke bewegen, Gehen, Herzschlag und Atmung", "Als App installieren, herunterladen und teilen"],
     shots: ["Der Körper mit allen Muskeln von vorn", "Skelett, Kreislauf und Organe im Rumpf", "Der Oberschenkelknochen ausgewählt mit seinen Namen"] },
-  { id: "chronoglobe", name: "ChronoGlobe", label: "Chrono\u00adGlobe", repo: "chronoglobe", icon: "svg", group: "lernen", kind: "Geschichte auf dem Globus", colors: ["#111a2c", "#e8ecf4", "#ffb347", "#241400"],
+  { id: "chronoglobe", name: "ChronoGlobe", label: "Chrono\u00adGlobe", repo: "chronoglobe", icon: "svg", family: true, group: "lernen", kind: "Geschichte auf dem Globus", colors: ["#111a2c", "#e8ecf4", "#ffb347", "#241400"],
     hook: "Reise durch die Zeit rund um die Welt.",
     desc: "Dreh den Globus, schieb die Zeitleiste und sieh, was wo geschah: von Schlachten über Erfindungen bis zu Musik und Glauben. Zu jedem Ereignis gibt es einen kurzen Text und ein Video von YouTube.",
     facts: ["Über 100 Ereignisse in acht Kategorien", "Als App installieren, herunterladen und teilen", "Jedes Ereignis hat einen eigenen Link zum Weitergeben"],
     shots: ["Globus mit Ereignissen in Europa", "Liste der Ereignisse einer Kategorie"] },
-  { id: "radio", name: "Radio-Zeitmaschine", label: "Radio-Zeit\u00admaschine", repo: "radiotimemachine", group: "nuetzlich", kind: "Tondokumente von 1900 bis 1990", colors: ["#3a2415", "#f7e9d2", "#f0a93c", "#271700"],
+  // Die Kennung bleibt „anatomie“, damit alte Links weiter ankommen
+  { id: "anatomie", name: "Lern-App", repo: "colab-knowledge-graph", path: "colab-knowledge-graph/learning-app/", family: true, group: "lernen", kind: "Für jedes Thema · Deutsch und Englisch", colors: ["#e3e8fb", "#161f45", "#3f55d6", "#ffffff"],
+    hook: "Lerne, was du willst.",
+    desc: "Karteikarten, Quiz, Übersichtskarten und Spiele zu jedem Thema. Den Körper und die Geschichte gibt es fertig zum Laden, eigene Themen legst du selbst oder mit einer KI an.",
+    facts: ["Körper und Medizin: 13 Datensätze und über 70 Fälle zum Lösen", "Geschichte: 1347 bis 1789 und 1900 bis 1991", "Lernstand auf mehreren Geräten, Lernen in der Gruppe"],
+    shots: ["Willkommen: Was möchtest du lernen?", "Eine Karteikarte zum rechten Vorhof", "Die Pest von 1347 mit Ursachen und Folgen"] },
+  { id: "radio", name: "Radio-Zeitmaschine", label: "Radio-Zeit\u00admaschine", repo: "radiotimemachine", family: true, group: "nuetzlich", kind: "Tondokumente von 1900 bis 1990", colors: ["#3a2415", "#f7e9d2", "#f0a93c", "#271700"],
     hook: "Dreh am Jahr und hör hin.",
     desc: "Jede Epoche bekommt ihr eigenes Gerät, vom Grammophon über das Kathedralradio bis zum Kofferradio. Du hörst Reden, Nachrichten und Musik aus dem gewählten Jahr.",
     facts: ["Historische Momente direkt anspringen", "Suche und Fahrt durch die Zeit", "Weltempfänger mit Live-Sendern von heute"],
@@ -284,11 +303,6 @@ const apps = [
     facts: ["Ordner als Baum, Kästchen oder Tabelle", "Dateien und Bilder, Link-Vorschau und Favoriten", "Termine mit Erinnerung per E-Mail"],
     hint: "Du brauchst ein Konto. Neue Konten werden erst freigeschaltet.",
     shots: ["Einträge in Ordnern als Baum", "Dieselben Ordner als Kästchen"] },
-  { id: "baukasten", name: "Baukasten", label: "Bau\u00adkasten", repo: "baukasten", group: "nuetzlich", icon: "svg", kind: "Apps, die zusammenarbeiten", colors: ["#ffc93c", "#1d1a16", "#1f5fbf", "#ffffff"],
-    hook: "Verbinde deine Apps.",
-    desc: "Zwei Apps auf einem Bildschirm, die immer dasselbe Thema zeigen. Lerne ein Organ und sieh es im 3D-Modell, oder lies über die Pest und sieh auf der Weltkugel, wo sie begann. Wähle ein fertiges Paar oder verbinde selbst.",
-    facts: ["HumanMed, ChronoGlobe und Lern-App arbeiten zusammen", "3D-Ansicht, Schaubilder, Tabellen und Werte", "Eigene Daten aus einer Datei laden"],
-    shots: ["Das Herz im 3D-Modell und in der Lern-App", "Die Pest auf der Weltkugel und in der Lern-App", "Startseite mit fertig verbundenen Apps"] },
   { id: "foto3d", name: "Foto zu 3D", repo: "foto-zu-3d", group: "nuetzlich", kind: "Werkzeug für das Handy", colors: ["#1b2a63", "#eef1ff", "#8fb0ff", "#0a1440"],
     hook: "Aus Fotos wird ein drehbares Modell.",
     desc: "Nimm einen Gegenstand von allen Seiten auf, und die App baut daraus ein 3D-Modell. Gerechnet wird auf dem Handy, deine Fotos werden nicht hochgeladen.",
@@ -299,9 +313,14 @@ const apps = [
 const $ = (s) => document.querySelector(s);
 const iconOf = (a) => `img/icons/${a.id}.${a.icon || "webp"}`;
 
-$("#shelf").innerHTML = apps.map((a) => `<li><a href="#${a.id}"><img src="${iconOf(a)}" alt="" width="68" height="68">${a.label || a.name}</a></li>`).join("");
+const family = apps.filter((a) => a.family), others = apps.filter((a) => !a.family);
 
-$("#apps").innerHTML = apps.map((a) => {
+const tile = (a) => `<li><a href="#${a.id}"><img src="${iconOf(a)}" alt="" width="68" height="68">${a.label || a.name}</a></li>`;
+const tiles = others.map(tile);
+tiles.splice(5, 0, `<li class="kin"><span id="kinName">Passt zusammen</span><ul class="shelf" aria-labelledby="kinName">${family.map(tile).join("")}</ul></li>`);   // nach einer vollen Reihe
+$("#shelf").innerHTML = tiles.join("");
+
+const cardOf = (a) => {
   const [bg, fg, accent, on] = a.colors;
   const live = a.url || `https://holgerbuick.github.io/${a.path || a.repo + "/"}`;
   return `<article class="app" id="${a.id}" data-group="${a.group}" style="--bg:${bg};--fg:${fg};--accent:${accent};--on-accent:${on}">
@@ -323,7 +342,11 @@ $("#apps").innerHTML = apps.map((a) => {
       </div>
     </div>
   </article>`;
-}).join("");
+};
+$("#apps").innerHTML = apps.map((a) => !a.family ? cardOf(a) : a !== family[0] ? "" : `<section class="kinbox" aria-labelledby="kinTitle">
+    <div class="kinhead"><h2 id="kinTitle">Der Baukasten und seine Teile</h2><p>Jede dieser Apps läuft für sich allein. Im Baukasten steckst du sie zusammen, dann zeigen sie immer dasselbe Thema.</p></div>
+    ${family.map(cardOf).join("")}
+  </section>`).join("");
 
 const openCard = (card, open = true) => {
   card.classList.toggle("open", open);
@@ -342,7 +365,8 @@ $("#apps").addEventListener("click", (e) => {
 
 const filterTo = (value) => {
   document.querySelectorAll(".filter button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === value));
-  document.querySelectorAll(".app").forEach((el) => { el.hidden = value !== "all" && el.dataset.group !== value; });
+  document.querySelectorAll(".app").forEach((el) => { el.hidden = value !== "all" && (value === "baukasten-familie" ? !el.closest(".kinbox") : el.dataset.group !== value); });
+  $(".kinbox").classList.toggle("loose", value !== "all" && value !== "baukasten-familie");   // ohne Rahmen, wenn nur einzelne Teile zum Filter passen
 };
 document.querySelectorAll(".filter button").forEach((b) => b.addEventListener("click", () => {
   filterTo(b.dataset.filter);
