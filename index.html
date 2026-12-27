@@ -189,6 +189,7 @@ footer details[open] summary::before { content: "▾"; }
   <details>
   <summary>Bildquellen</summary>
   <p>Die Bildschirmfotos stammen aus den Apps selbst, aufgenommen im Handyformat.</p>
+  <p>Die Filmbilder im Fernseher sind gemeinfreie Aufnahmen aus dem Internet Archive, für das Foto eingesetzt: <a href="https://archive.org/details/PartiallyRestoredVideoEventsFromTheApollo11Mission">Apollo 11</a> (NASA), <a href="https://archive.org/details/HeartThe1950">The Heart</a> (Prelinger Archives, 1950).</p>
   <p>Dino-Fotos darin von Wikimedia Commons, Urheber und Lizenz jeweils auf der Bildseite: <a href="https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg">Tyrannosaurus</a>, <a href="https://commons.wikimedia.org/wiki/File:Triceratops_herd_AM.jpg">Triceratops</a>, <a href="https://commons.wikimedia.org/wiki/File:Journal.pone.0138352.g001A.jpg">Stegosaurus</a>, <a href="https://commons.wikimedia.org/wiki/File:Brachiosaurus_mount.jpg">Brachiosaurus</a>, <a href="https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg">Velociraptor</a>, <a href="https://commons.wikimedia.org/wiki/File:CM_Diplodocus.jpg">Diplodocus</a>, <a href="https://commons.wikimedia.org/wiki/File:Andrewsi.jpg">Protoceratops</a>.</p>
   </details>
   <p><a href="impressum.html">Impressum und Datenschutz</a></p>
@@ -253,7 +254,7 @@ const apps = [
   { id: "baukasten", name: "Baukasten", label: "Bau\u00adkasten", repo: "baukasten", group: "baukasten-familie", icon: "svg", kind: "Apps, die zusammenarbeiten", colors: ["#ffc93c", "#1d1a16", "#1f5fbf", "#ffffff"],
     hook: "Verbinde deine Apps.",
     desc: "Zwei Apps auf einem Bildschirm, die immer dasselbe Thema zeigen. Lerne ein Organ und sieh es im 3D-Modell, oder lies über die Pest und sieh auf der Weltkugel, wo sie begann. Wähle ein fertiges Paar oder verbinde selbst.",
-    facts: ["HumanMed, ChronoGlobe, Lern-App, Radio-Zeitmaschine und Chemie 3D passen zusammen", "3D-Ansicht, Schaubilder, Tabellen und Werte", "Eigene Daten aus einer Datei laden"],
+    facts: ["HumanMed, ChronoGlobe, Lern-App, Radio, Fernseher und Chemie 3D passen zusammen", "3D-Ansicht, Schaubilder, Tabellen und Werte", "Eigene Daten aus einer Datei laden"],
     shots: ["Das Herz im 3D-Modell und in der Lern-App", "Die Pest auf der Weltkugel und in der Lern-App", "Startseite mit fertig verbundenen Apps"] },
   { id: "humanmed", name: "HumanMed", label: "Human\u00adMed", repo: "humanmed", group: "baukasten-familie", kind: "Der menschliche Körper in 3D", colors: ["#0d1320", "#eef2fb", "#4fd1c5", "#06201d"],
     hook: "Einmal durch den Körper schauen.",
@@ -276,6 +277,11 @@ const apps = [
     desc: "Jede Epoche bekommt ihr eigenes Gerät, vom Grammophon über das Kathedralradio bis zum Kofferradio. Du hörst Reden, Nachrichten und Musik aus dem gewählten Jahr.",
     facts: ["Historische Momente direkt anspringen", "Suche und Fahrt durch die Zeit", "Weltempfänger mit Live-Sendern von heute"],
     shots: ["Kofferradio aus dem Jahr 1969", "Kathedralradio aus dem Jahr 1933", "Grammophon aus dem Jahr 1908"] },
+  { id: "fernseher", name: "Fernseher", label: "Fern\u00adseher", repo: "fernseher", group: "baukasten-familie", kind: "Videos zu Geschichte und Medizin", colors: ["#181a23", "#eceef5", "#ffb347", "#241400"],
+    hook: "Schau, was damals geschah.",
+    desc: "Ein Fernseher zum Lernen: Wähl ein Ereignis oder einen Begriff aus dem Programm und sieh das Video dazu. Den Rahmen und die Schrift stellst du dir selbst zusammen.",
+    facts: ["Videos von YouTube, Wikimedia Commons und dem Internet Archive", "Gemälderahmen, Holzkasten oder Kino-Vorhang, mit eigenem Schild", "Nacheinander abspielen und Vollbild"],
+    shots: ["Die Mondlandung im Fernseher mit Infos", "Das Programm der Weltgeschichte", "Rahmen und Schild selbst gestalten"] },
   { id: "chemie", name: "Chemie 3D", label: "Chemie 3D", repo: "chemie", group: "baukasten-familie", kind: "Moleküle in 3D", colors: ["#111a2e", "#eef2fb", "#4fd1c5", "#06201d"],
     hook: "Dreh das Molekül in deiner Hand.",
     desc: "Wasser, Koffein, Zucker oder Diamant: Jede Verbindung schwebt als räumliches Modell vor dir. Dreh sie, zieh sie groß und tipp ein Atom an, dann siehst du, was es ist und woran es hängt.",
