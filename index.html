@@ -48,7 +48,12 @@ h1 { grid-area: title; align-self: end; margin: 0; font-size: clamp(34px, 4.4vw,
 .shelf a { display: block; padding: 0 3px; text-decoration: none; text-align: center; font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
 .shelf img { width: 100%; max-width: 78px; height: auto; aspect-ratio: 1; border-radius: 24%; display: block; margin: 0 auto 7px; box-shadow: 0 6px 16px rgb(40 30 10 / 18%); transition: transform .18s; }
 .shelf a:hover img { transform: translateY(-5px) rotate(-3deg); }
-.group.kin { width: calc(var(--n) * 100px + 18px); margin-top: -12px; padding: 9px 6px 10px; border: 3px solid #ffc93c; border-radius: 24px; }
+.group.kin { width: calc(var(--n) * 100px + 18px); max-width: 100%; margin-top: -12px; padding: 9px 6px 10px; border: 3px solid #ffc93c; border-radius: 24px; }
+/* Der Baukasten selbst: groß über seinen Teilen */
+.hub { display: flex; align-items: center; gap: 16px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 12px 26px 12px 12px; border-radius: 26px; background: #ffc93c; color: #1d1a16; text-decoration: none; font-size: 14px; line-height: 1.3; }
+.hub img { width: 84px; height: 84px; flex: none; border-radius: 22px; box-shadow: 0 6px 16px rgb(40 30 10 / 28%); transition: transform .18s; }
+.hub b { display: block; margin-bottom: 3px; font-size: 25px; line-height: 1.1; }
+.hub:hover img { transform: translateY(-4px) rotate(-3deg); }
 
 /* Die Einzelansicht */
 html:has(dialog[open]) { overflow: hidden; }
@@ -138,9 +143,12 @@ footer details[open] summary::before { content: "▾"; }
   .group h2 { margin-bottom: 11px; font-size: 15px; }
   .shelf a { padding: 0 2px; font-size: 11px; }
   .shelf img { max-width: 66px; }
-  /* Der gelbe Rahmen bekommt am Handy eine eigene Zeile, drei Apps nebeneinander */
+  /* Der gelbe Rahmen bekommt am Handy eine eigene Zeile, vier Apps nebeneinander */
   .group.kin { grid-column: 1 / -1; margin: -6px -7px 0; padding: 8px 4px 9px; }
-  .kin .shelf li { width: calc(100% / 3); }
+  .kin .shelf li { width: 25%; }
+  .hub { gap: 12px; margin-bottom: 16px; padding: 9px 18px 9px 9px; border-radius: 22px; font-size: 13px; }
+  .hub img { width: 68px; height: 68px; border-radius: 18px; }
+  .hub b { font-size: 22px; }
   #spielen { grid-column: 1 / -1; margin-inline: 10%; }
 }
 @media (max-width: 520px) {
@@ -212,6 +220,7 @@ footer details[open] summary::before { content: "▾"; }
 <script>
 // Neue App: einen Eintrag ergänzen, Bilder nach img/shots/<id>-1.webp … und img/icons/<id>.webp legen.
 // group: spielen, lernen, nuetzlich oder baukasten-familie (die gelb umrahmten, die zusammenarbeiten)
+// hub: der Baukasten steht allein über seiner Familie · solo: gehört dazu, lässt sich aber nicht einstecken
 // colors: Hintergrund, Schrift, Akzent, Schrift auf dem Akzent
 const apps = [
   { id: "uferlos", name: "Uferlos", repo: "uferlos", group: "spielen", kind: "Rätsel und Abenteuer auf dem Meer", colors: ["#15496e", "#fdf8ec", "#ff5a67", "#2a0408"],
@@ -224,11 +233,6 @@ const apps = [
     desc: "Du steuerst einen leuchtenden Kern, sammelst Funken und weichst allem Roten aus. Knappe Manöver füllen die Leiste, bis der Overdrive zündet.",
     facts: ["Bosse, Kräfte zum Wählen und Upgrades", "Reise mit Etappen und Sternen", "Tageslauf, Wochen-Aufgabe und Trophäen"],
     shots: ["Eine laufende Runde mit Funken und Gegnern", "Startbildschirm von Dopamin", "Die Reisekarte mit Etappen"] },
-  { id: "cube", name: "Cube Swap", repo: "cube-swap", group: "baukasten-familie", kind: "3D-Puzzle · Oberfläche auf Englisch", colors: ["#0e1630", "#e9edff", "#7ea2ff", "#06102b"],
-    hook: "Ein Würfel, in den man hineinsehen kann.",
-    desc: "27 durchsichtige kleine Würfel sind durcheinandergeraten. Tausche und drehe sie, bis das Bild im Inneren wieder stimmt, vom Molekül bis zum Korallenriff.",
-    facts: ["Drehen, Schieben und Spreizen mit den Fingern", "Geführte Einführung beim ersten Start", "Rückgängig, Tipps und mehrere Stufen"],
-    shots: ["Durchsichtiger Würfel mit Molekülen", "Menü über einem Würfel mit Korallen"] },
   { id: "insel", name: "Die Insel", repo: "MPgame", group: "spielen", kind: "Gemeinsames Inselleben · 2 bis 8 Personen", colors: ["#d8edc4", "#17301a", "#2c6e3f", "#ffffff"], url: "https://insel.tsoo.de/",
     hook: "Sammeln, anbauen, bauen. Zusammen.",
     desc: "Eine gemütliche Welt für kleine private Gruppen: Bäume fällen, Felder bestellen, Tiere halten, kochen, bauen und zu weiteren Inseln fliegen.",
@@ -251,10 +255,10 @@ const apps = [
     facts: ["Über 30 Rezitatoren, das gesprochene Wort ist markiert", "Arabisch verstehen: Suren Wort für Wort", "Hifz-Trainer, Karteikarten und Quiz", "Lernstand auf mehreren Geräten, Text offline"],
     shots: ["Sure Al-Fatiha mit Übersetzung", "Startseite mit Leseplan", "Arabisch verstehen: die Lektionen"] },
   // Der Baukasten und seine Teile stehen in einem eigenen Rahmen zusammen
-  { id: "baukasten", name: "Baukasten", label: "Bau\u00adkasten", repo: "baukasten", group: "baukasten-familie", icon: "svg", kind: "Apps, die zusammenarbeiten", colors: ["#ffc93c", "#1d1a16", "#1f5fbf", "#ffffff"],
+  { id: "baukasten", name: "Baukasten", label: "Bau\u00adkasten", repo: "baukasten", group: "baukasten-familie", hub: true, icon: "svg", kind: "Apps, die zusammenarbeiten", colors: ["#ffc93c", "#1d1a16", "#1f5fbf", "#ffffff"],
     hook: "Verbinde deine Apps.",
     desc: "Zwei Apps auf einem Bildschirm, die immer dasselbe Thema zeigen. Lerne ein Organ und sieh es im 3D-Modell, oder lies über die Pest und sieh auf der Weltkugel, wo sie begann. Wähle ein fertiges Paar oder verbinde selbst.",
-    facts: ["HumanMed, ChronoGlobe, Lern-App, Radio, Fernseher und Chemie 3D passen zusammen", "3D-Ansicht, Schaubilder, Tabellen und Werte", "Eigene Daten aus einer Datei laden"],
+    facts: ["HumanMed, ChronoGlobe, Lern-App, Radio, Fernseher, Chemie 3D und Cube Swap passen zusammen", "3D-Ansicht, Schaubilder, Tabellen und Werte", "Eigene Daten aus einer Datei laden"],
     shots: ["Das Herz im 3D-Modell und in der Lern-App", "Die Pest auf der Weltkugel und in der Lern-App", "Startseite mit fertig verbundenen Apps"] },
   { id: "humanmed", name: "HumanMed", label: "Human\u00adMed", repo: "humanmed", group: "baukasten-familie", kind: "Der menschliche Körper in 3D", colors: ["#0d1320", "#eef2fb", "#4fd1c5", "#06201d"],
     hook: "Einmal durch den Körper schauen.",
@@ -287,13 +291,18 @@ const apps = [
     desc: "Wasser, Koffein, Zucker oder Diamant: Jede Verbindung schwebt als räumliches Modell vor dir. Dreh sie, zieh sie groß und tipp ein Atom an, dann siehst du, was es ist und woran es hängt.",
     facts: ["57 Verbindungen, von der Luft bis zum Wirkstoff, mit Suche", "Vier Ansichten, von Kugel und Stab bis Buchstaben", "Läuft nach dem ersten Start auch ohne Internet"],
     shots: ["Das Koffein-Molekül", "Glucose mit ausgefüllten Atomen", "Liste der Verbindungen mit Suche"] },
+  { id: "cube", name: "Cube Swap", repo: "cube-swap", group: "baukasten-familie", kind: "3D-Puzzle · Oberfläche auf Englisch", colors: ["#0e1630", "#e9edff", "#7ea2ff", "#06102b"],
+    hook: "Ein Würfel, in den man hineinsehen kann.",
+    desc: "27 durchsichtige kleine Würfel sind durcheinandergeraten. Tausche und drehe sie, bis das Bild im Inneren wieder stimmt, vom Molekül bis zum Korallenriff.",
+    facts: ["Drehen, Schieben und Spreizen mit den Fingern", "Geführte Einführung beim ersten Start", "Rückgängig, Tipps und mehrere Stufen"],
+    shots: ["Durchsichtiger Würfel mit Molekülen", "Menü über einem Würfel mit Korallen"] },
   { id: "data", name: "Data", repo: "tsoodata", group: "nuetzlich", icon: "svg", url: "https://data.tsoo.de/", kind: "Ablage für Links und Infos", colors: ["#e6ecfa", "#14213d", "#2457d6", "#ffffff"],
     hook: "Einmal speichern, immer wiederfinden.",
     desc: "Links, Notizen, Kontakte, Geräte und Verträge in Ordnern ablegen, verknüpfen und wiederfinden. Jedes Konto sieht nur seine eigenen Einträge.",
     facts: ["Ordner als Baum, Kästchen oder Tabelle", "Dateien und Bilder, Link-Vorschau und Favoriten", "Termine mit Erinnerung per E-Mail"],
     hint: "Du brauchst ein Konto. Neue Konten werden erst freigeschaltet.",
     shots: ["Einträge in Ordnern als Baum", "Dieselben Ordner als Kästchen"] },
-  { id: "foto3d", name: "Foto zu 3D", repo: "foto-zu-3d", group: "baukasten-familie", kind: "Werkzeug für das Handy", colors: ["#1b2a63", "#eef1ff", "#8fb0ff", "#0a1440"],
+  { id: "foto3d", name: "Foto zu 3D", repo: "foto-zu-3d", group: "baukasten-familie", solo: true, kind: "Werkzeug für das Handy", colors: ["#1b2a63", "#eef1ff", "#8fb0ff", "#0a1440"],
     hook: "Aus Fotos wird ein drehbares Modell.",
     desc: "Nimm einen Gegenstand von allen Seiten auf, und die App baut daraus ein 3D-Modell. Gerechnet wird auf dem Handy, deine Fotos werden nicht hochgeladen.",
     facts: ["Frei aufnehmen oder auf einem Teller drehen", "Als Video teilen oder als 3D-Datei speichern", "Ein Beispiel zum Ausprobieren ist dabei"],
@@ -308,17 +317,19 @@ const membersOf = (group) => apps.filter((a) => a.group === group);
 const order = groups.flatMap(([group]) => membersOf(group));   // Reihenfolge zum Blättern
 const appOf = (id) => apps.find((a) => a.id === id);
 
+const tile = (a) => `<a href="#${a.id}" aria-haspopup="dialog"><img src="${iconOf(a)}" alt="" width="68" height="68">${a.label || a.name}</a>`;
 $("#shelf").innerHTML = groups.map(([group, title]) => {
-  const members = membersOf(group);
-  return `<section class="group${group === "baukasten-familie" ? " kin" : ""}" id="${group}" style="--n:${members.length}" aria-labelledby="h-${group}">
+  const members = membersOf(group), hub = members.find((a) => a.hub), rest = members.filter((a) => a !== hub);
+  return `<section class="group${hub ? " kin" : ""}" id="${group}" style="--n:${rest.length}" aria-labelledby="h-${group}">
     <h2 id="h-${group}">${title}</h2>
-    <ul class="shelf">${members.map((a) => `<li><a href="#${a.id}" aria-haspopup="dialog"><img src="${iconOf(a)}" alt="" width="68" height="68">${a.label || a.name}</a></li>`).join("")}</ul>
+    ${hub ? `<a class="hub" href="#${hub.id}" aria-haspopup="dialog"><img src="${iconOf(hub)}" alt="" width="84" height="84"><span><b class="display">${hub.name}</b>${hub.hook}</span></a>` : ""}
+    <ul class="shelf">${rest.map((a) => `<li>${tile(a)}</li>`).join("")}</ul>
   </section>`;
 }).join("");
 
 const viewOf = (a) => {
   const live = a.url || `https://holgerbuick.github.io/${a.path || a.repo + "/"}`;
-  const kin = a.group === "baukasten-familie" ? membersOf(a.group).filter((b) => b !== a) : [];
+  const kin = a.group === "baukasten-familie" && !a.solo ? membersOf(a.group).filter((b) => b !== a && !b.solo) : [];
   return `<article class="app" tabindex="-1" autofocus>
     <div class="bar">
       <button type="button" data-close>← Übersicht</button>
@@ -337,7 +348,7 @@ const viewOf = (a) => {
       <div class="text">
         <p class="desc">${a.desc}</p>
         <ul>${a.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
-        ${kin.length ? `<div class="together"><p>Läuft für sich allein. Im Baukasten steckst du sie mit anderen zusammen, dann zeigen sie dasselbe Thema.</p><div>${kin.map((b) => `<button type="button" data-go="${b.id}" title="${b.name}" aria-label="${b.name} ansehen"><img src="${iconOf(b)}" alt="" width="46" height="46"></button>`).join("")}</div></div>` : ""}
+        ${kin.length ? `<div class="together"><p>${a.hub ? "Diese Apps steckst du hier zusammen, dann zeigen sie dasselbe Thema." : "Läuft für sich allein. Im Baukasten steckst du sie mit anderen zusammen, dann zeigen sie dasselbe Thema."}</p><div>${kin.map((b) => `<button type="button" data-go="${b.id}" title="${b.name}" aria-label="${b.name} ansehen"><img src="${iconOf(b)}" alt="" width="46" height="46"></button>`).join("")}</div></div>` : ""}
       </div>
     </div>
   </article>`;
