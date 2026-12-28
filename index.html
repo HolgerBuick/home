@@ -220,7 +220,7 @@ footer details[open] summary::before { content: "▾"; }
 <script>
 // Neue App: einen Eintrag ergänzen, Bilder nach img/shots/<id>-1.webp … und img/icons/<id>.webp legen.
 // group: spielen, lernen, nuetzlich oder baukasten-familie (die gelb umrahmten, die zusammenarbeiten)
-// hub: der Baukasten steht allein über seiner Familie · solo: gehört dazu, lässt sich aber nicht einstecken
+// hub: der Baukasten steht allein über seiner Familie
 // colors: Hintergrund, Schrift, Akzent, Schrift auf dem Akzent
 const apps = [
   { id: "uferlos", name: "Uferlos", repo: "uferlos", group: "spielen", kind: "Rätsel und Abenteuer auf dem Meer", colors: ["#15496e", "#fdf8ec", "#ff5a67", "#2a0408"],
@@ -302,7 +302,7 @@ const apps = [
     facts: ["Ordner als Baum, Kästchen oder Tabelle", "Dateien und Bilder, Link-Vorschau und Favoriten", "Termine mit Erinnerung per E-Mail"],
     hint: "Du brauchst ein Konto. Neue Konten werden erst freigeschaltet.",
     shots: ["Einträge in Ordnern als Baum", "Dieselben Ordner als Kästchen"] },
-  { id: "foto3d", name: "Foto zu 3D", repo: "foto-zu-3d", group: "baukasten-familie", solo: true, kind: "Werkzeug für das Handy", colors: ["#1b2a63", "#eef1ff", "#8fb0ff", "#0a1440"],
+  { id: "foto3d", name: "Foto zu 3D", repo: "foto-zu-3d", group: "nuetzlich", kind: "Werkzeug für das Handy", colors: ["#1b2a63", "#eef1ff", "#8fb0ff", "#0a1440"],
     hook: "Aus Fotos wird ein drehbares Modell.",
     desc: "Nimm einen Gegenstand von allen Seiten auf, und die App baut daraus ein 3D-Modell. Gerechnet wird auf dem Handy, deine Fotos werden nicht hochgeladen.",
     facts: ["Frei aufnehmen oder auf einem Teller drehen", "Als Video teilen oder als 3D-Datei speichern", "Ein Beispiel zum Ausprobieren ist dabei"],
@@ -329,7 +329,7 @@ $("#shelf").innerHTML = groups.map(([group, title]) => {
 
 const viewOf = (a) => {
   const live = a.url || `https://holgerbuick.github.io/${a.path || a.repo + "/"}`;
-  const kin = a.group === "baukasten-familie" && !a.solo ? membersOf(a.group).filter((b) => b !== a && !b.solo) : [];
+  const kin = a.group === "baukasten-familie" ? membersOf(a.group).filter((b) => b !== a) : [];
   return `<article class="app" tabindex="-1" autofocus>
     <div class="bar">
       <button type="button" data-close>← Übersicht</button>
