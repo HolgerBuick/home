@@ -37,7 +37,6 @@ h1 { grid-area: title; align-self: end; margin: 0; font-size: clamp(34px, 4.4vw,
 .lead { grid-area: lead; max-width: 62ch; margin: 12px 0 0; font-size: 18px; color: var(--soft); }
 .tools { grid-area: tools; align-self: start; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .tools button { min-height: 48px; padding: 0 22px; border-radius: 99px; border: 1.5px solid var(--ink); background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
-.tools button:first-child { background: var(--ink); color: var(--paper); }
 
 /* Die Übersicht: eine Gruppe je Thema, --n ist die Zahl der Spalten */
 .overview { grid-area: shelf; display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: 30px 34px; margin-top: 38px; }
@@ -82,11 +81,7 @@ html:has(dialog[open]) { overflow: hidden; }
 button.btn { background: none; color: inherit; font-family: inherit; cursor: pointer; }
 .btn:hover { filter: brightness(1.12); text-decoration: underline; }
 .hint { margin: 14px 0 0; font-size: 13px; opacity: .75; }
-.together { margin-top: 26px; padding: 16px 18px; border: 3px solid #ffc93c; border-radius: 22px; font-size: 14px; }
-.together p { margin: 0 0 12px; }
-.together div { display: flex; flex-wrap: wrap; gap: 10px; }
-.together button { padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; }
-.together img { display: block; width: 46px; height: 46px; border-radius: 12px; }
+.app p.together { margin: 26px 0 0; padding: 14px 18px; border: 3px solid #ffc93c; border-radius: 22px; font-size: 14px; }
 
 .screens { grid-area: screens; align-self: center; display: flex; justify-content: center; align-items: center; min-width: 0; padding: 14px 0; }
 .phone { flex: 0 1 230px; min-width: 0; padding: 7px; border: 0; border-radius: 32px; background: #0c0c0e; box-shadow: 0 22px 44px rgb(0 0 0 / 30%); cursor: zoom-in; transition: transform .2s; }
@@ -110,6 +105,7 @@ dialog::backdrop { background: rgb(10 8 6 / 82%); }
 .help summary::-webkit-details-marker { display: none; }
 .help summary::after { content: "+"; font-size: 28px; font-weight: 400; color: var(--red); }
 .help[open] summary::after { content: "−"; }
+.help p { margin: 4px 0 14px; }
 .help dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 26px; margin: 4px 0 18px; }
 .help dt { font-weight: 700; }
 .help dd { margin: 4px 0 8px; color: var(--soft); }
@@ -172,9 +168,8 @@ footer details[open] summary::before { content: "▾"; }
       <p class="say">sprich: Zoo</p>
     </div>
   <h1>Ein kleiner Zoo voller Apps.</h1>
-  <p class="lead">Spiele, Lern-Apps und Werkzeuge von Holger Buick, zusammen mit Claude Code gebaut. Die meisten öffnest du direkt im Browser und legst sie wie eine App auf dein Handy.</p>
+  <p class="lead">Spiele, Lern-Apps und Werkzeuge von Holger Buick, zusammen mit Claude Code gebaut. Die meisten öffnest du direkt im Browser und legst sie wie eine App auf Handy oder Computer.</p>
   <div class="tools">
-    <button type="button" id="random">Überrasch mich</button>
     <button type="button" id="shareAll">tsoo.de teilen</button>
   </div>
   <main class="overview" id="shelf" aria-label="Alle Apps im Überblick"></main>
@@ -184,11 +179,13 @@ footer details[open] summary::before { content: "▾"; }
 
 <section class="wrap" aria-label="Hilfe">
   <details class="help">
-    <summary>So kommt eine App auf dein Handy</summary>
+    <summary>So installierst du eine App</summary>
+    <p>Fast überall geht es gleich: App öffnen, ins Menü des Browsers, dann „App installieren“. Nur Apple macht es anders.</p>
     <dl>
-      <div><dt>iPhone und iPad (Safari)</dt><dd>App öffnen, unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</dd></div>
-      <div><dt>Android (Chrome)</dt><dd>App öffnen, Menü ⋮, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.</dd></div>
-      <div><dt>Android (Firefox)</dt><dd>App öffnen, Menü ⋮, dann „Installieren“ oder „Zum Startbildschirm“.</dd></div>
+      <div><dt>Android</dt><dd>Chrome oder Firefox: Menü ⋮, dann „App installieren“, „Installieren“ oder „Zum Startbildschirm hinzufügen“.</dd></div>
+      <div><dt>Windows und Linux (Chrome, Edge)</dt><dd>Auf das Installieren-Zeichen rechts in der Adresszeile klicken. In Chrome auch: Menü ⋮, „Streamen, speichern und teilen“, „Seite als App installieren“. In Edge: Menü ⋯, „Apps“, „Diese Website als App installieren“.</dd></div>
+      <div><dt>iPhone und iPad</dt><dd>Die Ausnahme: auf „Teilen“ tippen (manchmal erst hinter ⋯), dann „Zum Home-Bildschirm“.</dd></div>
+      <div><dt>Mac (Safari)</dt><dd>Menü „Ablage“, dann „Zum Dock hinzufügen“. Chrome und Edge gehen wie unter Windows.</dd></div>
     </dl>
   </details>
 </section>
@@ -257,9 +254,9 @@ const apps = [
   // Der Baukasten und seine Teile stehen in einem eigenen Rahmen zusammen
   { id: "baukasten", name: "Baukasten", label: "Bau\u00adkasten", repo: "baukasten", group: "baukasten-familie", hub: true, icon: "svg", kind: "Apps, die zusammenarbeiten", colors: ["#ffc93c", "#1d1a16", "#1f5fbf", "#ffffff"],
     hook: "Verbinde deine Apps.",
-    desc: "Zwei Apps auf einem Bildschirm, die immer dasselbe Thema zeigen. Lerne ein Organ und sieh es im 3D-Modell, oder lies über die Pest und sieh auf der Weltkugel, wo sie begann. Wähle ein fertiges Paar oder verbinde selbst.",
-    facts: ["HumanMed, ChronoGlobe, Lern-App, Radio, Fernseher, Chemie 3D und Cube Swap passen zusammen", "3D-Ansicht, Schaubilder, Tabellen und Werte", "Eigene Daten aus einer Datei laden"],
-    shots: ["Das Herz im 3D-Modell und in der Lern-App", "Die Pest auf der Weltkugel und in der Lern-App", "Startseite mit fertig verbundenen Apps"] },
+    desc: "Zwei oder mehr Apps auf einem Bildschirm, die zusammen reagieren: Tippst du in der einen etwas an, zeigt die andere es auch. Sieh das Herz im 3D-Modell und lies darunter nach, oder such die Pest auf der Weltkugel. Nimm eine fertige Gruppe oder stell dir selbst eine zusammen.",
+    facts: ["Mit dabei: HumanMed, Bibliothek, Lernen, ChronoGlobe, Radio, Fernseher, Chemie 3D und Cube Swap", "Eine Suche für alle geöffneten Apps", "Deine Zusammenstellungen merkt er sich als Gruppen"],
+    shots: ["Das Herz im 3D-Modell und in der Bibliothek", "Die Pest auf der Weltkugel und in der Bibliothek", "Startseite mit Weitermachen und Gruppen"] },
   { id: "humanmed", name: "HumanMed", label: "Human\u00adMed", repo: "humanmed", group: "baukasten-familie", kind: "Der menschliche Körper in 3D", colors: ["#0d1320", "#eef2fb", "#4fd1c5", "#06201d"],
     hook: "Einmal durch den Körper schauen.",
     desc: "Skelett, Muskeln, Kreislauf, Nerven und Organe einzeln oder zusammen ansehen, drehen und antippen. Zum Lernen, nicht für Diagnosen oder Behandlung.",
@@ -329,7 +326,6 @@ $("#shelf").innerHTML = groups.map(([group, title]) => {
 
 const viewOf = (a) => {
   const live = a.url || `https://holgerbuick.github.io/${a.path || a.repo + "/"}`;
-  const kin = a.group === "baukasten-familie" ? membersOf(a.group).filter((b) => b !== a) : [];
   return `<article class="app" tabindex="-1" autofocus>
     <div class="bar">
       <button type="button" data-close>← Übersicht</button>
@@ -348,7 +344,7 @@ const viewOf = (a) => {
       <div class="text">
         <p class="desc">${a.desc}</p>
         <ul>${a.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
-        ${kin.length ? `<div class="together"><p>${a.hub ? "Diese Apps steckst du hier zusammen, dann zeigen sie dasselbe Thema." : "Läuft für sich allein. Im Baukasten steckst du sie mit anderen zusammen, dann zeigen sie dasselbe Thema."}</p><div>${kin.map((b) => `<button type="button" data-go="${b.id}" title="${b.name}" aria-label="${b.name} ansehen"><img src="${iconOf(b)}" alt="" width="46" height="46"></button>`).join("")}</div></div>` : ""}
+        ${a.group === "baukasten-familie" && !a.hub ? `<p class="together">Läuft für sich allein. Im Baukasten steckst du sie mit anderen Apps zusammen, dann zeigen sie dasselbe Thema.</p>` : ""}
       </div>
     </div>
   </article>`;
@@ -416,13 +412,6 @@ const share = async (title, url) => {
 };
 $("#shareAll").onclick = () => share("tsoo · Ein kleiner Zoo voller Apps", "https://tsoo.de/");
 
-let last = "";
-$("#random").onclick = () => {
-  const rest = apps.filter((a) => a.id !== last);
-  last = rest[Math.floor(Math.random() * rest.length)].id;
-  openApp(last);
-};
-
 let set = [], at = 0;
 const show = (i) => { at = (i + set.length) % set.length; $("#big").src = set[at].src; $("#big").alt = set[at].alt; $("#count").textContent = `${at + 1} / ${set.length}`; };
 sheet.addEventListener("click", (e) => {
@@ -431,7 +420,6 @@ sheet.addEventListener("click", (e) => {
   if (!el) return;
   if (el.matches("[data-close]")) closeApp();
   else if (el.dataset.step) step(+el.dataset.step);
-  else if (el.dataset.go) goTo(el.dataset.go);
   else if (el.matches("[data-share]")) share(appOf(shown).name, sheet.querySelector("[data-live]").href);
   else if (el.matches(".phone")) {
     set = [...el.parentElement.querySelectorAll("img")];
