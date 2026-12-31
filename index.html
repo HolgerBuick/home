@@ -3,177 +3,258 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="tsoo (sprich: Zoo): Spiele, Lern-Apps und Werkzeuge von Holger Buick. Sie laufen im Browser und auf dem Handy.">
-<title>tsoo · Ein kleiner Zoo voller Apps</title>
+<meta name="theme-color" content="#0d1320">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Die Console verbindet Anatomie, Geschichte, Chemie und Astronomie auf einem Bildschirm. Dazu weitere Apps von Holger Buick. Im Browser und auf dem Handy.">
+<title>tsoo · Die Console: Wissen, das zusammenarbeitet</title>
 <link rel="canonical" href="https://tsoo.de/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tsoo.de/">
-<meta property="og:title" content="tsoo · Ein kleiner Zoo voller Apps">
-<meta property="og:description" content="Spiele, Lern-Apps und Werkzeuge von Holger Buick. Direkt im Browser.">
+<meta property="og:title" content="tsoo · Die Console: Wissen, das zusammenarbeitet">
+<meta property="og:description" content="Anatomie, Geschichte, Chemie und Astronomie auf einem Bildschirm. Im Browser und auf dem Handy.">
 <meta property="og:image" content="https://tsoo.de/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="stil.css">
 <style>
-@font-face { font-family: Bricolage; src: url(fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-:root { color-scheme: light dark; --paper: #f6f1e7; --ink: #1d1a16; --soft: #625b51; --line: #ddd4c3; --red: #d2492a; }
-@media (prefers-color-scheme: dark) { :root { --paper: #171512; --ink: #f3ecdf; --soft: #b8ae9e; --line: #38332b; --red: #ee6a48; } }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid #e4572e; outline-offset: 3px; }
-h1, h2, h3, .display { font-family: Bricolage, system-ui, sans-serif; line-height: 1.02; letter-spacing: -.025em; }
-.wrap { width: min(1140px, 100% - 36px); margin-inline: auto; }
+.top { position: sticky; top: 0; z-index: 8; border-bottom: 1px solid var(--linie); background: rgb(13 19 32 / 88%); backdrop-filter: blur(12px); }
+.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; }
+.marke { display: flex; flex: none; }
+.marke img { display: block; width: 76px; height: auto; }
+.top nav { display: flex; gap: 4px; margin-right: auto; }
+.top nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; color: var(--leise); font-size: 15px; font-weight: 500; text-decoration: none; }
+.top nav a:hover { background: var(--karte); color: var(--tinte); }
+.top .btn { min-height: 44px; }
 
-header { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); grid-template-areas: "brand title" "brand lead" "brand tools" "shelf shelf"; align-content: start; column-gap: 40px; padding: 28px 0 24px; }
-.brand { grid-area: brand; align-self: center; margin: 0; text-align: center; }
-.logo { display: block; width: 100%; height: auto; }
-.say { margin: 0; font-size: 14px; color: var(--soft); }
-h1 { grid-area: title; align-self: end; margin: 0; font-size: clamp(34px, 4.4vw, 54px); font-weight: 750; }
-.lead { grid-area: lead; max-width: 62ch; margin: 12px 0 0; font-size: 18px; color: var(--soft); }
-.tools { grid-area: tools; align-self: start; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.tools button { min-height: 48px; padding: 0 22px; border-radius: 99px; border: 1.5px solid var(--ink); background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+.hero { padding: 76px 0 0; background: radial-gradient(70% 60% at 50% 0%, #1b2a48 0%, transparent 70%); text-align: center; }
+.auge { margin: 0 0 16px; color: var(--tuerkis); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(36px, 6vw, 66px); font-weight: 700; letter-spacing: -.035em; }
+.hero .lead { max-width: 62ch; margin: 22px auto 0; color: var(--leise); font-size: clamp(17px, 1.6vw, 20px); }
+.knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+.buehne { position: relative; max-width: 1080px; margin: 60px auto 0; }
+.fenster { display: block; margin: 0; overflow: hidden; border: 1px solid #38476b; border-radius: 12px; background: var(--flaeche); box-shadow: 0 40px 90px rgb(0 0 0 / 50%), 0 0 0 6px rgb(127 178 245 / 6%); }
+.fenster img { display: block; width: 100%; height: auto; aspect-ratio: 8/5; }
+.hand { position: absolute; right: -36px; bottom: -34px; width: 19%; padding: 6px; border: 1px solid #38476b; border-radius: 26px; background: #05080f; box-shadow: 0 24px 50px rgb(0 0 0 / 55%); }
+.hand img { display: block; width: 100%; height: auto; aspect-ratio: 1/2; border-radius: 20px; }
+.unterschrift { margin: 44px 0 0; color: var(--leise); font-size: 14px; }
 
-/* Die Übersicht: eine Gruppe je Thema, --n ist die Zahl der Spalten */
-.overview { grid-area: shelf; display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: 30px 34px; margin-top: 38px; }
-.group { width: calc(var(--n) * 100px); scroll-margin-top: 16px; }
-.group h2 { margin: 0 4px 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 700; line-height: 1.2; letter-spacing: 0; text-align: center; white-space: nowrap; }
-.shelf { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 16px; margin: 0; padding: 0; list-style: none; }
-.shelf li { width: calc(100% / var(--n)); min-width: 0; }
-.shelf a { display: block; padding: 0 3px; text-decoration: none; text-align: center; font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
-.shelf img { width: 100%; max-width: 78px; height: auto; aspect-ratio: 1; border-radius: 24%; display: block; margin: 0 auto 7px; box-shadow: 0 6px 16px rgb(40 30 10 / 18%); transition: transform .18s; }
-.shelf a:hover img { transform: translateY(-5px) rotate(-3deg); }
-.group.kin { width: calc(var(--n) * 100px + 18px); max-width: 100%; margin-top: -12px; padding: 9px 6px 10px; border: 3px solid #ffc93c; border-radius: 24px; }
-/* Die Konsole selbst: groß über seinen Teilen */
-.hub { display: flex; align-items: center; gap: 16px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 12px 26px 12px 12px; border-radius: 26px; background: #ffc93c; color: #1d1a16; text-decoration: none; font-size: 14px; line-height: 1.3; }
-.hub img { width: 84px; height: 84px; flex: none; border-radius: 22px; box-shadow: 0 6px 16px rgb(40 30 10 / 28%); transition: transform .18s; }
-.hub b { display: block; margin-bottom: 3px; font-size: 25px; line-height: 1.1; }
-.hub:hover img { transform: translateY(-4px) rotate(-3deg); }
+section.teil { padding-top: 110px; }
+.kopfzeile { max-width: 640px; margin-bottom: 40px; }
+.kopfzeile h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; }
+.kopfzeile p { margin: 14px 0 0; color: var(--leise); }
+.beispiel { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 44px; align-items: center; margin-top: 56px; }
+.beispiel:nth-of-type(even) { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+.beispiel:nth-of-type(even) .fenster { order: -1; }
+.beispiel h3 { font-size: 25px; }
+.beispiel p { margin: 12px 0 18px; color: var(--leise); }
+.paarzeile { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.paarzeile li { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid var(--linie); border-radius: 8px; font-size: 14px; }
+.paarzeile img { width: 28px; height: 28px; border-radius: 7px; }
+
+.raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.karte { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--linie); border-radius: 12px; background: var(--karte); text-decoration: none; transition: transform .16s, border-color .16s, box-shadow .16s; }
+.karte:hover { transform: translateY(-3px); border-color: #4a5d88; box-shadow: 0 16px 36px rgb(0 0 0 / 40%); }
+.karte:active { transform: scale(.995); }
+.ausschnitt { display: block; height: 232px; padding: 22px 22px 0; overflow: hidden; border-bottom: 1px solid var(--linie); background: radial-gradient(90% 100% at 50% 0%, #223254, var(--flaeche)); }
+.ausschnitt img { display: block; width: min(100%, 230px); height: auto; aspect-ratio: 1/2; margin-inline: auto; border: 1px solid #38476b; border-radius: 14px; }
+.info { display: flex; gap: 14px; padding: 18px 20px 22px; }
+.info > img { width: 46px; height: 46px; flex: none; border-radius: 11px; }
+.info b { display: block; font-size: 18px; line-height: 1.3; }
+.info small { display: block; color: var(--tuerkis); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.info span span { display: block; margin-top: 6px; color: var(--leise); font-size: 15px; line-height: 1.45; }
+
+.merkmale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0; overflow: hidden; border: 1px solid var(--linie); border-radius: 12px; background: var(--linie); }
+.merkmale div { padding: 26px 24px; background: var(--flaeche); }
+.merkmale dt { font-weight: 700; }
+.merkmale dd { margin: 8px 0 0; color: var(--leise); font-size: 15px; line-height: 1.5; }
+
+/* Was nicht zur Console gehört: darunter, kleiner und ruhiger */
+.weitere { margin-top: 110px; padding: 56px 0; border-block: 1px solid var(--linie); background: #0a0f1a; }
+.weitere h2 { font-size: 24px; }
+.weitere > .wrap > p { margin: 8px 0 26px; color: var(--leise); font-size: 15px; }
+.klein { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.klein a { display: flex; align-items: center; gap: 12px; height: 100%; min-height: 68px; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 8px; text-decoration: none; transition: background-color .15s, border-color .15s; }
+.klein a:hover { border-color: #4a5d88; background: var(--karte); }
+.klein img { width: 44px; height: 44px; flex: none; border-radius: 10px; }
+.klein b { display: block; font-size: 15px; line-height: 1.3; }
+.klein small { display: block; color: var(--leise); font-size: 13px; line-height: 1.35; }
+
+.help { margin: 56px auto 0; padding: 4px 24px; border: 1px solid var(--linie); border-radius: 12px; }
+.help summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; font-weight: 700; cursor: pointer; list-style: none; }
+.help summary::-webkit-details-marker { display: none; }
+.help summary::after { content: "+"; color: var(--blau); font-size: 26px; font-weight: 400; }
+.help[open] summary::after { content: "−"; }
+.help p { margin: 4px 0 14px; color: var(--leise); }
+.help dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 28px; margin: 4px 0 20px; }
+.help dt { font-weight: 700; }
+.help dd { margin: 4px 0 8px; color: var(--leise); font-size: 15px; }
+footer { padding: 36px 0 56px; color: var(--leise); font-size: 14px; }
+footer p { max-width: 80ch; margin: 0 0 8px; }
+footer summary { display: flex; align-items: center; gap: 6px; min-height: 40px; cursor: pointer; }
+footer summary::before { content: "▸"; }
+footer details[open] summary::before { content: "▾"; }
 
 /* Die Einzelansicht */
 html:has(dialog[open]) { overflow: hidden; }
-#sheet { width: min(980px, 100% - 32px); max-width: none; max-height: min(92dvh, 100% - 32px); overflow: auto; overscroll-behavior: contain; border-radius: 30px; background: var(--bg); color: var(--fg); box-shadow: 0 30px 80px rgb(0 0 0 / 45%); }
-#sheet[open] { animation: rein .25s ease-out; }
-@keyframes rein { from { opacity: 0; translate: 0 14px; } }
+dialog { padding: 0; border: 0; }
+dialog::backdrop { background: rgb(4 7 13 / 80%); }
+#sheet { width: min(1040px, 100% - 32px); max-width: none; max-height: min(92dvh, 100% - 32px); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--linie); border-radius: 12px; background: var(--grund); color: var(--tinte); box-shadow: 0 30px 80px rgb(0 0 0 / 55%); }
+#sheet[open] { animation: rein .22s ease-out; }
+@keyframes rein { from { opacity: 0; translate: 0 12px; } }
 .app { outline: 0; padding: 0 30px 30px; }
-.bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; gap: 10px; margin: 0 -30px; padding: 16px 30px 12px; background: var(--bg); }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; gap: 10px; margin: 0 -30px; padding: 12px 30px; border-bottom: 1px solid var(--linie); background: var(--grund); }
 .bar div { display: flex; gap: 8px; }
-.bar button { min-width: 48px; min-height: 44px; padding: 0 16px; border: 1.5px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
-.body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "head screens" "text screens"; grid-template-rows: auto 1fr; column-gap: 30px; margin-top: 10px; }
+.bar .btn { min-width: 44px; min-height: 44px; padding: 0 16px; }
+.body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "head screens" "text screens"; grid-template-rows: auto 1fr; column-gap: 34px; margin-top: 24px; }
 .head { grid-area: head; }
 .text { grid-area: text; margin-top: 24px; }
 .title { display: flex; align-items: center; gap: 16px; }
-.title img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
-.app h2 { margin: 0; font-size: clamp(25px, 2.6vw, 33px); font-weight: 720; overflow-wrap: anywhere; }
-.kind { margin: 0 0 4px; font-size: 14px; line-height: 1.35; opacity: .8; }
-.hook { margin: 18px 0 0; font-size: 20px; font-weight: 600; line-height: 1.25; }
-.app p.desc { margin: 0; opacity: .88; }
+.title img { width: 60px; height: 60px; flex: none; border-radius: 14px; }
+.app h2 { font-size: clamp(25px, 2.6vw, 32px); }
+.kind { margin: 0 0 4px; color: var(--tuerkis); font-size: 12px; font-weight: 600; letter-spacing: .08em; line-height: 1.35; text-transform: uppercase; }
+.hook { margin: 20px 0 0; font-size: 19px; font-weight: 600; line-height: 1.35; }
+.desc { margin: 0; color: var(--leise); }
 .app ul { margin: 18px 0 0; padding: 0 0 0 1.1em; font-size: 15px; }
-.app li { margin-bottom: 5px; }
-.app li::marker { color: var(--accent); }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 20px; }
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 99px; border: 1.5px solid currentColor; font-weight: 650; font-size: 15px; text-decoration: none; }
-.btn.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-button.btn { background: none; color: inherit; font-family: inherit; cursor: pointer; }
-.btn:hover { filter: brightness(1.12); text-decoration: underline; }
-.hint { margin: 14px 0 0; font-size: 13px; opacity: .75; }
-.app p.together { margin: 26px 0 0; padding: 14px 18px; border: 3px solid #ffc93c; border-radius: 22px; font-size: 14px; }
-
+.app li { margin-bottom: 6px; }
+.app li::marker { color: var(--tuerkis); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 22px; }
+.hint { margin: 14px 0 0; color: var(--leise); font-size: 13px; }
+.together { margin: 26px 0 0; padding: 14px 16px; border: 1px solid var(--linie); border-radius: 8px; background: var(--karte); font-size: 14px; }
 .screens { grid-area: screens; align-self: center; display: flex; justify-content: center; align-items: center; min-width: 0; padding: 14px 0; }
-.phone { flex: 0 1 230px; min-width: 0; padding: 7px; border: 0; border-radius: 32px; background: #0c0c0e; box-shadow: 0 22px 44px rgb(0 0 0 / 30%); cursor: zoom-in; transition: transform .2s; }
-.phone img { display: block; width: 100%; height: auto; aspect-ratio: 1/2; border-radius: 26px; }
+.phone { flex: 0 1 240px; min-width: 0; padding: 6px; border: 1px solid #38476b; border-radius: 28px; background: #05080f; box-shadow: 0 20px 40px rgb(0 0 0 / 45%); cursor: zoom-in; transition: transform .18s; }
+.phone img { display: block; width: 100%; height: auto; aspect-ratio: 1/2; border-radius: 22px; }
 .phone:nth-child(1) { z-index: 2; }
-.phone:nth-child(2) { order: -1; margin-right: -34px; transform: rotate(-6deg) scale(.9); }
-.phone:nth-child(3) { margin-left: -34px; transform: rotate(6deg) scale(.9); }
-.screens.two .phone:nth-child(2) { margin: 0 0 0 -18px; order: 0; transform: rotate(5deg) scale(.92); }
-.phone:hover, .phone:focus-visible { z-index: 3; transform: rotate(0) scale(1.02); }
-
-dialog { padding: 0; border: 0; }
-dialog::backdrop { background: rgb(10 8 6 / 82%); }
-#viewer { background: none; max-width: 100vw; max-height: 100dvh; }
-#viewer img { display: block; max-width: min(520px, 94vw); max-height: 76dvh; width: auto; height: auto; margin-inline: auto; border-radius: 22px; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-drag: none; }
-.count { margin: 10px 0 0; text-align: center; color: #fff; font-size: 14px; }
+.phone:nth-child(2) { order: -1; margin-right: -44px; transform: scale(.9); }
+.phone:nth-child(3) { margin-left: -44px; transform: scale(.9); }
+.screens.two .phone { flex-basis: 232px; }
+.screens.two .phone:nth-child(2) { order: 0; margin: 0 0 0 14px; transform: none; }
+.phone:hover, .phone:focus-visible { z-index: 3; transform: scale(1.02); }
+.screens.two .phone:nth-child(2):hover { transform: scale(1.02); }
+#viewer { max-width: 100vw; max-height: 100dvh; background: none; }
+#viewer img { display: block; width: auto; height: auto; max-width: min(520px, 94vw); max-height: 76dvh; margin-inline: auto; border-radius: 12px; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-drag: none; }
+.count { margin: 10px 0 0; color: #fff; font-size: 14px; text-align: center; }
 .viewer { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
-.viewer button { min-width: 56px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 99px; background: #fff; color: #111; font: inherit; cursor: pointer; }
-
-.help { margin: 0 0 30px; padding: 6px 26px; border: 1px solid var(--line); border-radius: 26px; }
-.help summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 700 22px/1.25 Bricolage, system-ui, sans-serif; cursor: pointer; list-style: none; }
-.help summary::-webkit-details-marker { display: none; }
-.help summary::after { content: "+"; font-size: 28px; font-weight: 400; color: var(--red); }
-.help[open] summary::after { content: "−"; }
-.help p { margin: 4px 0 14px; }
-.help dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 26px; margin: 4px 0 18px; }
-.help dt { font-weight: 700; }
-.help dd { margin: 4px 0 8px; color: var(--soft); }
-.toast { position: fixed; left: 50%; bottom: 22px; z-index: 9; translate: -50% 0; padding: 12px 20px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 15px; }
+.viewer button { min-width: 56px; min-height: 48px; padding: 0 16px; border: 1px solid var(--linie); border-radius: 8px; background: var(--karte); color: var(--tinte); font: inherit; cursor: pointer; }
+.toast { position: fixed; left: 50%; bottom: 22px; z-index: 9; translate: -50% 0; padding: 12px 20px; border-radius: 8px; background: var(--tinte); color: var(--grund); font-size: 15px; }
 .toast:empty { display: none; }
-.toast { position: fixed; left: 50%; bottom: 22px; z-index: 9; translate: -50% 0; padding: 12px 20px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 15px; }
-.toast:empty { display: none; }
-footer { padding: 30px 0 50px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
-footer p { max-width: 75ch; margin: 0 0 8px; }
-footer summary { min-height: 40px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
-footer summary::before { content: "▸"; }
-footer details[open] summary::before { content: "▾"; }
-.help { margin-top: 20px; }
 
-@media (max-width: 900px) {
-  header { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); grid-template-areas: "brand title" "shelf shelf" "lead lead" "tools tools"; column-gap: 20px; }
-  h1 { align-self: center; }
-  .lead { margin-top: 30px; }
+@media (max-width: 980px) {
+  .raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .merkmale, .klein { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .beispiel, .beispiel:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .beispiel:nth-of-type(even) .fenster { order: 0; }
+  .top nav { display: none; }
+  .top .marke { margin-right: auto; }
 }
 @media (max-width: 700px) {
-  #sheet { width: 100%; height: 100%; max-height: 100%; margin: 0; border-radius: 0; }
+  .wrap { width: min(1180px, 100% - 32px); }
+  .top .wrap { gap: 10px; min-height: 60px; }
+  .marke img { width: 62px; }
+  .hero { padding-top: 44px; }
+  /* Am Handy zeigt die Bühne das Handybild, sonst wäre nichts zu erkennen */
+  .buehne { margin-top: 36px; }
+  .buehne .fenster { display: none; }
+  .hand { position: static; width: min(300px, 82%); margin-inline: auto; }
+  section.teil { padding-top: 76px; }
+  .beispiel .fenster { width: min(300px, 82%); margin-inline: auto; border-radius: 22px; }
+  .beispiel .fenster img { aspect-ratio: 1/2; }
+  .weitere { margin-top: 76px; padding: 40px 0; }
+  .raster { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ausschnitt { height: 210px; }
+  #sheet { width: 100%; height: 100%; max-height: 100%; margin: 0; border: 0; border-radius: 0; }
   .app { padding: 0 20px calc(30px + env(safe-area-inset-bottom)); }
-  .bar { margin: 0 -20px; padding: 12px 20px 10px; }
+  .bar { margin: 0 -20px; padding: 10px 20px; }
   .body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "screens" "text"; grid-template-rows: none; }
   .screens { padding: 24px 0 6px; }
-  .text { margin-top: 20px; }
-}
-@media (max-width: 600px) {
-  .overview { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 0; margin-top: 22px; }
-  .group, .group.kin { grid-column: span var(--n); width: auto; min-width: 0; }
-  .group h2 { margin-bottom: 11px; font-size: 15px; }
-  .shelf a { padding: 0 2px; font-size: 11px; }
-  .shelf img { max-width: 66px; }
-  /* Der gelbe Rahmen bekommt am Handy eine eigene Zeile, vier Apps nebeneinander */
-  .group.kin { grid-column: 1 / -1; margin: -6px -7px 0; padding: 8px 4px 9px; }
-  .kin .shelf li { width: 25%; }
-  .hub { gap: 12px; margin-bottom: 16px; padding: 9px 18px 9px 9px; border-radius: 22px; font-size: 13px; }
-  .hub img { width: 68px; height: 68px; border-radius: 18px; }
-  .hub b { font-size: 22px; }
-  #spielen { grid-column: 1 / -1; margin-inline: 10%; }
-}
-@media (max-width: 520px) {
-  header { grid-template-columns: minmax(0, 116px) minmax(0, 1fr); column-gap: 14px; padding: 16px 0 20px; }
-  h1 { font-size: clamp(25px, 8vw, 34px); }
-  .say { font-size: 12px; }
-  .lead { font-size: 16px; }
   .phone { flex-basis: 56%; }
   .phone:nth-child(2) { margin-right: -28%; }
   .phone:nth-child(3) { margin-left: -28%; }
-  .screens.two .phone { flex-basis: 52%; }
+  .screens.two .phone { flex-basis: 50%; }
 }
-@media (prefers-color-scheme: dark) { #sheet { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%); } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+@media (max-width: 560px) {
+  .klein { grid-template-columns: minmax(0, 1fr); }
+  .merkmale { grid-template-columns: minmax(0, 1fr); }
+  .top .btn.zweit { display: none; }
+}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <div class="brand">
-      <svg class="logo" viewBox="20 0 500 345" role="img" aria-label="tsoo, gesprochen wie Zoo"><defs><path id="bar" d="M 62 112 C 90 76 130 78 172 90 C 214 102 254 96 300 68"/><path id="diag" d="M 278 42 C 268 68 260 88 250 104 C 218 154 170 206 106 264"/><path id="s" d="M 252 194 C 232 168 182 174 184 207 C 186 236 258 234 252 267 C 244 304 176 296 134 282 C 108 272 84 272 58 296"/><path id="o1" d="M 334 188 C 294 188 276 232 282 262 C 290 300 342 298 360 258 C 376 220 364 188 334 188 C 320 188 312 196 308 204"/><path id="o2" d="M 452 188 C 412 188 394 232 400 262 C 408 300 460 298 478 258 C 494 220 482 188 452 188 C 438 188 430 196 426 204"/></defs><g fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><use href="#bar" x="-11.5" y="9.6"/><use href="#bar" x="-10.9" y="9.2"/><use href="#bar" x="-10.3" y="8.7"/><use href="#bar" x="-9.8" y="8.2"/><use href="#bar" x="-9.2" y="7.7"/><use href="#bar" x="-8.6" y="7.2"/><use href="#bar" x="-8.0" y="6.8"/><use href="#bar" x="-7.5" y="6.3"/><use href="#bar" x="-6.9" y="5.8"/><use href="#bar" x="-6.3" y="5.3"/><use href="#bar" x="-5.7" y="4.8"/><use href="#bar" x="-5.2" y="4.3"/><use href="#bar" x="-4.6" y="3.9"/><use href="#bar" x="-4.0" y="3.4"/><use href="#bar" x="-3.4" y="2.9"/><use href="#bar" x="-2.9" y="2.4"/><use href="#bar" x="-2.3" y="1.9"/><use href="#bar" x="-1.7" y="1.4"/><use href="#bar" x="-1.1" y="1.0"/><use href="#bar" x="-0.6" y="0.5"/><use href="#bar" x="0.0" y="-0.0"/><use href="#bar" x="0.6" y="-0.5"/><use href="#bar" x="1.1" y="-1.0"/><use href="#bar" x="1.7" y="-1.4"/><use href="#bar" x="2.3" y="-1.9"/><use href="#bar" x="2.9" y="-2.4"/><use href="#bar" x="3.4" y="-2.9"/><use href="#bar" x="4.0" y="-3.4"/><use href="#bar" x="4.6" y="-3.9"/><use href="#bar" x="5.2" y="-4.3"/><use href="#bar" x="5.7" y="-4.8"/><use href="#bar" x="6.3" y="-5.3"/><use href="#bar" x="6.9" y="-5.8"/><use href="#bar" x="7.5" y="-6.3"/><use href="#bar" x="8.0" y="-6.8"/><use href="#bar" x="8.6" y="-7.2"/><use href="#bar" x="9.2" y="-7.7"/><use href="#bar" x="9.8" y="-8.2"/><use href="#bar" x="10.3" y="-8.7"/><use href="#bar" x="10.9" y="-9.2"/><use href="#bar" x="11.5" y="-9.6"/></g><g fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><use href="#diag" x="-11.5" y="9.6"/><use href="#diag" x="-10.9" y="9.2"/><use href="#diag" x="-10.3" y="8.7"/><use href="#diag" x="-9.8" y="8.2"/><use href="#diag" x="-9.2" y="7.7"/><use href="#diag" x="-8.6" y="7.2"/><use href="#diag" x="-8.0" y="6.8"/><use href="#diag" x="-7.5" y="6.3"/><use href="#diag" x="-6.9" y="5.8"/><use href="#diag" x="-6.3" y="5.3"/><use href="#diag" x="-5.7" y="4.8"/><use href="#diag" x="-5.2" y="4.3"/><use href="#diag" x="-4.6" y="3.9"/><use href="#diag" x="-4.0" y="3.4"/><use href="#diag" x="-3.4" y="2.9"/><use href="#diag" x="-2.9" y="2.4"/><use href="#diag" x="-2.3" y="1.9"/><use href="#diag" x="-1.7" y="1.4"/><use href="#diag" x="-1.1" y="1.0"/><use href="#diag" x="-0.6" y="0.5"/><use href="#diag" x="0.0" y="-0.0"/><use href="#diag" x="0.6" y="-0.5"/><use href="#diag" x="1.1" y="-1.0"/><use href="#diag" x="1.7" y="-1.4"/><use href="#diag" x="2.3" y="-1.9"/><use href="#diag" x="2.9" y="-2.4"/><use href="#diag" x="3.4" y="-2.9"/><use href="#diag" x="4.0" y="-3.4"/><use href="#diag" x="4.6" y="-3.9"/><use href="#diag" x="5.2" y="-4.3"/><use href="#diag" x="5.7" y="-4.8"/><use href="#diag" x="6.3" y="-5.3"/><use href="#diag" x="6.9" y="-5.8"/><use href="#diag" x="7.5" y="-6.3"/><use href="#diag" x="8.0" y="-6.8"/><use href="#diag" x="8.6" y="-7.2"/><use href="#diag" x="9.2" y="-7.7"/><use href="#diag" x="9.8" y="-8.2"/><use href="#diag" x="10.3" y="-8.7"/><use href="#diag" x="10.9" y="-9.2"/><use href="#diag" x="11.5" y="-9.6"/></g><g fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><use href="#s" x="-11.5" y="9.6"/><use href="#s" x="-10.9" y="9.2"/><use href="#s" x="-10.3" y="8.7"/><use href="#s" x="-9.8" y="8.2"/><use href="#s" x="-9.2" y="7.7"/><use href="#s" x="-8.6" y="7.2"/><use href="#s" x="-8.0" y="6.8"/><use href="#s" x="-7.5" y="6.3"/><use href="#s" x="-6.9" y="5.8"/><use href="#s" x="-6.3" y="5.3"/><use href="#s" x="-5.7" y="4.8"/><use href="#s" x="-5.2" y="4.3"/><use href="#s" x="-4.6" y="3.9"/><use href="#s" x="-4.0" y="3.4"/><use href="#s" x="-3.4" y="2.9"/><use href="#s" x="-2.9" y="2.4"/><use href="#s" x="-2.3" y="1.9"/><use href="#s" x="-1.7" y="1.4"/><use href="#s" x="-1.1" y="1.0"/><use href="#s" x="-0.6" y="0.5"/><use href="#s" x="0.0" y="-0.0"/><use href="#s" x="0.6" y="-0.5"/><use href="#s" x="1.1" y="-1.0"/><use href="#s" x="1.7" y="-1.4"/><use href="#s" x="2.3" y="-1.9"/><use href="#s" x="2.9" y="-2.4"/><use href="#s" x="3.4" y="-2.9"/><use href="#s" x="4.0" y="-3.4"/><use href="#s" x="4.6" y="-3.9"/><use href="#s" x="5.2" y="-4.3"/><use href="#s" x="5.7" y="-4.8"/><use href="#s" x="6.3" y="-5.3"/><use href="#s" x="6.9" y="-5.8"/><use href="#s" x="7.5" y="-6.3"/><use href="#s" x="8.0" y="-6.8"/><use href="#s" x="8.6" y="-7.2"/><use href="#s" x="9.2" y="-7.7"/><use href="#s" x="9.8" y="-8.2"/><use href="#s" x="10.3" y="-8.7"/><use href="#s" x="10.9" y="-9.2"/><use href="#s" x="11.5" y="-9.6"/></g><g fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><use href="#o1" x="-10.0" y="8.4"/><use href="#o1" x="-9.5" y="7.9"/><use href="#o1" x="-9.0" y="7.5"/><use href="#o1" x="-8.5" y="7.1"/><use href="#o1" x="-8.0" y="6.7"/><use href="#o1" x="-7.5" y="6.3"/><use href="#o1" x="-7.0" y="5.9"/><use href="#o1" x="-6.5" y="5.4"/><use href="#o1" x="-6.0" y="5.0"/><use href="#o1" x="-5.5" y="4.6"/><use href="#o1" x="-5.0" y="4.2"/><use href="#o1" x="-4.5" y="3.8"/><use href="#o1" x="-4.0" y="3.3"/><use href="#o1" x="-3.5" y="2.9"/><use href="#o1" x="-3.0" y="2.5"/><use href="#o1" x="-2.5" y="2.1"/><use href="#o1" x="-2.0" y="1.7"/><use href="#o1" x="-1.5" y="1.3"/><use href="#o1" x="-1.0" y="0.8"/><use href="#o1" x="-0.5" y="0.4"/><use href="#o1" x="0.0" y="-0.0"/><use href="#o1" x="0.5" y="-0.4"/><use href="#o1" x="1.0" y="-0.8"/><use href="#o1" x="1.5" y="-1.3"/><use href="#o1" x="2.0" y="-1.7"/><use href="#o1" x="2.5" y="-2.1"/><use href="#o1" x="3.0" y="-2.5"/><use href="#o1" x="3.5" y="-2.9"/><use href="#o1" x="4.0" y="-3.3"/><use href="#o1" x="4.5" y="-3.8"/><use href="#o1" x="5.0" y="-4.2"/><use href="#o1" x="5.5" y="-4.6"/><use href="#o1" x="6.0" y="-5.0"/><use href="#o1" x="6.5" y="-5.4"/><use href="#o1" x="7.0" y="-5.9"/><use href="#o1" x="7.5" y="-6.3"/><use href="#o1" x="8.0" y="-6.7"/><use href="#o1" x="8.5" y="-7.1"/><use href="#o1" x="9.0" y="-7.5"/><use href="#o1" x="9.5" y="-7.9"/><use href="#o1" x="10.0" y="-8.4"/><use href="#o2" x="-10.0" y="8.4"/><use href="#o2" x="-9.5" y="7.9"/><use href="#o2" x="-9.0" y="7.5"/><use href="#o2" x="-8.5" y="7.1"/><use href="#o2" x="-8.0" y="6.7"/><use href="#o2" x="-7.5" y="6.3"/><use href="#o2" x="-7.0" y="5.9"/><use href="#o2" x="-6.5" y="5.4"/><use href="#o2" x="-6.0" y="5.0"/><use href="#o2" x="-5.5" y="4.6"/><use href="#o2" x="-5.0" y="4.2"/><use href="#o2" x="-4.5" y="3.8"/><use href="#o2" x="-4.0" y="3.3"/><use href="#o2" x="-3.5" y="2.9"/><use href="#o2" x="-3.0" y="2.5"/><use href="#o2" x="-2.5" y="2.1"/><use href="#o2" x="-2.0" y="1.7"/><use href="#o2" x="-1.5" y="1.3"/><use href="#o2" x="-1.0" y="0.8"/><use href="#o2" x="-0.5" y="0.4"/><use href="#o2" x="0.0" y="-0.0"/><use href="#o2" x="0.5" y="-0.4"/><use href="#o2" x="1.0" y="-0.8"/><use href="#o2" x="1.5" y="-1.3"/><use href="#o2" x="2.0" y="-1.7"/><use href="#o2" x="2.5" y="-2.1"/><use href="#o2" x="3.0" y="-2.5"/><use href="#o2" x="3.5" y="-2.9"/><use href="#o2" x="4.0" y="-3.3"/><use href="#o2" x="4.5" y="-3.8"/><use href="#o2" x="5.0" y="-4.2"/><use href="#o2" x="5.5" y="-4.6"/><use href="#o2" x="6.0" y="-5.0"/><use href="#o2" x="6.5" y="-5.4"/><use href="#o2" x="7.0" y="-5.9"/><use href="#o2" x="7.5" y="-6.3"/><use href="#o2" x="8.0" y="-6.7"/><use href="#o2" x="8.5" y="-7.1"/><use href="#o2" x="9.0" y="-7.5"/><use href="#o2" x="9.5" y="-7.9"/><use href="#o2" x="10.0" y="-8.4"/></g></svg>
-      <p class="say">sprich: Zoo</p>
-    </div>
-  <h1>Ein kleiner Zoo voller Apps.</h1>
-  <p class="lead">Spiele, Lern-Apps und Werkzeuge von Holger Buick, zusammen mit Claude Code gebaut. Die meisten öffnest du direkt im Browser und legst sie wie eine App auf Handy oder Computer.</p>
-  <div class="tools">
-    <button type="button" id="shareAll">tsoo.de teilen</button>
+<header class="top">
+  <div class="wrap">
+    <a class="marke" href="/" aria-label="tsoo, gesprochen wie Zoo"><img src="logo.svg" alt="" width="76" height="52"></a>
+    <nav aria-label="Bereiche"><a href="#zusammen">Console</a><a href="#baukasten-familie">Apps</a><a href="#weitere">Weitere Apps</a></nav>
+    <button type="button" class="btn zweit" id="shareAll">Teilen</button>
+    <a class="btn main" href="https://holgerbuick.github.io/baukasten/">Console öffnen</a>
   </div>
-  <main class="overview" id="shelf" aria-label="Alle Apps im Überblick"></main>
 </header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <p class="auge">Die Console</p>
+    <h1>Wissen, das zusammenarbeitet.</h1>
+    <p class="lead">Anatomie, Geschichte, Chemie und Astronomie auf einem Bildschirm. Wählst du in einer App etwas aus, zeigen die anderen dasselbe: als 3D-Modell, auf dem Globus oder als Text zum Nachschlagen.</p>
+    <div class="knoepfe">
+      <a class="btn main" href="https://holgerbuick.github.io/baukasten/">Console öffnen</a>
+      <a class="btn" href="#baukasten">Mehr zur Console</a>
+    </div>
+    <div class="buehne">
+      <figure class="fenster"><img src="img/console/herz.webp" srcset="img/console/herz-klein.webp 960w, img/console/herz.webp 1920w" sizes="(max-width: 1100px) 100vw, 1080px" alt="Die Console: links das Herz im 3D-Modell, rechts der Eintrag zum Herz in Library" width="1920" height="1200"></figure>
+      <div class="hand"><img src="img/shots/baukasten-1.webp" alt="Die Console am Handy: oben das Herz in 3D, darunter der Text dazu" width="520" height="1040"></div>
+    </div>
+    <p class="unterschrift">Läuft im Browser auf Computer, Tablet und Handy. Ohne Konto.</p>
+  </div>
+</div>
+
+<section class="teil wrap" id="zusammen" aria-labelledby="h-zusammen">
+  <div class="kopfzeile">
+    <h2 id="h-zusammen">Ein Thema, mehrere Blickwinkel.</h2>
+    <p>Jede App läuft für sich. In der Console stellst du zwei oder mehr zusammen, mit einer gemeinsamen Suche. Deine Zusammenstellungen merkt sie sich.</p>
+  </div>
+  <div class="beispiel">
+    <div>
+      <h3>Geschichte im Raum und im Text</h3>
+      <p>Die Pest von 1347 auf dem Globus mit den Grenzen der Zeit, daneben Ursachen und Folgen zum Nachlesen. Von dort führt ein Schritt zu den Lymphknoten.</p>
+      <ul class="paarzeile"><li><img src="img/icons/chronoglobe.svg" alt="">Chrono-Globe</li><li><img src="img/icons/bibliothek.webp" alt="">Library</li></ul>
+    </div>
+    <figure class="fenster"><picture><source media="(max-width: 700px)" srcset="img/shots/baukasten-2.webp"><img src="img/console/pest.webp" srcset="img/console/pest-klein.webp 960w, img/console/pest.webp 1920w" sizes="(max-width: 980px) 100vw, 760px" alt="Chrono-Globe und Library zeigen die Pest" width="1920" height="1200" loading="lazy"></picture></figure>
+  </div>
+  <div class="beispiel">
+    <div>
+      <h3>Vom Molekül zum Stoffwechsel</h3>
+      <p>Traubenzucker als räumliches Modell, daneben seine Rolle im Körper, die Wortherkunft und die Wege, an denen er beteiligt ist.</p>
+      <ul class="paarzeile"><li><img src="img/icons/chemie.webp" alt="">Chemistry 3D</li><li><img src="img/icons/bibliothek.webp" alt="">Library</li></ul>
+    </div>
+    <figure class="fenster"><picture><source media="(max-width: 700px)" srcset="img/console/chem-handy.webp"><img src="img/console/chem.webp" srcset="img/console/chem-klein.webp 960w, img/console/chem.webp 1920w" sizes="(max-width: 980px) 100vw, 760px" alt="Chemistry 3D und Library zeigen Traubenzucker" width="1920" height="1200" loading="lazy"></picture></figure>
+  </div>
+</section>
+
+<section class="teil wrap" id="baukasten-familie" aria-labelledby="h-apps">
+  <div class="kopfzeile">
+    <h2 id="h-apps">Die Apps der Console</h2>
+    <p>Einzeln nutzbar, zusammen stärker. Antippen zeigt Bilder und Einzelheiten.</p>
+  </div>
+  <ul class="raster" id="shelf"></ul>
+</section>
+
+<section class="teil wrap" aria-label="Für alle Apps gleich">
+  <dl class="merkmale">
+    <div><dt>Eine Suche</dt><dd>Sie findet alles aus allen geöffneten Apps. Ein Treffer bewegt jede App, die ihn zeigen kann.</dd></div>
+    <div><dt>Ein Code</dt><dd>Lernstand, Listen und eigene Einträge auf allen Geräten, verschlüsselt übertragen. Ohne Konto.</dd></div>
+    <div><dt>Auch ohne Netz</dt><dd>Einmal geladen, arbeiten die Apps weitgehend ohne Internet. Videos und Sender brauchen eine Verbindung.</dd></div>
+    <div><dt>Gleiche Bedienung</dt><dd>Gleiche Zeichen, Knöpfe und Menüs in jeder App. Als App installierbar.</dd></div>
+  </dl>
+</section>
+
+<section class="weitere" id="weitere" aria-labelledby="h-weitere">
+  <div class="wrap">
+    <h2 id="h-weitere">Weitere Apps</h2>
+    <p>Eigenständige Apps, die nicht zur Console gehören.</p>
+    <ul class="klein" id="more"></ul>
+  </div>
+</section>
+</main>
 
 <noscript><p class="wrap">Für die App-Liste wird JavaScript benötigt.</p></noscript>
 
@@ -193,8 +274,7 @@ footer details[open] summary::before { content: "▾"; }
 <footer class="wrap">
   <details>
   <summary>Bildquellen</summary>
-  <p>Die Bildschirmfotos stammen aus den Apps selbst, aufgenommen im Handyformat.</p>
-  <p>Die Filmbilder in Television sind gemeinfreie Aufnahmen aus dem Internet Archive, für das Foto eingesetzt: <a href="https://archive.org/details/PartiallyRestoredVideoEventsFromTheApollo11Mission">Apollo 11</a> (NASA), <a href="https://archive.org/details/HeartThe1950">The Heart</a> (Prelinger Archives, 1950).</p>
+  <p>Die Bildschirmfotos stammen aus den Apps selbst. Modelle und Karten darin: die Quellen stehen in jeder App unter „Impressum · Datenschutz“; das Puzzle in Cube Swap zeigt Modelle von <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (CC BY-SA 4.0) und BodyParts3D, © The Database Center for Life Science (CC BY-SA 2.1 JP).</p>
   <p>Dino-Fotos darin von Wikimedia Commons, Urheber und Lizenz jeweils auf der Bildseite: <a href="https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg">Tyrannosaurus</a>, <a href="https://commons.wikimedia.org/wiki/File:Triceratops_herd_AM.jpg">Triceratops</a>, <a href="https://commons.wikimedia.org/wiki/File:Journal.pone.0138352.g001A.jpg">Stegosaurus</a>, <a href="https://commons.wikimedia.org/wiki/File:Brachiosaurus_mount.jpg">Brachiosaurus</a>, <a href="https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg">Velociraptor</a>, <a href="https://commons.wikimedia.org/wiki/File:CM_Diplodocus.jpg">Diplodocus</a>, <a href="https://commons.wikimedia.org/wiki/File:Andrewsi.jpg">Protoceratops</a>.</p>
   </details>
   <p><a href="impressum.html">Impressum und Datenschutz</a></p>
@@ -216,96 +296,109 @@ footer details[open] summary::before { content: "▾"; }
 
 <script>
 // Neue App: einen Eintrag ergänzen, Bilder nach img/shots/<id>-1.webp … und img/icons/<id>.webp legen.
-// group: spielen, lernen, nuetzlich oder baukasten-familie (die gelb umrahmten, die zusammenarbeiten)
-// hub: die Konsole steht allein über seiner Familie
-// colors: Hintergrund, Schrift, Akzent, Schrift auf dem Akzent
+// group "console": Karte im Raster (short = der Satz darauf). hub: die Console selbst. Alle anderen stehen unter „Weitere Apps“.
 const apps = [
-  { id: "uferlos", name: "Uferlos", repo: "uferlos", group: "spielen", kind: "Rätsel und Abenteuer auf dem Meer", colors: ["#15496e", "#fdf8ec", "#ff5a67", "#2a0408"],
-    hook: "Mal neues Land und hol deine Freunde heim.",
+  { id: "baukasten", name: "Console", repo: "baukasten", group: "console", hub: true, icon: "svg", kind: "Apps, die zusammenarbeiten",
+    hook: "Mehrere Apps, ein Thema, ein Bildschirm.",
+    desc: "Die Console stellt zwei oder mehr Apps nebeneinander, die aufeinander reagieren: Was du in der einen antippst, zeigt die andere auch. Nimm eine fertige Gruppe oder stell dir selbst eine zusammen.",
+    facts: ["Human Anatomy, Library, Flashcards, Chrono-Globe, Radio, Television, Chemistry 3D, Cube Swap und Observatory", "Eine Suche für alle geöffneten Apps", "Ein Code: alles auf allen deinen Geräten", "Deine Zusammenstellungen merkt sie sich als Gruppen"],
+    shots: ["Das Herz im 3D-Modell und in Library", "Die Pest auf dem Globus und in Library", "Startseite mit Gruppen und Apps"] },
+
+  { id: "humanmed", name: "Human Anatomy", repo: "humanmed", group: "console", kind: "Anatomie",
+    short: "Der menschliche Körper in 3D, mit Namen auf Deutsch, Latein und Englisch.",
+    hook: "Der menschliche Körper in 3D.",
+    desc: "Skelett, Muskeln, Kreislauf, Nerven und Organe einzeln oder zusammen ansehen, drehen und antippen. Zum Lernen, nicht für Diagnosen oder Behandlung.",
+    facts: ["Namen auf Deutsch, Latein und Englisch, mit Suche", "Gelenke bewegen, Gehen, Herzschlag und Atmung", "Als App installieren, herunterladen und teilen"],
+    shots: ["Das Skelett von vorn", "Das Herz im Brustkorb ausgewählt", "Die Oberschenkelknochen ausgewählt"] },
+  { id: "chemie", name: "Chemistry 3D", repo: "chemie", group: "console", kind: "Chemie",
+    short: "Moleküle und Kristalle als räumliche Modelle, Atom für Atom.",
+    hook: "Moleküle räumlich verstehen.",
+    desc: "Von Wasser über Koffein bis Diamant: Jede Verbindung erscheint als räumliches Modell. Drehen, vergrößern und ein Atom antippen zeigt, was es ist und woran es gebunden ist.",
+    facts: ["Verbindungen von der Luft bis zum Wirkstoff, mit Suche", "Vier Darstellungen, von Kugel und Stab bis Buchstaben", "Läuft nach dem ersten Start auch ohne Internet"],
+    shots: ["Koffein als Kugel-Stab-Modell", "Koffein mit ausgefüllten Atomen"] },
+  { id: "sternwarte", name: "Observatory", repo: "sternwarte", group: "console", kind: "Astronomie",
+    short: "Sonnensystem, Mond und Planeten in 3D und der Flug von Apollo 11.",
+    hook: "Sonnensystem, Mond und der Flug zum Mond.",
+    desc: "Die Planeten auf ihren Bahnen zu jedem Datum, der Mond mit Kratern und Landeplätzen und der Flug von Apollo 11 Schritt für Schritt.",
+    facts: ["Stellung der Planeten an einem gewählten Tag", "Mondlandungen und Krater auf der Mondkugel", "Apollo 11 vom Start bis zur Wasserung"],
+    shots: ["Der Mond mit Landeplätzen", "Das Sonnensystem mit den Planetenbahnen", "Der Start von Apollo 11"] },
+  { id: "chronoglobe", name: "Chrono-Globe", repo: "chronoglobe", icon: "svg", group: "console", kind: "Geschichte",
+    short: "Weltgeschichte auf dem Globus, mit Zeitleiste, Grenzen und Länderdaten.",
+    hook: "Was geschah wann und wo.",
+    desc: "Den Globus drehen und die Zeitleiste schieben: Ereignisse erscheinen an ihrem Ort, die Grenzen passen zur Zeit. Zu jedem Ereignis gibt es einen kurzen Text und Verwandtes.",
+    facts: ["Ereignisse von der Frühzeit bis heute, nach Kategorien", "Länderdaten im Zeitverlauf", "Jedes Ereignis hat einen eigenen Link zum Weitergeben"],
+    shots: ["Globus mit Ereignissen um 1700", "Die Pyramiden von Gizeh mit Verwandtem", "Länderdaten auf dem Globus"] },
+  { id: "radio", name: "Radio", repo: "radiotimemachine", group: "console", kind: "Tondokumente",
+    short: "Reden, Nachrichten und Musik aus dem gewählten Jahr.",
+    hook: "Geschichte zum Hören.",
+    desc: "Jahr wählen und hören, was damals zu hören war. Jede Epoche hat ihr eigenes Gerät, vom Grammophon bis zum Kofferradio.",
+    facts: ["Historische Momente direkt anspringen", "Suche und Fahrt durch die Zeit", "Weltempfänger mit Live-Sendern von heute"],
+    shots: ["Kofferradio aus dem Jahr 1969", "Radio aus dem Jahr 1933", "Weltempfänger mit Sendern von heute"] },
+  { id: "fernseher", name: "Television", repo: "fernseher", group: "console", kind: "Filmdokumente",
+    short: "Videos zu Ereignissen und Begriffen, geordnet nach Jahr und Thema.",
+    hook: "Geschichte und Medizin im Bewegtbild.",
+    desc: "Ein Ereignis oder einen Begriff aus dem Programm wählen und das Video dazu ansehen. Rahmen und Beschriftung lassen sich einstellen.",
+    facts: ["Videos von YouTube, Wikimedia Commons und dem Internet Archive", "Nacheinander abspielen und Vollbild", "Programm nach Jahr und Thema"],
+    shots: ["Das Programm der Weltgeschichte", "Rahmen und Schrift einstellen"] },
+  // Library ist der Lese-Teil der Lern-App und hat allein eine eigene Adresse (deutsche Seite)
+  { id: "bibliothek", name: "Library", repo: "colab-knowledge-graph", url: "https://holgerbuick.github.io/colab-knowledge-graph/bibliothek/de.html", group: "console", kind: "Nachschlagewerk",
+    short: "Bücher zu Körper, Medizin und Geschichte, mit Erklärungen und Wortherkunft.",
+    hook: "Nachschlagen mit Zusammenhang.",
+    desc: "Bücher über den Körper, die Medizin und die Geschichte, nach Kapiteln gegliedert, mit kurzen Erklärungen, Namen und Wortherkunft. Eigene Bücher legst du selbst oder mit einer KI an.",
+    facts: ["Körper und Medizin sowie Geschichte fertig zum Laden", "Suche über alle Bücher", "Geht nach dem Laden auch ohne Internet"],
+    shots: ["Das Herz-Kreislauf-System nach Kapiteln", "Der Eintrag zum Herz"] },
+  // Die Kennung bleibt „anatomie“, damit alte Links weiter ankommen
+  { id: "anatomie", name: "Flashcards", repo: "colab-knowledge-graph", path: "colab-knowledge-graph/learning-app/", group: "console", kind: "Lernen und Prüfen",
+    short: "Karteikarten, Quiz und Fälle mit Lernstand, aus den Büchern der Library.",
+    hook: "Gezielt wiederholen.",
+    desc: "Karteikarten, Quiz, Übersichtskarten und Fälle zum Lösen, Deutsch und Englisch. Körper und Geschichte gibt es fertig zum Laden, eigene Themen legst du selbst oder mit einer KI an.",
+    facts: ["Tagesplan und Lernstand je Thema", "Lernstand auf mehreren Geräten", "Lernen in der Gruppe"],
+    shots: ["Der Tagesplan mit offenen Karten", "Eine Karte in der Lernrunde"] },
+  { id: "cube", name: "Cube Swap", repo: "cube-swap", group: "console", kind: "Räumliches Denken · Englisch",
+    short: "Ein durchsichtiger 3D-Würfel als Puzzle, auch mit anatomischen Modellen.",
+    hook: "Ein Würfel, in den man hineinsehen kann.",
+    desc: "27 durchsichtige kleine Würfel sind vertauscht. Tausche und drehe sie, bis das Modell im Inneren wieder stimmt, vom Brustkorb bis zum Molekül.",
+    facts: ["Drehen, Schieben und Spreizen mit den Fingern", "Geführte Einführung beim ersten Start", "Rückgängig, Tipps und mehrere Stufen", "Oberfläche auf Englisch"],
+    shots: ["Würfel mit einem Brustkorb", "Würfel mit Bausteinen beim Tauschen"] },
+
+  { id: "koran", name: "Koran", repo: "koran-app", kind: "Lesen, Hören, Lernen",
+    hook: "Lesen, hören und auswendig lernen.",
+    desc: "Alle 114 Suren mit arabischem Text, deutscher Übersetzung und Umschrift, dazu Rezitation Vers für Vers und ein Plan für das eigene Tempo.",
+    facts: ["Über 30 Rezitatoren, das gesprochene Wort ist markiert", "Arabisch verstehen: Suren Wort für Wort", "Hifz-Trainer, Karteikarten und Quiz", "Lernstand auf mehreren Geräten, Text offline"],
+    shots: ["Sure Al-Fatiha mit Übersetzung", "Startseite mit Leseplan", "Arabisch verstehen: die Lektionen"] },
+  { id: "harfimon", name: "Harfimon", repo: "Pokemonlabyrint", kind: "Arabisches Alphabet für Kinder",
+    hook: "Buchstaben finden heißt Freunde finden.",
+    desc: "Auf sieben Inseln leben 28 freundliche Fantasiewesen, eines zu jedem Buchstaben. Mit kleinen Hör- und Suchspielen werden sie zu Freunden.",
+    facts: ["Figur durch eine 3D-Welt führen", "Über 160 Wörter entdecken und aus Buchstaben bauen", "Gesprochen wird Arabisch, nach dem ersten Start auch ohne Internet"],
+    shots: ["Die Blumenwiese mit den ersten Buchstaben", "Auswahl der eigenen Figur", "Titelbild der Buchstaben-Inseln"] },
+  { id: "dino", name: "Dino-Entdecker",repo: "Dino", kind: "Urzeit für Kinder",
+    hook: "200 Millionen Jahre zurück.",
+    desc: "Dinosaurier im Lexikon kennenlernen, im Quiz raten, Sticker sammeln, Memory oder ein Duell spielen. Texte lassen sich vorlesen. Eine zweite Welt gehört den Pokémon.",
+    facts: ["Große Knöpfe und Vorlesefunktion", "Sticker-Album mit 42 Urzeit-Tieren", "Bilder aus Wikipedia und Wikimedia Commons"],
+    shots: ["Startseite mit einem Tyrannosaurus-Skelett", "Das Dino-Lexikon mit Fotos", "Eine Quizfrage zum Protoceratops"] },
+  { id: "uferlos", name: "Uferlos", repo: "uferlos", kind: "Rätselspiel",
+    hook: "Land ziehen und Freunde heimholen.",
     desc: "Ein Sturm hat alle Inseln verschluckt. Ein Otter zieht mit seiner Schnur neues Land ins Meer, rettet seine Freunde von ihren Flößen und bringt sie auf die Heimatinsel.",
     facts: ["30 Meere in fünf Welten, mit Kraken als Wächtern", "Erst denken: Wer darf mit wem in einen Bogen?", "Heimatinsel, Endlosmodus und jeden Tag ein neues Meer"],
     shots: ["Der Otter zieht seine Schnur um zwei Küken", "Titelbild mit dem Otter auf seiner Insel", "Die erste Aufgabe: Umschließ deine Freunde"] },
-  { id: "dopamin", name: "Dopamin", repo: "dopamin", group: "spielen", kind: "Schnelles Arcade-Spiel", colors: ["#1a0b2e", "#f6ecff", "#ff4d8d", "#22000f"],
-    hook: "Ein Finger, pures Adrenalin.",
+  { id: "dopamin", name: "Dopamin", repo: "dopamin", kind: "Arcade-Spiel",
+    hook: "Schnelles Spiel mit einem Finger.",
     desc: "Du steuerst einen leuchtenden Kern, sammelst Funken und weichst allem Roten aus. Knappe Manöver füllen die Leiste, bis der Overdrive zündet.",
     facts: ["Bosse, Kräfte zum Wählen und Upgrades", "Reise mit Etappen und Sternen", "Tageslauf, Wochen-Aufgabe und Trophäen"],
     shots: ["Eine laufende Runde mit Funken und Gegnern", "Startbildschirm von Dopamin", "Die Reisekarte mit Etappen"] },
-  { id: "insel", name: "Die Insel", repo: "MPgame", group: "spielen", kind: "Gemeinsames Inselleben · 2 bis 8 Personen", colors: ["#d8edc4", "#17301a", "#2c6e3f", "#ffffff"], url: "https://insel.tsoo.de/",
+  { id: "insel", name: "Die Insel", repo: "MPgame", kind: "Mehrspieler-Spiel", url: "https://insel.tsoo.de/",
     hook: "Sammeln, anbauen, bauen. Zusammen.",
     desc: "Eine gemütliche Welt für kleine private Gruppen: Bäume fällen, Felder bestellen, Tiere halten, kochen, bauen und zu weiteren Inseln fliegen.",
     facts: ["Eigene Welt mit Beitrittscode", "Angeln, Schatzkarten, Markt und Ziele", "Deutsch oder Englisch"],
     hint: "Zum Mitspielen legst du dir beim ersten Besuch ein Konto an.",
     shots: ["Figur auf der Wiese mit Baumenü", "Karte mit drei Inseln", "Wiese mit Bäumen und Steinen"] },
-  { id: "harfimon", name: "Harfimon", repo: "Pokemonlabyrint", group: "lernen", kind: "Arabisches Alphabet · ab etwa 5 Jahren", colors: ["#bfe6f7", "#14304a", "#2e2a72", "#ffffff"],
-    hook: "Buchstaben finden heißt Freunde finden.",
-    desc: "Auf sieben Inseln leben 28 freundliche Fantasiewesen, eines zu jedem Buchstaben. Mit kleinen Hör- und Suchspielen werden sie zu Freunden.",
-    facts: ["Figur durch eine 3D-Welt führen", "Über 160 Wörter entdecken und aus Buchstaben bauen", "Gesprochen wird Arabisch, nach dem ersten Start auch ohne Internet"],
-    shots: ["Die Blumenwiese mit den ersten Buchstaben", "Auswahl der eigenen Figur", "Titelbild der Buchstaben-Inseln"] },
-  { id: "dino", name: "Dino-Entdecker", label: "Dino-Ent\u00addecker", repo: "Dino", group: "lernen", kind: "Wissens-App für Kinder", colors: ["#f5d98e", "#22391f", "#1f5130", "#ffffff"],
-    hook: "200 Millionen Jahre zurück.",
-    desc: "Dinosaurier im Lexikon kennenlernen, im Quiz raten, Sticker sammeln, Memory oder ein Duell spielen. Texte lassen sich vorlesen. Eine zweite Welt gehört den Pokémon.",
-    facts: ["Große Knöpfe und Vorlesefunktion", "Sticker-Album mit 42 Urzeit-Tieren", "Bilder aus Wikipedia und Wikimedia Commons"],
-    shots: ["Startseite mit einem Tyrannosaurus-Skelett", "Das Dino-Lexikon mit Fotos", "Eine Quizfrage zum Protoceratops"] },
-  { id: "koran", name: "Koran", repo: "koran-app", group: "lernen", kind: "Lesen, Hören, Lernen", colors: ["#0f4a3c", "#f4efdf", "#e3c478", "#1d1603"],
-    hook: "Lesen, hören und auswendig lernen.",
-    desc: "Alle 114 Suren mit arabischem Text, deutscher Übersetzung und Umschrift, dazu Rezitation Vers für Vers und ein Plan für das eigene Tempo.",
-    facts: ["Über 30 Rezitatoren, das gesprochene Wort ist markiert", "Arabisch verstehen: Suren Wort für Wort", "Hifz-Trainer, Karteikarten und Quiz", "Lernstand auf mehreren Geräten, Text offline"],
-    shots: ["Sure Al-Fatiha mit Übersetzung", "Startseite mit Leseplan", "Arabisch verstehen: die Lektionen"] },
-  // Die Konsole und ihre Teile stehen in einem eigenen Rahmen zusammen
-  { id: "baukasten", name: "Console", label: "Con\u00adsole", repo: "baukasten", group: "baukasten-familie", hub: true, icon: "svg", kind: "Apps, die zusammenarbeiten", colors: ["#ffc93c", "#1d1a16", "#1f5fbf", "#ffffff"],
-    hook: "Verbinde deine Apps.",
-    desc: "Zwei oder mehr Apps auf einem Bildschirm, die zusammen reagieren: Tippst du in der einen etwas an, zeigt die andere es auch. Sieh das Herz im 3D-Modell und lies darunter nach, oder such die Pest auf der Weltkugel. Nimm eine fertige Gruppe oder stell dir selbst eine zusammen.",
-    facts: ["Mit dabei: Human Anatomy, Library, Flashcards, Chrono-Globe, Radio, Television, Chemistry 3D und Cube Swap", "Eine Suche für alle geöffneten Apps", "Ein Code: alles auf allen deinen Geräten", "Deine Zusammenstellungen merkt sie sich als Gruppen"],
-    shots: ["Das Herz im 3D-Modell und in Library", "Die Pest auf der Weltkugel und in Library", "Startseite mit Weitermachen und Gruppen"] },
-  { id: "humanmed", name: "Human Anatomy", repo: "humanmed", group: "baukasten-familie", kind: "Der menschliche Körper in 3D", colors: ["#0d1320", "#eef2fb", "#4fd1c5", "#06201d"],
-    hook: "Einmal durch den Körper schauen.",
-    desc: "Skelett, Muskeln, Kreislauf, Nerven und Organe einzeln oder zusammen ansehen, drehen und antippen. Zum Lernen, nicht für Diagnosen oder Behandlung.",
-    facts: ["Namen auf Deutsch, Latein und Englisch, mit Suche", "Gelenke bewegen, Gehen, Herzschlag und Atmung", "Als App installieren, herunterladen und teilen"],
-    shots: ["Der Körper mit allen Muskeln von vorn", "Skelett, Kreislauf und Organe im Rumpf", "Der Oberschenkelknochen ausgewählt mit seinen Namen"] },
-  { id: "chronoglobe", name: "Chrono-Globe", label: "Chrono-Globe", repo: "chronoglobe", icon: "svg", group: "baukasten-familie", kind: "Geschichte auf dem Globus", colors: ["#111a2c", "#e8ecf4", "#ffb347", "#241400"],
-    hook: "Reise durch die Zeit rund um die Welt.",
-    desc: "Dreh den Globus, schieb die Zeitleiste und sieh, was wo geschah: von Schlachten über Erfindungen bis zu Musik und Glauben. Zu jedem Ereignis gibt es einen kurzen Text. Videos dazu zeigt Television, wenn du beide in der Console verbindest.",
-    facts: ["Über 100 Ereignisse in acht Kategorien", "Als App installieren, herunterladen und teilen", "Jedes Ereignis hat einen eigenen Link zum Weitergeben"],
-    shots: ["Globus mit Ereignissen in Europa", "Liste der Ereignisse einer Kategorie"] },
-  // Library ist der Lese-Teil der Lern-App und hat allein eine eigene Adresse (deutsche Seite)
-  { id: "bibliothek", name: "Library", repo: "colab-knowledge-graph", url: "https://holgerbuick.github.io/colab-knowledge-graph/bibliothek/de.html", group: "baukasten-familie", kind: "Bücher zum Nachschlagen", colors: ["#131a2e", "#eef2fb", "#9db4ff", "#0c1330"],
-    hook: "Nachschlagen statt suchen.",
-    desc: "Bücher über den Körper, die Medizin und die Geschichte: nach Kapiteln aufgeschlagen, mit kurzen Erklärungen, Namen und Wortherkunft. Eigene Bücher legst du selbst oder mit einer KI an.",
-    facts: ["Körper und Medizin sowie Geschichte fertig zum Laden", "Suche über alle Bücher", "Geht nach dem Laden auch ohne Internet"],
-    shots: ["Das Herz-Kreislauf-System nach Kapiteln", "Ein Eintrag mit Erklärung und Wortherkunft", "Willkommen: Welche Bücher möchtest du haben?"] },
-  // Die Kennung bleibt „anatomie“, damit alte Links weiter ankommen
-  { id: "anatomie", name: "Flashcards", label: "Flash\u00adcards", repo: "colab-knowledge-graph", path: "colab-knowledge-graph/learning-app/", group: "baukasten-familie", kind: "Für jedes Thema · Deutsch und Englisch", colors: ["#e3e8fb", "#161f45", "#3f55d6", "#ffffff"],
-    hook: "Lerne, was du willst.",
-    desc: "Karteikarten, Quiz, Übersichtskarten und Spiele zu jedem Thema. Den Körper und die Geschichte gibt es fertig zum Laden, eigene Themen legst du selbst oder mit einer KI an.",
-    facts: ["Körper und Medizin: 13 Datensätze und über 70 Fälle zum Lösen", "Geschichte: 1347 bis 1789 und 1900 bis 1991", "Lernstand auf mehreren Geräten, Lernen in der Gruppe"],
-    shots: ["Willkommen: Was möchtest du lernen?", "Eine Karteikarte zum rechten Vorhof", "Die Pest von 1347 mit Ursachen und Folgen"] },
-  { id: "radio", name: "Radio", repo: "radiotimemachine", group: "baukasten-familie", kind: "Tondokumente von 1900 bis 1990", colors: ["#3a2415", "#f7e9d2", "#f0a93c", "#271700"],
-    hook: "Dreh am Jahr und hör hin.",
-    desc: "Jede Epoche bekommt ihr eigenes Gerät, vom Grammophon über das Kathedralradio bis zum Kofferradio. Du hörst Reden, Nachrichten und Musik aus dem gewählten Jahr.",
-    facts: ["Historische Momente direkt anspringen", "Suche und Fahrt durch die Zeit", "Weltempfänger mit Live-Sendern von heute"],
-    shots: ["Kofferradio aus dem Jahr 1969", "Kathedralradio aus dem Jahr 1933", "Grammophon aus dem Jahr 1908"] },
-  { id: "fernseher", name: "Television", label: "Tele\u00advision", repo: "fernseher", group: "baukasten-familie", kind: "Videos zu Geschichte und Medizin", colors: ["#181a23", "#eceef5", "#ffb347", "#241400"],
-    hook: "Schau, was damals geschah.",
-    desc: "Television zum Lernen: Wähl ein Ereignis oder einen Begriff aus dem Programm und sieh das Video dazu. Den Rahmen und die Schrift stellst du dir selbst zusammen.",
-    facts: ["Videos von YouTube, Wikimedia Commons und dem Internet Archive", "Gemälderahmen, Holzkasten oder Kino-Vorhang, mit eigenem Schild", "Nacheinander abspielen und Vollbild"],
-    shots: ["Die Mondlandung in Television mit Infos", "Das Programm der Weltgeschichte", "Rahmen und Schild selbst gestalten"] },
-  { id: "chemie", name: "Chemistry 3D", label: "Chemis\u00adtry 3D", repo: "chemie", group: "baukasten-familie", kind: "Moleküle in 3D", colors: ["#111a2e", "#eef2fb", "#4fd1c5", "#06201d"],
-    hook: "Dreh das Molekül in deiner Hand.",
-    desc: "Wasser, Koffein, Zucker oder Diamant: Jede Verbindung schwebt als räumliches Modell vor dir. Dreh sie, zieh sie groß und tipp ein Atom an, dann siehst du, was es ist und woran es hängt.",
-    facts: ["57 Verbindungen, von der Luft bis zum Wirkstoff, mit Suche", "Vier Ansichten, von Kugel und Stab bis Buchstaben", "Läuft nach dem ersten Start auch ohne Internet"],
-    shots: ["Das Koffein-Molekül", "Glucose mit ausgefüllten Atomen", "Liste der Verbindungen mit Suche"] },
-  { id: "cube", name: "Cube Swap", repo: "cube-swap", group: "baukasten-familie", kind: "3D-Puzzle · Oberfläche auf Englisch", colors: ["#0e1630", "#e9edff", "#7ea2ff", "#06102b"],
-    hook: "Ein Würfel, in den man hineinsehen kann.",
-    desc: "27 durchsichtige kleine Würfel sind durcheinandergeraten. Tausche und drehe sie, bis das Bild im Inneren wieder stimmt, vom Molekül bis zum Korallenriff.",
-    facts: ["Drehen, Schieben und Spreizen mit den Fingern", "Geführte Einführung beim ersten Start", "Rückgängig, Tipps und mehrere Stufen"],
-    shots: ["Durchsichtiger Würfel mit Molekülen", "Menü über einem Würfel mit Korallen"] },
-  { id: "data", name: "Data", repo: "tsoodata", group: "nuetzlich", icon: "svg", url: "https://data.tsoo.de/", kind: "Ablage für Links und Infos", colors: ["#e6ecfa", "#14213d", "#2457d6", "#ffffff"],
+  { id: "data", name: "Data", repo: "tsoodata", icon: "svg", url: "https://data.tsoo.de/", kind: "Ablage für Links und Infos",
     hook: "Einmal speichern, immer wiederfinden.",
     desc: "Links, Notizen, Kontakte, Geräte und Verträge in Ordnern ablegen, verknüpfen und wiederfinden. Jedes Konto sieht nur seine eigenen Einträge.",
     facts: ["Ordner als Baum, Kästchen oder Tabelle", "Dateien und Bilder, Link-Vorschau und Favoriten", "Termine mit Erinnerung per E-Mail"],
     hint: "Du brauchst ein Konto. Neue Konten werden erst freigeschaltet.",
     shots: ["Einträge in Ordnern als Baum", "Dieselben Ordner als Kästchen"] },
-  { id: "foto3d", name: "Foto zu 3D", repo: "foto-zu-3d", group: "nuetzlich", kind: "Werkzeug für das Handy", colors: ["#1b2a63", "#eef1ff", "#8fb0ff", "#0a1440"],
+  { id: "foto3d", name: "Foto zu 3D", repo: "foto-zu-3d", kind: "3D-Modelle aus Fotos",
     hook: "Aus Fotos wird ein drehbares Modell.",
     desc: "Nimm einen Gegenstand von allen Seiten auf, und die App baut daraus ein 3D-Modell. Gerechnet wird auf dem Handy, deine Fotos werden nicht hochgeladen.",
     facts: ["Frei aufnehmen oder auf einem Teller drehen", "Als Video teilen oder als 3D-Datei speichern", "Ein Beispiel zum Ausprobieren ist dabei"],
@@ -314,34 +407,27 @@ const apps = [
 
 const $ = (s) => document.querySelector(s);
 const iconOf = (a) => `img/icons/${a.id}.${a.icon || "webp"}`;
-
-const groups = [["spielen", "Zum Toben"], ["lernen", "Zum Schlauwerden"], ["nuetzlich", "Zum Stöbern"], ["baukasten-familie", "Zum Verbinden"]];
-const membersOf = (group) => apps.filter((a) => a.group === group);
-const order = groups.flatMap(([group]) => membersOf(group));   // Reihenfolge zum Blättern
+const cards = apps.filter((a) => a.group === "console" && !a.hub), rest = apps.filter((a) => a.group !== "console");
+const order = apps;   // Reihenfolge zum Blättern
 const appOf = (id) => apps.find((a) => a.id === id);
 
-const tile = (a) => `<a href="#${a.id}" aria-haspopup="dialog"><img src="${iconOf(a)}" alt="" width="68" height="68">${a.label || a.name}</a>`;
-$("#shelf").innerHTML = groups.map(([group, title]) => {
-  const members = membersOf(group), hub = members.find((a) => a.hub), rest = members.filter((a) => a !== hub);
-  return `<section class="group${hub ? " kin" : ""}" id="${group}" style="--n:${rest.length}" aria-labelledby="h-${group}">
-    <h2 id="h-${group}">${title}</h2>
-    ${hub ? `<a class="hub" href="#${hub.id}" aria-haspopup="dialog"><img src="${iconOf(hub)}" alt="" width="84" height="84"><span><b class="display">${hub.name}</b>${hub.hook}</span></a>` : ""}
-    <ul class="shelf">${rest.map((a) => `<li>${tile(a)}</li>`).join("")}</ul>
-  </section>`;
-}).join("");
+$("#shelf").innerHTML = cards.map((a) => `<li><a class="karte" href="#${a.id}" aria-haspopup="dialog">
+  <span class="ausschnitt"><img src="img/shots/${a.id}-1.webp" alt="" width="520" height="1040" loading="lazy"></span>
+  <span class="info"><img src="${iconOf(a)}" alt="" width="46" height="46"><span><small>${a.kind}</small><b>${a.name}</b><span>${a.short}</span></span></span></a></li>`).join("");
+$("#more").innerHTML = rest.map((a) => `<li><a href="#${a.id}" aria-haspopup="dialog"><img src="${iconOf(a)}" alt="" width="44" height="44" loading="lazy"><span><b>${a.name}</b><small>${a.kind}</small></span></a></li>`).join("");
 
 const viewOf = (a) => {
   const live = a.url || `https://holgerbuick.github.io/${a.path || a.repo + "/"}`;
   return `<article class="app" tabindex="-1" autofocus>
     <div class="bar">
-      <button type="button" data-close>← Übersicht</button>
-      <div><button type="button" data-step="-1" aria-label="Vorherige App">‹</button><button type="button" data-step="1" aria-label="Nächste App">›</button></div>
+      <button type="button" class="btn" data-close>← Übersicht</button>
+      <div><button type="button" class="btn" data-step="-1" aria-label="Vorherige App">‹</button><button type="button" class="btn" data-step="1" aria-label="Nächste App">›</button></div>
     </div>
     <div class="body">
       <div class="head">
-        <div class="title"><img src="${iconOf(a)}" alt="" width="64" height="64"><div><p class="kind">${a.kind}</p><h2 id="sheetTitle">${a.name}</h2></div></div>
-        <p class="hook display">${a.hook}</p>
-        <div class="actions"><a class="btn main" data-live href="${live}">App öffnen</a><button type="button" class="btn" data-share>Teilen</button></div>
+        <div class="title"><img src="${iconOf(a)}" alt="" width="60" height="60"><div><p class="kind">${a.kind}</p><h2 id="sheetTitle">${a.name}</h2></div></div>
+        <p class="hook">${a.hook}</p>
+        <div class="actions"><a class="btn main" data-live href="${live}">${a.name} öffnen</a><button type="button" class="btn" data-share>Teilen</button></div>
         ${a.hint ? `<p class="hint">${a.hint}</p>` : ""}
       </div>
       <div class="screens${a.shots.length === 2 ? " two" : ""}">
@@ -350,7 +436,7 @@ const viewOf = (a) => {
       <div class="text">
         <p class="desc">${a.desc}</p>
         <ul>${a.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
-        ${a.group === "baukasten-familie" && !a.hub ? `<p class="together">Läuft für sich allein. In der Console steckst du sie mit anderen Apps zusammen, dann zeigen sie dasselbe Thema.</p>` : ""}
+        ${a.group === "console" && !a.hub ? `<p class="together">Läuft für sich allein. In der Console stellst du sie mit anderen Apps zusammen, dann zeigen sie dasselbe Thema.</p>` : ""}
       </div>
     </div>
   </article>`;
@@ -370,8 +456,6 @@ const sync = () => {
   }
   if (app.id !== shown) {
     shown = app.id;
-    const [bg, fg, accent, on] = app.colors;
-    sheet.style.cssText = `--bg:${bg};--fg:${fg};--accent:${accent};--on-accent:${on}`;
     sheet.innerHTML = viewOf(app);
   }
   if (!sheet.open) sheet.showModal(); else sheet.querySelector(".app").focus();
@@ -389,9 +473,10 @@ addEventListener("hashchange", sync);
 sheet.addEventListener("cancel", (e) => { e.preventDefault(); closeApp(); });
 sheet.addEventListener("close", () => { if (!sheet.open && appOf(location.hash.slice(1))) closeApp(); });
 
-$("#shelf").addEventListener("click", (e) => {
-  const link = e.target.closest("a");
-  if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+// Alles, was auf eine App zeigt (Karte, Zeile, Knopf oben), öffnet die Einzelansicht
+addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey || !appOf(link.hash.slice(1))) return;
   e.preventDefault();
   openApp(link.hash.slice(1));
 });
@@ -416,7 +501,7 @@ const share = async (title, url) => {
     if (e.name !== "AbortError") say(url);
   }
 };
-$("#shareAll").onclick = () => share("tsoo · Ein kleiner Zoo voller Apps", "https://tsoo.de/");
+$("#shareAll").onclick = () => share("tsoo · Die Console", "https://tsoo.de/");
 
 let set = [], at = 0;
 const show = (i) => { at = (i + set.length) % set.length; $("#big").src = set[at].src; $("#big").alt = set[at].alt; $("#count").textContent = `${at + 1} / ${set.length}`; };
@@ -442,10 +527,10 @@ $("#close").onclick = () => viewer.close();
 viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
 viewer.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
 
-// Direktlinks wie …/#radio oder …/#lernen erst nach dem Aufbau anspringen
-const start = location.hash.slice(1);
+// Direktlinks wie …/#radio erst nach dem Aufbau anspringen; die Bereiche von früher führen weiter an ihren Platz
+const start = location.hash.slice(1), frueher = { spielen: "weitere", lernen: "weitere", nuetzlich: "weitere" };
 if (appOf(start)) sync();
-else if (groups.some(([group]) => group === start)) document.getElementById(start).scrollIntoView();
+else if (start) document.getElementById(frueher[start] || start)?.scrollIntoView();
 </script>
 </body>
 </html>

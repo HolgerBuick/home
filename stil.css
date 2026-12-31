@@ -1,0 +1,21 @@
+/* tsoo.de im Stil der Console: dunkelblauer Grund, ruhige Flächen, Ecken 8 und 12 px (gilt für alle Seiten) */
+:root { color-scheme: dark; --grund: #0d1320; --flaeche: #141c2e; --karte: #171f33; --linie: #28344f; --tinte: #eef2fb; --leise: #9fabc4; --blau: #7fb2f5; --auf-blau: #0a1830; --tuerkis: #35d6f2; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--grund); color: var(--tinte); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; overflow-wrap: break-word; }
+a { color: inherit; }
+img { max-width: 100%; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--tuerkis); outline-offset: 2px; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid var(--linie); border-radius: 8px; background: var(--karte); color: var(--tinte); font: 600 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s, filter .15s; }
+.btn:hover { border-color: #4a5d88; background: #1e2842; }
+.btn.main { border-color: var(--blau); background: var(--blau); color: var(--auf-blau); }
+.btn.main:hover { filter: brightness(1.1); }
+.btn:active { translate: 0 1px; }
+.textseite { max-width: 70ch; margin: 0 auto; padding: 24px 20px 64px; }
+.textseite h1 { margin: 40px 0 14px; font-size: 34px; }
+.textseite h2 { margin: 30px 0 6px; font-size: 20px; }
+.textseite p { margin: 0 0 12px; color: #cdd5e8; }
+.textseite a:not(.btn) { color: var(--blau); text-underline-offset: 3px; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
