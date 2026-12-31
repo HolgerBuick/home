@@ -48,7 +48,7 @@ h1 { grid-area: title; align-self: end; margin: 0; font-size: clamp(34px, 4.4vw,
 .shelf img { width: 100%; max-width: 78px; height: auto; aspect-ratio: 1; border-radius: 24%; display: block; margin: 0 auto 7px; box-shadow: 0 6px 16px rgb(40 30 10 / 18%); transition: transform .18s; }
 .shelf a:hover img { transform: translateY(-5px) rotate(-3deg); }
 .group.kin { width: calc(var(--n) * 100px + 18px); max-width: 100%; margin-top: -12px; padding: 9px 6px 10px; border: 3px solid #ffc93c; border-radius: 24px; }
-/* Der Baukasten selbst: groß über seinen Teilen */
+/* Die Konsole selbst: groß über seinen Teilen */
 .hub { display: flex; align-items: center; gap: 16px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 12px 26px 12px 12px; border-radius: 26px; background: #ffc93c; color: #1d1a16; text-decoration: none; font-size: 14px; line-height: 1.3; }
 .hub img { width: 84px; height: 84px; flex: none; border-radius: 22px; box-shadow: 0 6px 16px rgb(40 30 10 / 28%); transition: transform .18s; }
 .hub b { display: block; margin-bottom: 3px; font-size: 25px; line-height: 1.1; }
@@ -217,7 +217,7 @@ footer details[open] summary::before { content: "▾"; }
 <script>
 // Neue App: einen Eintrag ergänzen, Bilder nach img/shots/<id>-1.webp … und img/icons/<id>.webp legen.
 // group: spielen, lernen, nuetzlich oder baukasten-familie (die gelb umrahmten, die zusammenarbeiten)
-// hub: der Baukasten steht allein über seiner Familie
+// hub: die Konsole steht allein über seiner Familie
 // colors: Hintergrund, Schrift, Akzent, Schrift auf dem Akzent
 const apps = [
   { id: "uferlos", name: "Uferlos", repo: "uferlos", group: "spielen", kind: "Rätsel und Abenteuer auf dem Meer", colors: ["#15496e", "#fdf8ec", "#ff5a67", "#2a0408"],
@@ -251,11 +251,11 @@ const apps = [
     desc: "Alle 114 Suren mit arabischem Text, deutscher Übersetzung und Umschrift, dazu Rezitation Vers für Vers und ein Plan für das eigene Tempo.",
     facts: ["Über 30 Rezitatoren, das gesprochene Wort ist markiert", "Arabisch verstehen: Suren Wort für Wort", "Hifz-Trainer, Karteikarten und Quiz", "Lernstand auf mehreren Geräten, Text offline"],
     shots: ["Sure Al-Fatiha mit Übersetzung", "Startseite mit Leseplan", "Arabisch verstehen: die Lektionen"] },
-  // Der Baukasten und seine Teile stehen in einem eigenen Rahmen zusammen
-  { id: "baukasten", name: "Baukasten", label: "Bau\u00adkasten", repo: "baukasten", group: "baukasten-familie", hub: true, icon: "svg", kind: "Apps, die zusammenarbeiten", colors: ["#ffc93c", "#1d1a16", "#1f5fbf", "#ffffff"],
+  // Die Konsole und ihre Teile stehen in einem eigenen Rahmen zusammen
+  { id: "baukasten", name: "Konsole", label: "Kon\u00adsole", repo: "baukasten", group: "baukasten-familie", hub: true, icon: "svg", kind: "Apps, die zusammenarbeiten", colors: ["#ffc93c", "#1d1a16", "#1f5fbf", "#ffffff"],
     hook: "Verbinde deine Apps.",
     desc: "Zwei oder mehr Apps auf einem Bildschirm, die zusammen reagieren: Tippst du in der einen etwas an, zeigt die andere es auch. Sieh das Herz im 3D-Modell und lies darunter nach, oder such die Pest auf der Weltkugel. Nimm eine fertige Gruppe oder stell dir selbst eine zusammen.",
-    facts: ["Mit dabei: HumanMed, Bibliothek, Lernen, ChronoGlobe, Radio, Fernseher, Chemie 3D und Cube Swap", "Eine Suche für alle geöffneten Apps", "Deine Zusammenstellungen merkt er sich als Gruppen"],
+    facts: ["Mit dabei: HumanMed, Bibliothek, Lernen, ChronoGlobe, Radio, Fernseher, Chemie 3D und Cube Swap", "Eine Suche für alle geöffneten Apps", "Ein Code: alles auf allen deinen Geräten", "Deine Zusammenstellungen merkt sie sich als Gruppen"],
     shots: ["Das Herz im 3D-Modell und in der Bibliothek", "Die Pest auf der Weltkugel und in der Bibliothek", "Startseite mit Weitermachen und Gruppen"] },
   { id: "humanmed", name: "HumanMed", label: "Human\u00adMed", repo: "humanmed", group: "baukasten-familie", kind: "Der menschliche Körper in 3D", colors: ["#0d1320", "#eef2fb", "#4fd1c5", "#06201d"],
     hook: "Einmal durch den Körper schauen.",
@@ -264,7 +264,7 @@ const apps = [
     shots: ["Der Körper mit allen Muskeln von vorn", "Skelett, Kreislauf und Organe im Rumpf", "Der Oberschenkelknochen ausgewählt mit seinen Namen"] },
   { id: "chronoglobe", name: "ChronoGlobe", label: "Chrono\u00adGlobe", repo: "chronoglobe", icon: "svg", group: "baukasten-familie", kind: "Geschichte auf dem Globus", colors: ["#111a2c", "#e8ecf4", "#ffb347", "#241400"],
     hook: "Reise durch die Zeit rund um die Welt.",
-    desc: "Dreh den Globus, schieb die Zeitleiste und sieh, was wo geschah: von Schlachten über Erfindungen bis zu Musik und Glauben. Zu jedem Ereignis gibt es einen kurzen Text. Videos dazu zeigt der Fernseher, wenn du beide im Baukasten verbindest.",
+    desc: "Dreh den Globus, schieb die Zeitleiste und sieh, was wo geschah: von Schlachten über Erfindungen bis zu Musik und Glauben. Zu jedem Ereignis gibt es einen kurzen Text. Videos dazu zeigt der Fernseher, wenn du beide in der Konsole verbindest.",
     facts: ["Über 100 Ereignisse in acht Kategorien", "Als App installieren, herunterladen und teilen", "Jedes Ereignis hat einen eigenen Link zum Weitergeben"],
     shots: ["Globus mit Ereignissen in Europa", "Liste der Ereignisse einer Kategorie"] },
   // Die Bibliothek ist der Lese-Teil der Lern-App und hat allein eine eigene Adresse (deutsche Seite)
@@ -350,7 +350,7 @@ const viewOf = (a) => {
       <div class="text">
         <p class="desc">${a.desc}</p>
         <ul>${a.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
-        ${a.group === "baukasten-familie" && !a.hub ? `<p class="together">Läuft für sich allein. Im Baukasten steckst du sie mit anderen Apps zusammen, dann zeigen sie dasselbe Thema.</p>` : ""}
+        ${a.group === "baukasten-familie" && !a.hub ? `<p class="together">Läuft für sich allein. In der Konsole steckst du sie mit anderen Apps zusammen, dann zeigen sie dasselbe Thema.</p>` : ""}
       </div>
     </div>
   </article>`;
